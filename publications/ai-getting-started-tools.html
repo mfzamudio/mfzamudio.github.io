@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Part 3 — Getting Started: Public &amp; Easy-to-Use AI Tools | Mario Zamudio</title>
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    .pub-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      color: var(--text);
+      padding: 40px 32px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin: 24px 0 36px;
+      text-align: center;
+    }
+    .pub-hero .series-label {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid var(--accent-mid);
+      border-radius: 20px;
+      padding: 4px 16px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .pub-hero h2 { color: #ffffff; font-size: 1.85rem; margin-bottom: 10px; }
+    .pub-hero h2::after { display: none !important; }
+    .pub-hero .subtitle { color: var(--text-muted); font-size: 1rem; max-width: 640px; margin: 0 auto; line-height: 1.65; }
+    .sixty-sec {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin: 0 0 32px;
+    }
+    .sixty-sec .sixty-label {
+      display: inline-block;
+      background: var(--purple-light);
+      color: var(--purple);
+      border: 1px solid rgba(167,139,250,0.35);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .sixty-sec p.intro { color: var(--text-muted); font-size: 0.92rem; margin: 0 0 14px; font-style: italic; }
+    .sixty-sec ol { margin: 0; padding-left: 22px; }
+    .sixty-sec li { font-size: 0.95rem; line-height: 1.85; color: var(--text); }
+    .sixty-sec li strong { color: #ffffff; }
+    .concept-section {
+      border-left: 3px solid var(--accent);
+      padding-left: 20px;
+      margin: 32px 0;
+    }
+    .concept-section h4 { color: var(--accent); font-size: 1.04rem; margin: 0 0 8px; }
+    .concept-section p { font-size: 0.94rem; color: var(--text); margin: 0 0 10px; line-height: 1.72; }
+    .diagram-wrap img.editorial-img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+    .platform-table {
+      margin: 24px 0;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    .platform-table table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 640px; }
+    .platform-table th, .platform-table td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); line-height: 1.55; }
+    .platform-table thead th { background: var(--surface-2); color: #ffffff; font-size: 0.8rem; font-weight: 700; }
+    .platform-table tbody td { color: var(--text); }
+    .platform-table tbody td:first-child { font-weight: 600; color: var(--purple); background: var(--purple-light); white-space: nowrap; }
+    .platform-table tbody tr:last-child td { border-bottom: none; }
+    .table-note { font-size: 0.8rem; color: var(--text-muted); font-style: italic; margin: 8px 2px 0; }
+    .highlight-box {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 24px 0;
+    }
+    .highlight-box p { margin: 0; font-size: 0.94rem; color: var(--text); line-height: 1.7; }
+    .series-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 40px 0 24px;
+    }
+    .series-nav a {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s, transform 0.2s;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    .series-nav a:hover { border-color: var(--accent); transform: translateY(-2px); color: #ffffff; }
+    .series-nav a .nav-dir { font-family: var(--mono); font-size: 0.74rem; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 4px; }
+    .series-nav a.next { text-align: right; }
+    @media (max-width: 600px) { .series-nav { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div id="header-placeholder"></div>
+
+<main class="project-detail">
+  <section>
+    <a href="practical-ai.html" class="home-link">← Back to Series Overview</a>
+
+    <div class="pub-hero">
+      <div class="series-label">Practical AI &middot; Stage 1 &middot; Part 3 of 12</div>
+      <h2>Getting Started: Public &amp; Easy-to-Use AI Tools</h2>
+      <p class="subtitle">You do not need a paid subscription, a powerful server, or a coding background to build real AI fluency. Start with four practical categories of public tools &mdash; including one-click apps that run completely offline on your own laptop.</p>
+    </div>
+
+    <div class="sixty-sec">
+      <span class="sixty-label">In 60 seconds</span>
+      <p class="intro">Ignore the weekly flood of hundreds of niche apps. Nearly every useful starting workflow falls into four tool categories:</p>
+      <ol>
+        <li><strong>General web &amp; mobile assistants:</strong> Free tiers of ChatGPT, Claude, Gemini, and Copilot cover 80% of daily writing, brainstorming, and learning needs.</li>
+        <li><strong>Document &amp; research workspaces:</strong> Upload PDFs, notes, or slides into grounded notebooks (like NotebookLM or built-in Projects) to ask questions with citations.</li>
+        <li><strong>Embedded office &amp; search tools:</strong> AI already sits inside browsers, document editors, spreadsheets, and meeting apps you use daily.</li>
+        <li><strong>One-click local AI (Ollama / LM Studio):</strong> Free desktop tools that download and run open-weight models offline &mdash; zero subscription, zero data leaving your computer.</li>
+      </ol>
+    </div>
+
+    <h3>Choosing by Friction and Privacy, Not by Hype</h3>
+    <p>
+      Beginners often stall because they think they must pick "the single best AI" before starting. In reality, the major assistants share very similar core capabilities, and switching between them takes seconds once you learn transferable prompting habits (Part 4). A much better way to choose your first tool is along two practical axes: <strong>how fast it is to start</strong> (zero installation vs. desktop install) and <strong>where your data lives</strong> (public cloud vs. your own machine).
+    </p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 1000 290" role="img" aria-label="Four accessible entry ramps to AI: Web Assistants, Grounded Document Workspaces, Built-In Office Copilots, and Local Desktop Apps">
+        <defs>
+          <linearGradient id="p3-s0-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#17153b"/></linearGradient>
+          <filter id="p3-s0-glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <linearGradient id="p3-s0-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient>
+          <linearGradient id="p3-s0-purple" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#4c1d95"/></linearGradient>
+          <linearGradient id="p3-s0-teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0284c7"/><stop offset="1" stop-color="#0c4a6e"/></linearGradient>
+          <linearGradient id="p3-s0-mint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d9488"/><stop offset="1" stop-color="#134e4a"/></linearGradient>
+          <path id="p3-t1" d="M220,145 L280,145"/>
+          <path id="p3-t2" d="M470,145 L530,145"/>
+          <path id="p3-t3" d="M720,145 L780,145"/>
+        </defs>
+        <rect x="0" y="0" width="1000" height="290" rx="14" fill="url(#p3-s0-bg)"/>
+        <text x="500" y="42" text-anchor="middle" fill="#bae6fd" font-size="14.5" font-weight="700">Four easy entry ramps &mdash; from zero-install browser tools to 100% offline local AI</text>
+        <g stroke="#475569" stroke-width="2.5">
+          <line x1="220" y1="145" x2="280" y2="145"/>
+          <line x1="470" y1="145" x2="530" y2="145"/>
+          <line x1="720" y1="145" x2="780" y2="145"/>
+        </g>
+        <g>
+          <rect x="30" y="96" width="190" height="98" rx="12" fill="url(#p3-s0-blue)" stroke="#93c5fd" stroke-opacity="0.5"/>
+          <text x="125" y="125" text-anchor="middle" fill="#bae6fd" font-size="10" font-weight="700">ZERO INSTALL</text>
+          <text x="125" y="148" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">Web Assistants</text>
+          <text x="125" y="168" text-anchor="middle" fill="#dbeafe" font-size="9.5">Browser &amp; mobile apps</text>
+          <text x="125" y="182" text-anchor="middle" fill="#dbeafe" font-size="9">Start in 60 seconds</text>
+        </g>
+        <g>
+          <rect x="280" y="96" width="190" height="98" rx="12" fill="url(#p3-s0-purple)" stroke="#c4b5fd" stroke-opacity="0.5"/>
+          <text x="375" y="125" text-anchor="middle" fill="#ddd6fe" font-size="10" font-weight="700">GROUNDED</text>
+          <text x="375" y="148" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">Doc Workspaces</text>
+          <text x="375" y="168" text-anchor="middle" fill="#ede9fe" font-size="9.5">PDFs, notes &amp; citations</text>
+          <text x="375" y="182" text-anchor="middle" fill="#ede9fe" font-size="9">Low hallucination risk</text>
+        </g>
+        <g>
+          <rect x="530" y="96" width="190" height="98" rx="12" fill="url(#p3-s0-teal)" stroke="#7dd3fc" stroke-opacity="0.5"/>
+          <text x="625" y="125" text-anchor="middle" fill="#bae6fd" font-size="10" font-weight="700">IN-FLOW</text>
+          <text x="625" y="148" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">Office &amp; Search</text>
+          <text x="625" y="168" text-anchor="middle" fill="#e0f2fe" font-size="9.5">Docs, mail, slides, search</text>
+          <text x="625" y="182" text-anchor="middle" fill="#e0f2fe" font-size="9">Works inside daily apps</text>
+        </g>
+        <g>
+          <rect x="780" y="96" width="190" height="98" rx="12" fill="url(#p3-s0-mint)" stroke="#5eead4" stroke-opacity="0.5"/>
+          <text x="875" y="125" text-anchor="middle" fill="#99f6e4" font-size="10" font-weight="700">OFFLINE / PRIVATE</text>
+          <text x="875" y="148" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">Local Desktop AI</text>
+          <text x="875" y="168" text-anchor="middle" fill="#ccfbf1" font-size="9.5">Ollama &middot; LM Studio</text>
+          <text x="875" y="182" text-anchor="middle" fill="#ccfbf1" font-size="9">Data stays on your laptop</text>
+        </g>
+        <g fill="#bae6fd" filter="url(#p3-s0-glow)">
+          <circle r="4"><animateMotion dur="1.6s" begin="0.0s" repeatCount="indefinite"><mpath href="#p3-t1"/></animateMotion></circle>
+          <circle r="4"><animateMotion dur="1.6s" begin="0.5s" repeatCount="indefinite"><mpath href="#p3-t2"/></animateMotion></circle>
+          <circle r="4"><animateMotion dur="1.6s" begin="1.0s" repeatCount="indefinite"><mpath href="#p3-t3"/></animateMotion></circle>
+        </g>
+        <text x="500" y="252" text-anchor="middle" fill="#94a3bd" font-size="11">Pick one entry ramp for one recurring task first &mdash; add paid or specialized tools only when you hit a real limit</text>
+      </svg>
+    </div>
+    <p class="diagram-caption">Most individuals get huge value from free web tiers plus one grounded document or local tool before ever needing a subscription.</p>
+
+    <div class="concept-section">
+      <h4>1. General Web &amp; Mobile Assistants (Start Here)</h4>
+      <p>Major providers &mdash; <strong>ChatGPT (OpenAI)</strong>, <strong>Claude (Anthropic)</strong>, <strong>Gemini (Google)</strong>, and <strong>Microsoft Copilot</strong> &mdash; all offer free web and mobile tiers with zero setup. You open a browser, sign in, and start working with text, uploaded files, images, and voice.</p>
+      <p>Before typing anything sensitive into a free consumer account, spend 30 seconds checking the privacy settings: look for options like "Improve the model for everyone" or "Chat history &amp; training" and turn training opt-out off if you do not want personal prompts reviewed or reused. Even with that switch toggled, treat free consumer accounts as <strong>public workspaces</strong> &mdash; never paste passwords, customer PII, or confidential employer records.</p>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 920 200" role="img" aria-label="30-second first-time privacy checklist for consumer AI web apps">
+          <defs>
+            <linearGradient id="p3-s1-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#111a2c"/></linearGradient>
+          </defs>
+          <rect x="0" y="0" width="920" height="200" rx="14" fill="url(#p3-s1-bg)"/>
+          <text x="460" y="34" text-anchor="middle" fill="#bae6fd" font-size="13.5" font-weight="700">30-second setup checklist before using any free consumer AI account</text>
+
+          <rect x="34" y="58" width="264" height="112" rx="10" fill="#0e1422" stroke="#56b6ff" stroke-opacity="0.5"/>
+          <text x="54" y="84" fill="#56b6ff" font-size="10.5" font-family="monospace" font-weight="700">STEP 1 &middot; DATA CONTROLS</text>
+          <text x="54" y="108" fill="#ffffff" font-size="12.5" font-weight="700">Disable Model Training</text>
+          <text x="54" y="130" fill="#94a3bd" font-size="10.5">Open Settings &rarr; Data Controls</text>
+          <text x="54" y="148" fill="#94a3bd" font-size="10.5">and switch training opt-in OFF.</text>
+
+          <line x1="298" y1="114" x2="328" y2="114" stroke="#64748b" stroke-width="2"/>
+          <polygon points="324,109 332,114 324,119" fill="#64748b"/>
+
+          <rect x="332" y="58" width="256" height="112" rx="10" fill="#0e1422" stroke="#a78bfa" stroke-opacity="0.5"/>
+          <text x="352" y="84" fill="#a78bfa" font-size="10.5" font-family="monospace" font-weight="700">STEP 2 &middot; SANITIZE INPUTS</text>
+          <text x="352" y="108" fill="#ffffff" font-size="12.5" font-weight="700">Strip Names &amp; Secrets</text>
+          <text x="352" y="130" fill="#94a3bd" font-size="10.5">Replace client names, IDs, and</text>
+          <text x="352" y="148" fill="#94a3bd" font-size="10.5">keys with placeholders first.</text>
+
+          <line x1="588" y1="114" x2="618" y2="114" stroke="#64748b" stroke-width="2"/>
+          <polygon points="614,109 622,114 614,119" fill="#64748b"/>
+
+          <rect x="622" y="58" width="264" height="112" rx="10" fill="#0e1422" stroke="#4fd6a8" stroke-opacity="0.55"/>
+          <text x="642" y="84" fill="#4fd6a8" font-size="10.5" font-family="monospace" font-weight="700">STEP 3 &middot; WORK RULE</text>
+          <text x="642" y="108" fill="#ffffff" font-size="12.5" font-weight="700">Use Approved Lanes</text>
+          <text x="642" y="130" fill="#94a3bd" font-size="10.5">Keep regulated/company files on</text>
+          <text x="642" y="148" fill="#94a3bd" font-size="10.5">enterprise plans or local models.</text>
+        </svg>
+      </div>
+      <p class="diagram-caption">Good privacy hygiene takes half a minute on day one and protects you across every provider.</p>
+    </div>
+
+    <div class="concept-section">
+      <h4>2. Grounded Document &amp; Research Workspaces</h4>
+      <p>When your goal is studying a syllabus, reviewing a contract draft, or comparing ten vendor whitepapers, a plain chat window is less effective than a <strong>source-grounded workspace</strong>. Tools such as <strong>Google NotebookLM</strong> (free tier available) and citation-first search engines like <strong>Perplexity</strong> force the model to anchor answers in the exact files or live web pages you provide &mdash; complete with clickable citations back to the source paragraph.</p>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 920 220" role="img" aria-label="Sequence flow of a grounded document workspace: Upload Sources to Indexed Notebook to Question to Cited Answer">
+          <defs>
+            <linearGradient id="p3-s2-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#17153b"/></linearGradient>
+            <filter id="p3-s2-glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <path id="p3-g1" d="M225,118 L295,118"/>
+            <path id="p3-g2" d="M525,118 L595,118"/>
+          </defs>
+          <rect x="0" y="0" width="920" height="220" rx="14" fill="url(#p3-s2-bg)"/>
+          <text x="460" y="34" text-anchor="middle" fill="#bae6fd" font-size="13.5" font-weight="700">How grounded workspaces eliminate guesswork on your own readings</text>
+
+          <line x1="225" y1="118" x2="295" y2="118" stroke="#64748b" stroke-width="2.2"/>
+          <line x1="525" y1="118" x2="595" y2="118" stroke="#4fd6a8" stroke-width="2.2"/>
+
+          <rect x="35" y="64" width="190" height="108" rx="10" fill="#172554" stroke="#56b6ff" stroke-opacity="0.55"/>
+          <text x="130" y="96" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">Your Sources</text>
+          <text x="130" y="118" text-anchor="middle" fill="#bae6fd" font-size="10.5">PDFs &middot; Slides &middot; URLs</text>
+          <text x="130" y="138" text-anchor="middle" fill="#93c5fd" font-size="10">Pinned as closed scope</text>
+
+          <rect x="295" y="64" width="230" height="108" rx="10" fill="#2e1065" stroke="#a78bfa" stroke-opacity="0.55"/>
+          <text x="410" y="96" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">Grounded Workspace</text>
+          <text x="410" y="118" text-anchor="middle" fill="#ddd6fe" font-size="10.5">Retrieves exact matching</text>
+          <text x="410" y="138" text-anchor="middle" fill="#ddd6fe" font-size="10.5">paragraphs before replying</text>
+
+          <rect x="595" y="64" width="290" height="108" rx="10" fill="#0f3d3e" stroke="#4fd6a8" stroke-opacity="0.65"/>
+          <text x="740" y="94" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">Answer + Clickable Citations</text>
+          <text x="740" y="118" text-anchor="middle" fill="#ccfbf1" font-size="10.5">"Policy caps travel at $75/day [1]"</text>
+          <text x="740" y="138" text-anchor="middle" fill="#99f6e4" font-size="10">Click [1] &rarr; jumps to exact page</text>
+
+          <g filter="url(#p3-s2-glow)">
+            <circle r="3.5" fill="#56b6ff"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#p3-g1"/></animateMotion></circle>
+            <circle r="3.5" fill="#4fd6a8"><animateMotion dur="1.4s" begin="0.5s" repeatCount="indefinite"><mpath href="#p3-g2"/></animateMotion></circle>
+          </g>
+        </svg>
+      </div>
+      <p class="diagram-caption">This consumer pattern is actually lightweight RAG &mdash; the exact architecture we unpack technically in Part 6.</p>
+    </div>
+
+    <div class="concept-section">
+      <h4>3. Built-In Office, Browser &amp; Voice Tools</h4>
+      <p>Before installing another app, check what is already built into the suite you use at work or home. Microsoft 365, Google Workspace, modern browsers, and meeting platforms increasingly include native summarization, slide drafting, email triage, and voice transcription. Using an already-approved tool inside your organization's suite avoids creating Shadow AI (addressed in Part 8) and removes copy-paste friction.</p>
+    </div>
+
+    <div class="concept-section">
+      <h4>4. Easy Local AI on Your Own Laptop (No Coding Required)</h4>
+      <p>A surprising fact for newcomers: you can run capable AI models <strong>directly on a modern laptop with no internet connection and zero monthly fee</strong>. Two free, widely used tools make local setup straightforward:</p>
+
+      <div class="diagram-wrap">
+        <img src="/publications/images/ai/ai-local-laptop-vault.jpg" alt="Isometric dark-mode editorial illustration of an open laptop running a glowing AI core inside a translucent mint-green privacy dome disconnected from a dim cloud icon" class="editorial-img" />
+      </div>
+      <p class="diagram-caption">Local open-weight runners keep the entire model and conversation inside your own laptop &mdash; zero cloud upload, zero per-token fee, works on a flight.</p>
+
+      <p><strong>LM Studio</strong> gives you a clean graphical desktop app (Windows, macOS, Linux): install it like any regular program, search for an open-weight model that fits your laptop's RAM (the app shows a compatibility indicator before downloading), click download, and start chatting completely offline.</p>
+      <p><strong>Ollama</strong> gives you a lightweight installer and a single-line command for anyone comfortable opening a terminal &mdash; and it also exposes a local API you can connect to spreadsheets, notebooks, or coding tools later in Stages 2 and 3:</p>
+      <p class="code-label">Shell &middot; Running a local open-weight model with Ollama</p>
+      <pre class="code-block"><code># After installing Ollama from ollama.com (Windows / macOS / Linux):
+# Download and start an interactive local chat session (model choice is up to you)
+ollama run llama3.2
+
+# List models stored locally on your machine
+ollama list</code></pre>
+      <p>As a practical hardware guide, a laptop with <strong>8&ndash;16 GB of RAM</strong> runs compact 3B&ndash;8B parameter models comfortably for drafting, summarizing, and learning; larger models benefit from 32 GB+ RAM or a dedicated GPU. Local models will not replace top cloud frontier models on the hardest reasoning tasks, but for offline travel, private drafts, and cost-free experimentation, they are hard to beat.</p>
+    </div>
+
+    <h3>Public Tool Landscape (Capability Level)</h3>
+    <div class="platform-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Representative Public Tools</th>
+            <th>Setup Effort</th>
+            <th>Best Starting Use Case</th>
+            <th>Privacy Baseline</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>General Web / Mobile Assistants</td>
+            <td>ChatGPT, Claude, Gemini, Microsoft Copilot</td>
+            <td>None (browser or mobile app)</td>
+            <td>Daily writing, editing, explaining concepts, quick file review</td>
+            <td>Cloud-hosted; check opt-out settings; avoid confidential data on free tiers</td>
+          </tr>
+          <tr>
+            <td>Grounded Research &amp; Notebooks</td>
+            <td>NotebookLM, Perplexity, workspace Projects</td>
+            <td>None (upload files or search web)</td>
+            <td>Studying PDFs, comparing reports, fact-checking with clickable citations</td>
+            <td>Cloud-hosted; verify source links directly</td>
+          </tr>
+          <tr>
+            <td>Local Graphical Apps</td>
+            <td>LM Studio, Jan, GPT4All</td>
+            <td>5-minute desktop installer (point-and-click)</td>
+            <td>Private personal drafts, offline flights, testing open-weight models safely</td>
+            <td>100% local &mdash; prompts never leave your device</td>
+          </tr>
+          <tr>
+            <td>Local CLI / Developer Runners</td>
+            <td>Ollama</td>
+            <td>5-minute installer + one terminal command</td>
+            <td>Local automation, connecting notebooks/scripts to free local models</td>
+            <td>100% local &mdash; ideal sandbox before paying for API tokens</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Feature availability and free-tier quotas evolve frequently across providers; check each vendor's current documentation before committing to a paid tier (subscription tiers are compared in Part 11).</p>
+
+    <div class="concept-section">
+      <h4>A Simple 7-Day Starter Routine</h4>
+      <p>Instead of testing ten tools in one afternoon and abandoning all of them, pick <strong>one general web assistant</strong> and use it on <strong>one recurring 10-minute task</strong> every day for a week: summarizing a long email thread, rewriting a rough status update, turning meeting notes into a checklist, or explaining an unfamiliar report. Once that habit sticks, you will immediately feel where a free tier is enough and where deeper workflows (Stage 2) or paid plans (Stage 4) actually earn their keep.</p>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 920 185" role="img" aria-label="Seven-day starter habit roadmap: Days 1-2 Pick One Recurring Task, Days 3-5 Refine Prompt Structure, Days 6-7 Try One Grounded or Local Tool">
+          <defs>
+            <linearGradient id="p3-s5-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#111a2c"/></linearGradient>
+          </defs>
+          <rect x="0" y="0" width="920" height="185" rx="14" fill="url(#p3-s5-bg)"/>
+          <text x="460" y="32" text-anchor="middle" fill="#bae6fd" font-size="13.5" font-weight="700">One-week ramp from curiosity to dependable daily habit</text>
+
+          <rect x="36" y="54" width="260" height="104" rx="10" fill="#172554" stroke="#56b6ff" stroke-opacity="0.5"/>
+          <text x="56" y="80" fill="#56b6ff" font-size="10.5" font-family="monospace" font-weight="700">DAYS 1&ndash;2 &middot; ONE TASK</text>
+          <text x="56" y="104" fill="#ffffff" font-size="12.5" font-weight="700">Pick a 10-Min Habit</text>
+          <text x="56" y="126" fill="#cbd5e1" font-size="10.5">Email polish, meeting bullets,</text>
+          <text x="56" y="143" fill="#cbd5e1" font-size="10.5">or summarizing one PDF.</text>
+
+          <line x1="296" y1="106" x2="330" y2="106" stroke="#56b6ff" stroke-width="2"/>
+          <polygon points="326,101 334,106 326,111" fill="#56b6ff"/>
+
+          <rect x="334" y="54" width="252" height="104" rx="10" fill="#2e1065" stroke="#a78bfa" stroke-opacity="0.5"/>
+          <text x="354" y="80" fill="#a78bfa" font-size="10.5" font-family="monospace" font-weight="700">DAYS 3&ndash;5 &middot; STRUCTURE</text>
+          <text x="354" y="104" fill="#ffffff" font-size="12.5" font-weight="700">Save Reusable Briefs</text>
+          <text x="354" y="126" fill="#ddd6fe" font-size="10.5">Apply Part 4 patterns &amp; keep</text>
+          <text x="354" y="143" fill="#ddd6fe" font-size="10.5">your 3 best prompts in notes.</text>
+
+          <line x1="586" y1="106" x2="620" y2="106" stroke="#4fd6a8" stroke-width="2"/>
+          <polygon points="616,101 624,106 616,111" fill="#4fd6a8"/>
+
+          <rect x="624" y="54" width="260" height="104" rx="10" fill="#0f3d3e" stroke="#4fd6a8" stroke-opacity="0.55"/>
+          <text x="644" y="80" fill="#4fd6a8" font-size="10.5" font-family="monospace" font-weight="700">DAYS 6&ndash;7 &middot; EXPAND</text>
+          <text x="644" y="104" fill="#ffffff" font-size="12.5" font-weight="700">Add Grounded or Local</text>
+          <text x="644" y="126" fill="#ccfbf1" font-size="10.5">Try NotebookLM on a doc set</text>
+          <text x="644" y="143" fill="#ccfbf1" font-size="10.5">or LM Studio offline.</text>
+        </svg>
+      </div>
+      <p class="diagram-caption">Consistency on one familiar task builds far more judgment than signing up for a dozen tools at once.</p>
+    </div>
+
+    <div class="highlight-box">
+      <p>
+        <strong>Transferable takeaway:</strong> the best starting tool is the one with the lowest friction for a real task you already do this week. Build the habit on a free public assistant or a one-click local app first &mdash; upgrade to paid subscriptions only when you hit a measurable limit.
+      </p>
+    </div>
+
+    <div class="series-nav">
+      <a href="ai-capabilities-and-limits.html">
+        <span class="nav-dir">&larr; Previous &middot; Part 2</span>
+        What AI Can Do Today (and Where It Still Fails)
+      </a>
+      <a href="ai-prompting-patterns.html" class="next">
+        <span class="nav-dir">Next &middot; Part 4 &rarr;</span>
+        Prompting Patterns That Transfer Everywhere
+      </a>
+    </div>
+
+    <a href="/publications/publications.html" class="home-link">← Back to Publications</a>
+  </section>
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="/scripts/include-layout.js"></script>
+</body>
+</html>

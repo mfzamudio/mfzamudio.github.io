@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Part 6 — Projects, Custom Workflows &amp; RAG Explained Simply | Mario Zamudio</title>
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    .pub-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      color: var(--text);
+      padding: 40px 32px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin: 24px 0 36px;
+      text-align: center;
+    }
+    .pub-hero .series-label {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid var(--accent-mid);
+      border-radius: 20px;
+      padding: 4px 16px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .pub-hero h2 { color: #ffffff; font-size: 1.85rem; margin-bottom: 10px; }
+    .pub-hero h2::after { display: none !important; }
+    .pub-hero .subtitle { color: var(--text-muted); font-size: 1rem; max-width: 650px; margin: 0 auto; line-height: 1.65; }
+    .sixty-sec {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin: 0 0 32px;
+    }
+    .sixty-sec .sixty-label {
+      display: inline-block;
+      background: var(--purple-light);
+      color: var(--purple);
+      border: 1px solid rgba(167,139,250,0.35);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .sixty-sec p.intro { color: var(--text-muted); font-size: 0.92rem; margin: 0 0 14px; font-style: italic; }
+    .sixty-sec ol { margin: 0; padding-left: 22px; }
+    .sixty-sec li { font-size: 0.95rem; line-height: 1.85; color: var(--text); }
+    .sixty-sec li strong { color: #ffffff; }
+    .concept-section {
+      border-left: 3px solid var(--accent);
+      padding-left: 20px;
+      margin: 32px 0;
+    }
+    .concept-section h4 { color: var(--accent); font-size: 1.04rem; margin: 0 0 8px; }
+    .concept-section p { font-size: 0.94rem; color: var(--text); margin: 0 0 10px; line-height: 1.72; }
+    .diagram-wrap img.editorial-img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+    .platform-table {
+      margin: 24px 0;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    .platform-table table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 640px; }
+    .platform-table th, .platform-table td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); line-height: 1.55; }
+    .platform-table thead th { background: var(--surface-2); color: #ffffff; font-size: 0.8rem; font-weight: 700; }
+    .platform-table tbody td { color: var(--text); }
+    .platform-table tbody td:first-child { font-weight: 600; color: var(--purple); background: var(--purple-light); white-space: nowrap; }
+    .platform-table tbody tr:last-child td { border-bottom: none; }
+    .table-note { font-size: 0.8rem; color: var(--text-muted); font-style: italic; margin: 8px 2px 0; }
+    .highlight-box {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 24px 0;
+    }
+    .highlight-box p { margin: 0; font-size: 0.94rem; color: var(--text); line-height: 1.7; }
+    .series-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 40px 0 24px;
+    }
+    .series-nav a {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s, transform 0.2s;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    .series-nav a:hover { border-color: var(--accent); transform: translateY(-2px); color: #ffffff; }
+    .series-nav a .nav-dir { font-family: var(--mono); font-size: 0.74rem; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 4px; }
+    .series-nav a.next { text-align: right; }
+    @media (max-width: 600px) { .series-nav { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div id="header-placeholder"></div>
+
+<main class="project-detail">
+  <section>
+    <a href="practical-ai.html" class="home-link">← Back to Series Overview</a>
+
+    <div class="pub-hero">
+      <div class="series-label">Practical AI &middot; Stage 2 &middot; Part 6 of 12</div>
+      <h2>Projects, Custom Workflows &amp; RAG Explained Simply</h2>
+      <p class="subtitle">Stop re-explaining your rules every Monday morning. Learn how reusable workspaces evolve into Retrieval-Augmented Generation (RAG) &mdash; the universal architecture that lets AI answer accurately from your own documents with citations.</p>
+    </div>
+
+    <div class="sixty-sec">
+      <span class="sixty-label">In 60 seconds</span>
+      <p class="intro">Connecting AI to private knowledge follows three clean maturity levels:</p>
+      <ol>
+        <li><strong>Custom instructions &amp; Projects:</strong> Save your style rules, glossary, and a handful of reference files once so every new chat starts informed.</li>
+        <li><strong>Why brute-force pasting breaks down:</strong> Stuffing hundreds of docs into one prompt hits context limits, inflates token cost, and degrades accuracy ("lost in the middle").</li>
+        <li><strong>RAG (Retrieval-Augmented Generation):</strong> Search your document library first &rarr; pull only the top matching passages &rarr; hand those passages to the model &rarr; require citations.</li>
+        <li><strong>One pattern, every platform:</strong> Consumer "Projects/Gems/Notebooks" and enterprise vector search pipelines implement the exact same retrieve-then-generate idea.</li>
+      </ol>
+    </div>
+
+    <h3>From Blank Chats to Grounded Knowledge Systems</h3>
+    <p>
+      A standalone chat window suffers from amnesia: every new thread starts fresh without knowing your product terminology, writing templates, or internal policies. Moving beyond ad-hoc chatting does <em>not</em> mean training your own custom LLM &mdash; fine-tuning teaches style or narrow domain patterns, not fast-changing facts. Instead, almost every practical knowledge assistant uses <strong>context injection</strong> at small scale and <strong>RAG</strong> at larger scale.
+    </p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 960 245" role="img" aria-label="Three maturity levels for connecting private knowledge to AI: Ad-Hoc Chat, Reusable Projects, and Full RAG Pipeline">
+        <defs>
+          <linearGradient id="p6-s0-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#17153b"/></linearGradient>
+          <filter id="p6-s0-glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <path id="p6-m1" d="M295,134 L350,134"/>
+          <path id="p6-m2" d="M610,134 L665,134"/>
+        </defs>
+        <rect x="0" y="0" width="960" height="245" rx="14" fill="url(#p6-s0-bg)"/>
+        <text x="480" y="34" text-anchor="middle" fill="#bae6fd" font-size="14" font-weight="700">How knowledge grounding scales from one person to an entire company</text>
+
+        <line x1="295" y1="134" x2="350" y2="134" stroke="#475569" stroke-width="2.5"/>
+        <line x1="610" y1="134" x2="665" y2="134" stroke="#475569" stroke-width="2.5"/>
+
+        <rect x="30" y="62" width="265" height="146" rx="12" fill="#0e1422" stroke="#56b6ff" stroke-opacity="0.5"/>
+        <text x="48" y="88" fill="#56b6ff" font-size="10.5" font-family="monospace" font-weight="700">LEVEL 1 &middot; 1&ndash;3 FILES</text>
+        <text x="48" y="112" fill="#ffffff" font-size="13.5" font-weight="700">Direct Attachment</text>
+        <text x="48" y="136" fill="#cbd5e1" font-size="11">Paste or upload a PDF into</text>
+        <text x="48" y="154" fill="#cbd5e1" font-size="11">a single conversation thread.</text>
+        <text x="48" y="186" fill="#94a3bd" font-size="10" font-family="monospace">Zero setup &middot; one-off tasks</text>
+
+        <rect x="350" y="62" width="260" height="146" rx="12" fill="#0e1422" stroke="#a78bfa" stroke-opacity="0.55"/>
+        <text x="368" y="88" fill="#a78bfa" font-size="10.5" font-family="monospace" font-weight="700">LEVEL 2 &middot; 5&ndash;50 FILES</text>
+        <text x="368" y="112" fill="#ffffff" font-size="13.5" font-weight="700">Projects &amp; Notebooks</text>
+        <text x="368" y="136" fill="#cbd5e1" font-size="11">Persistent instructions +</text>
+        <text x="368" y="154" fill="#cbd5e1" font-size="11">reusable reference library.</text>
+        <text x="368" y="186" fill="#94a3bd" font-size="10" font-family="monospace">Personal &amp; small team use</text>
+
+        <rect x="665" y="62" width="265" height="146" rx="12" fill="#0e1422" stroke="#4fd6a8" stroke-opacity="0.6"/>
+        <text x="683" y="88" fill="#4fd6a8" font-size="10.5" font-family="monospace" font-weight="700">LEVEL 3 &middot; 100s&ndash;100,000s</text>
+        <text x="683" y="112" fill="#ffffff" font-size="13.5" font-weight="700">Managed / Custom RAG</text>
+        <text x="683" y="136" fill="#cbd5e1" font-size="11">Chunked, indexed, permission-</text>
+        <text x="683" y="154" fill="#cbd5e1" font-size="11">aware search + citations.</text>
+        <text x="683" y="186" fill="#94a3bd" font-size="10" font-family="monospace">Company wikis &amp; support</text>
+
+        <g filter="url(#p6-s0-glow)">
+          <circle r="4" fill="#56b6ff"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#p6-m1"/></animateMotion></circle>
+          <circle r="4" fill="#4fd6a8"><animateMotion dur="1.4s" begin="0.4s" repeatCount="indefinite"><mpath href="#p6-m2"/></animateMotion></circle>
+        </g>
+      </svg>
+    </div>
+    <p class="diagram-caption">Start at Level 2 before building custom infrastructure &mdash; many team needs are solved without writing a single line of vector-database code.</p>
+
+    <div class="concept-section">
+      <h4>1. Reusable Projects &amp; Custom Workspaces</h4>
+      <p>Every major assistant now offers a persistent workspace feature &mdash; <strong>Projects</strong> (Claude / ChatGPT), <strong>Gems</strong> (Gemini), <strong>Custom GPTs</strong>, or <strong>Copilot Agents</strong>. You configure two things once: a short <strong>system instruction</strong> (your role, preferred tone, formatting template, and rules) plus a small folder of <strong>reference files</strong> (brand guide, KPI definitions, project charter). Every fresh conversation inside that workspace inherits those rules automatically, keeping threads short and focused while staying consistent.</p>
+    </div>
+
+    <div class="concept-section">
+      <h4>2. Why You Cannot Just Paste Everything Into the Context Window</h4>
+      <p>Even with million-token context windows, dumping an entire company wiki into every single prompt creates three problems: <strong>cost</strong> (you pay to re-read the entire library on every question unless heavily cached), <strong>latency</strong> (huge prompts take longer to process), and <strong>distraction</strong> (irrelevant outdated drafts compete with the one paragraph that actually answers the question). Good retrieval is like an open-book exam where you turn straight to the two pages listed in the index instead of re-reading all 900 pages for each question.</p>
+    </div>
+
+    <div class="concept-section">
+      <h4>3. RAG Explained Simply (Two Phases: Index, Then Retrieve)</h4>
+      <p><strong>Retrieval-Augmented Generation (RAG)</strong> sounds intimidating, yet its mechanics are surprisingly intuitive. Think of it as a smart librarian paired with an articulate writer:</p>
+
+      <div class="diagram-wrap">
+        <img src="/publications/images/ai/ai-rag-library.jpg" alt="Isometric dark-mode editorial illustration of RAG showing a cyan search beam entering a dark filing cabinet of documents, pulling exactly three glowing bookmarked pages onto an AI desk to produce a cited answer card" class="editorial-img" />
+      </div>
+      <p class="diagram-caption">RAG visually: search the cabinet first, place only the three relevant bookmarked pages on the AI's desk, and require the reply to cite them.</p>
+
+      <p>Under the hood, every production RAG system runs two cleanly separated pipelines:</p>
+      <p><strong>Offline Indexing (runs when documents change):</strong> Split long documents into manageable <strong>chunks</strong> (for example, 300&ndash;600 words with slight overlap so sentences aren't sliced mid-thought), convert each chunk into a numeric meaning vector (an <strong>embedding</strong>) plus keyword index, and store it alongside metadata (title, date, owner, access permissions).</p>
+      <p><strong>Online Querying (runs when a user asks a question):</strong> Search the index using <strong>hybrid search</strong> (semantic meaning + exact keyword match for product codes or error numbers), retrieve the top 3&ndash;8 relevant chunks, inject them into the prompt with strict instructions to answer <em>only</em> from those chunks, and return the answer with clickable citations.</p>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 960 300" role="img" aria-label="Technical RAG architecture diagram showing Offline Ingestion Pipeline and Online Query and Generation Pipeline">
+          <defs>
+            <linearGradient id="p6-s3-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#141830"/></linearGradient>
+            <filter id="p6-s3-glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <path id="p6-i1" d="M210,104 L265,104"/>
+            <path id="p6-i2" d="M445,104 L500,104"/>
+            <path id="p6-i3" d="M680,104 L735,104"/>
+            <path id="p6-q1" d="M210,224 L265,224"/>
+            <path id="p6-q2" d="M445,224 L500,224"/>
+            <path id="p6-q3" d="M680,224 L735,224"/>
+            <path id="p6-idx" d="M830,136 L830,174 L355,174 L355,192"/>
+          </defs>
+          <rect x="0" y="0" width="960" height="300" rx="14" fill="url(#p6-s3-bg)"/>
+          <text x="480" y="32" text-anchor="middle" fill="#bae6fd" font-size="14" font-weight="700">RAG Architecture: Offline Indexing (top) feeds Online Retrieval &amp; Grounded Generation (bottom)</text>
+
+          <!-- Top lane -->
+          <text x="34" y="62" fill="#a78bfa" font-size="10.5" font-family="monospace" font-weight="700">OFFLINE INGESTION (WHEN DOCS UPDATE)</text>
+          <line x1="210" y1="104" x2="265" y2="104" stroke="#64748b" stroke-width="2"/>
+          <line x1="445" y1="104" x2="500" y2="104" stroke="#64748b" stroke-width="2"/>
+          <line x1="680" y1="104" x2="735" y2="104" stroke="#64748b" stroke-width="2"/>
+
+          <rect x="34" y="74" width="176" height="60" rx="9" fill="#1e1b4b" stroke="#a78bfa" stroke-opacity="0.55"/>
+          <text x="122" y="100" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">1. Source Docs</text>
+          <text x="122" y="118" text-anchor="middle" fill="#ddd6fe" font-size="9.5">PDFs, wikis, policies</text>
+
+          <rect x="265" y="74" width="180" height="60" rx="9" fill="#1e1b4b" stroke="#a78bfa" stroke-opacity="0.55"/>
+          <text x="355" y="100" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">2. Chunk + Tag</text>
+          <text x="355" y="118" text-anchor="middle" fill="#ddd6fe" font-size="9.5">Paragraphs + ACL metadata</text>
+
+          <rect x="500" y="74" width="180" height="60" rx="9" fill="#1e1b4b" stroke="#a78bfa" stroke-opacity="0.55"/>
+          <text x="590" y="100" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">3. Embed</text>
+          <text x="590" y="118" text-anchor="middle" fill="#ddd6fe" font-size="9.5">Vectors + keyword terms</text>
+
+          <rect x="735" y="74" width="190" height="60" rx="9" fill="#172554" stroke="#56b6ff" stroke-opacity="0.65"/>
+          <text x="830" y="100" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">4. Search Index</text>
+          <text x="830" y="118" text-anchor="middle" fill="#bae6fd" font-size="9.5">Hybrid vector + BM25</text>
+
+          <!-- Bridge from Index to Retrieve -->
+          <path d="M830,134 L830,168 L355,168 L355,194" fill="none" stroke="#56b6ff" stroke-width="1.8" stroke-dasharray="5 4"/>
+
+          <!-- Bottom lane -->
+          <text x="34" y="184" fill="#4fd6a8" font-size="10.5" font-family="monospace" font-weight="700">ONLINE QUERY (EVERY USER QUESTION)</text>
+          <line x1="210" y1="224" x2="265" y2="224" stroke="#64748b" stroke-width="2"/>
+          <line x1="445" y1="224" x2="500" y2="224" stroke="#64748b" stroke-width="2"/>
+          <line x1="680" y1="224" x2="735" y2="224" stroke="#4fd6a8" stroke-width="2.2"/>
+
+          <rect x="34" y="194" width="176" height="60" rx="9" fill="#172554" stroke="#56b6ff" stroke-opacity="0.55"/>
+          <text x="122" y="220" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">User Question</text>
+          <text x="122" y="238" text-anchor="middle" fill="#bae6fd" font-size="9.5">+ user permissions</text>
+
+          <rect x="265" y="194" width="180" height="60" rx="9" fill="#0c4a6e" stroke="#38bdf8" stroke-opacity="0.6"/>
+          <text x="355" y="220" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">Retrieve Top-K</text>
+          <text x="355" y="238" text-anchor="middle" fill="#e0f2fe" font-size="9.5">Filter by ACL &rarr; 3&ndash;8 chunks</text>
+
+          <rect x="500" y="194" width="180" height="60" rx="9" fill="#2e1065" stroke="#a78bfa" stroke-opacity="0.6"/>
+          <text x="590" y="220" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">LLM Synthesizes</text>
+          <text x="590" y="238" text-anchor="middle" fill="#ede9fe" font-size="9.5">Question + top chunks</text>
+
+          <rect x="735" y="194" width="190" height="60" rx="9" fill="#0f3d3e" stroke="#4fd6a8" stroke-opacity="0.7"/>
+          <text x="830" y="220" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">Cited Answer</text>
+          <text x="830" y="238" text-anchor="middle" fill="#ccfbf1" font-size="9.5">Verifiable source links</text>
+
+          <g filter="url(#p6-s3-glow)">
+            <circle r="3.5" fill="#c4b5fd"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#p6-i1"/></animateMotion></circle>
+            <circle r="3.5" fill="#c4b5fd"><animateMotion dur="1.4s" begin="0.4s" repeatCount="indefinite"><mpath href="#p6-i2"/></animateMotion></circle>
+            <circle r="3.5" fill="#56b6ff"><animateMotion dur="1.4s" begin="0.8s" repeatCount="indefinite"><mpath href="#p6-i3"/></animateMotion></circle>
+            <circle r="3.5" fill="#56b6ff"><animateMotion dur="1.4s" begin="0.2s" repeatCount="indefinite"><mpath href="#p6-q1"/></animateMotion></circle>
+            <circle r="3.5" fill="#4fd6a8"><animateMotion dur="1.4s" begin="0.6s" repeatCount="indefinite"><mpath href="#p6-q2"/></animateMotion></circle>
+            <circle r="4" fill="#4fd6a8"><animateMotion dur="1.4s" begin="1.0s" repeatCount="indefinite"><mpath href="#p6-q3"/></animateMotion></circle>
+          </g>
+          <text x="480" y="282" text-anchor="middle" fill="#94a3bd" font-size="11">Notice ACL filtering happens BEFORE chunks reach the LLM so users never see answers derived from restricted files</text>
+        </svg>
+      </div>
+      <p class="diagram-caption">Most "RAG quality problems" are actually chunking or retrieval problems &mdash; if the right paragraph was not retrieved, no LLM can invent it.</p>
+    </div>
+
+    <div class="concept-section">
+      <h4>4. Same Pattern, Every Ecosystem</h4>
+      <p>Whether you click "Upload files" in a consumer notebook or deploy an enterprise search service, the underlying pattern is identical:</p>
+    </div>
+
+    <div class="platform-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Capability Layer</th>
+            <th>Consumer / Personal Tools</th>
+            <th>Enterprise SaaS Suites</th>
+            <th>Custom / Cloud Architecture</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Persistent Instructions</td>
+            <td>Projects, Gems, Custom GPTs</td>
+            <td>Team / Enterprise Workspace Templates</td>
+            <td>Versioned system prompt files in Git</td>
+          </tr>
+          <tr>
+            <td>Document Indexing</td>
+            <td>NotebookLM, uploaded project files</td>
+            <td>Microsoft 365 Copilot Graph, Google Workspace search</td>
+            <td>Chunking pipelines + managed vector/hybrid search</td>
+          </tr>
+          <tr>
+            <td>Access Control (ACLs)</td>
+            <td>Single user account</td>
+            <td>Inherits SharePoint / Drive permissions</td>
+            <td>Document-level metadata filters enforced at query time</td>
+          </tr>
+          <tr>
+            <td>Citation Verification</td>
+            <td>Inline clickable source footnotes</td>
+            <td>Links back to live internal docs</td>
+            <td>Chunk IDs returned alongside generated response</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Capability-level mapping &mdash; verify specific file-count limits and connector support in each vendor's current documentation.</p>
+
+    <div class="highlight-box">
+      <p>
+        <strong>Transferable takeaway:</strong> before paying for fine-tuning or custom model hosting, ask whether persistent instructions + clean document retrieval (RAG) solves 90% of the problem. It is faster to update, cheaper to maintain, and gives every reader a verifiable citation.
+      </p>
+    </div>
+
+    <div class="series-nav">
+      <a href="ai-everyday-data-analysis.html">
+        <span class="nav-dir">&larr; Previous &middot; Part 5</span>
+        AI for Everyday Data Analysis
+      </a>
+      <a href="ai-tools-and-agents.html" class="next">
+        <span class="nav-dir">Next &middot; Part 7 &rarr;</span>
+        AI That Acts: Tools, Connectors &amp; Agents
+      </a>
+    </div>
+
+    <a href="/publications/publications.html" class="home-link">← Back to Publications</a>
+  </section>
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="/scripts/include-layout.js"></script>
+</body>
+</html>

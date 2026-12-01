@@ -6,7 +6,7 @@
 
 ## About
 
-Solution Architect and ML/Data Engineer based in Niagara Falls, ON, Canada. Currently architecting cloud-native integration and AI systems at **Corus Consulting** (Sep 2025, remote) — deploying IBM webMethods on Kubernetes (Helm), building LLM-powered diagnostic agents, and delivering CI/CD pipelines for financial services clients across Latin America.
+Solution Architect and ML/Data Engineer based in Niagara Falls, ON, Canada. Currently working as a **Business Analyst at Scotiabank** (Technology Program Management & Transformation · IB Data Engineering), supporting cloud data platform enablement for International Banking — building on 15+ years of enterprise integration (IBM webMethods, Kubernetes/Helm), cloud delivery, and AI-assisted engineering across financial services and telecom.
 
 Completed a **Master of Data Analytics** at the University of Niagara Falls Canada (GPA 4.13, President's Distinction List, 2024–2026). Capstone: production-grade ML system with Random Forest (AUC 0.98), K-Means segmentation, and a live Streamlit dashboard on Google BigQuery.
 
@@ -137,6 +137,25 @@ The first skill any new platform assumes. Fundamentals (DDL/DML/DQL) through sch
 | Part 14 | [SQL Style & Best Practices](publications/sql-style-best-practices.html) |
 | Code | [sql-for-data-platforms — GitHub](https://github.com/mfzamudio/sql-for-data-platforms) |
 
+**Practical AI: From Foundations to Enterprise** — 12-Part Series (December 2026)
+A vendor-agnostic AI series designed in four incremental stages: accessible fundamentals and public/local tools for any reader (Stage 1, Parts 1–4), applied data analysis, RAG, and agents (Stage 2, Parts 5–7), corporate privacy, deployment models, and production governance (Stage 3, Parts 8–10), and AI pricing, cost control, budgeting, and an interactive vanilla-JS cost estimator (Stage 4, Parts 11–12).
+
+| Part | Title |
+|------|-------|
+| Landing | [Series Overview](publications/practical-ai.html) |
+| Part 1 | [How Modern AI Actually Works](publications/ai-how-it-works.html) |
+| Part 2 | [What AI Can Do Today (and Where It Still Fails)](publications/ai-capabilities-and-limits.html) |
+| Part 3 | [Getting Started: Public & Easy-to-Use AI Tools](publications/ai-getting-started-tools.html) |
+| Part 4 | [Prompting Patterns That Transfer Everywhere](publications/ai-prompting-patterns.html) |
+| Part 5 | [AI for Everyday Data Analysis](publications/ai-everyday-data-analysis.html) |
+| Part 6 | [Projects, Custom Workflows & RAG Explained Simply](publications/ai-workflows-and-rag.html) |
+| Part 7 | [AI That Acts: Tools, Connectors & Agents](publications/ai-tools-and-agents.html) |
+| Part 8 | [Corporate Readiness: Privacy, Security & Shadow AI](publications/ai-corporate-privacy-security.html) |
+| Part 9 | [Deployment Patterns: SaaS, API, Cloud or Local](publications/ai-deployment-patterns.html) |
+| Part 10 | [Quality & Governance in Production](publications/ai-quality-and-governance.html) |
+| Part 11 | [AI Pricing & Subscriptions Decoded](publications/ai-pricing-and-subscriptions.html) |
+| Part 12 | [Cost Control, Budgeting & Interactive Calculator](publications/ai-cost-control-budgeting.html) |
+
 ---
 
 ## Technical Skills
@@ -179,4 +198,4 @@ The first skill any new platform assumes. Fundamentals (DDL/DML/DQL) through sch
 
 ---
 
-*Static site — HTML/CSS/JS, dark theme, published via GitHub Pages. Last updated: June 2026.*
+*Static site — HTML/CSS/JS, dark theme, published via GitHub Pages. Last updated: December 2026.*

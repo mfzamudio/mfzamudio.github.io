@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Part 7 — AI That Acts: Tools, Connectors &amp; Agents | Mario Zamudio</title>
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    .pub-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      color: var(--text);
+      padding: 40px 32px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin: 24px 0 36px;
+      text-align: center;
+    }
+    .pub-hero .series-label {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid var(--accent-mid);
+      border-radius: 20px;
+      padding: 4px 16px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .pub-hero h2 { color: #ffffff; font-size: 1.85rem; margin-bottom: 10px; }
+    .pub-hero h2::after { display: none !important; }
+    .pub-hero .subtitle { color: var(--text-muted); font-size: 1rem; max-width: 650px; margin: 0 auto; line-height: 1.65; }
+    .sixty-sec {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin: 0 0 32px;
+    }
+    .sixty-sec .sixty-label {
+      display: inline-block;
+      background: var(--purple-light);
+      color: var(--purple);
+      border: 1px solid rgba(167,139,250,0.35);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .sixty-sec p.intro { color: var(--text-muted); font-size: 0.92rem; margin: 0 0 14px; font-style: italic; }
+    .sixty-sec ol { margin: 0; padding-left: 22px; }
+    .sixty-sec li { font-size: 0.95rem; line-height: 1.85; color: var(--text); }
+    .sixty-sec li strong { color: #ffffff; }
+    .concept-section {
+      border-left: 3px solid var(--accent);
+      padding-left: 20px;
+      margin: 32px 0;
+    }
+    .concept-section h4 { color: var(--accent); font-size: 1.04rem; margin: 0 0 8px; }
+    .concept-section p { font-size: 0.94rem; color: var(--text); margin: 0 0 10px; line-height: 1.72; }
+    .diagram-wrap img.editorial-img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+    .platform-table {
+      margin: 24px 0;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    .platform-table table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 620px; }
+    .platform-table th, .platform-table td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); line-height: 1.55; }
+    .platform-table thead th { background: var(--surface-2); color: #ffffff; font-size: 0.8rem; font-weight: 700; }
+    .platform-table tbody td { color: var(--text); }
+    .platform-table tbody td:first-child { font-weight: 600; color: var(--purple); background: var(--purple-light); white-space: nowrap; }
+    .platform-table tbody tr:last-child td { border-bottom: none; }
+    .table-note { font-size: 0.8rem; color: var(--text-muted); font-style: italic; margin: 8px 2px 0; }
+    .highlight-box {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 24px 0;
+    }
+    .highlight-box p { margin: 0; font-size: 0.94rem; color: var(--text); line-height: 1.7; }
+    .series-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 40px 0 24px;
+    }
+    .series-nav a {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s, transform 0.2s;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    .series-nav a:hover { border-color: var(--accent); transform: translateY(-2px); color: #ffffff; }
+    .series-nav a .nav-dir { font-family: var(--mono); font-size: 0.74rem; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 4px; }
+    .series-nav a.next { text-align: right; }
+    @media (max-width: 600px) { .series-nav { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div id="header-placeholder"></div>
+
+<main class="project-detail">
+  <section>
+    <a href="practical-ai.html" class="home-link">← Back to Series Overview</a>
+
+    <div class="pub-hero">
+      <div class="series-label">Practical AI &middot; Stage 2 &middot; Part 7 of 12</div>
+      <h2>AI That Acts: Tools, Connectors (MCP) &amp; Agents</h2>
+      <p class="subtitle">Chat answers questions; agents take multi-step actions. Understand tool calling, standardized connectors, and the architectural discipline that separates genuinely useful agents from fragile over-engineering.</p>
+    </div>
+
+    <div class="sixty-sec">
+      <span class="sixty-label">In 60 seconds</span>
+      <p class="intro">Three building blocks explain what the industry means by "agentic AI":</p>
+      <ol>
+        <li><strong>Tool calling:</strong> The model does not just emit prose &mdash; it emits a structured request to run a calculator, SQL query, web search, or API call.</li>
+        <li><strong>Standardized connectors (such as MCP):</strong> A uniform plug-and-play protocol so one database or ticketing connector works across multiple AI apps instead of rebuilding custom glue for each vendor.</li>
+        <li><strong>Agent loop:</strong> A model running in a cycle &mdash; <code>Plan &rarr; Call Tool &rarr; Observe Result &rarr; Adjust &rarr; Finish</code> &mdash; until a goal is met.</li>
+        <li><strong>The architecture rule:</strong> If a fixed script or deterministic workflow solves the task reliably, <em>do not</em> use an agent. Save agents for genuinely open-ended work.</li>
+      </ol>
+    </div>
+
+    <h3>From Chat Box to Action Loop</h3>
+    <p>
+      Early AI assistants were trapped inside a text box: you copied data in, read a suggestion, and performed every action manually. Modern AI applications give models controlled access to <strong>tools</strong> &mdash; reading files, querying databases, running tests, searching documentation, or drafting tickets. When an application lets a model decide <em>which</em> tools to invoke across multiple steps based on intermediate feedback, you have an <strong>AI agent</strong>.
+    </p>
+
+    <div class="concept-section">
+      <h4>1. Tool Calling: Giving Models Deterministic Hands</h4>
+      <p>A common misconception is that the AI model itself executes SQL or calls your API. It does not. Instead, your application advertises a catalog of allowed tools (names, descriptions, and strict parameter schemas). When the model decides it needs live data, it returns a structured JSON request; <strong>your application validates permissions, executes the tool, and hands the exact result back to the model</strong> to synthesize the final answer.</p>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 920 275" role="img" aria-label="Sequence diagram of Tool Calling between User, App Host, AI Model, and External Tool or Database">
+          <defs>
+            <linearGradient id="p7-s1-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#17153b"/></linearGradient>
+          </defs>
+          <rect x="0" y="0" width="920" height="275" rx="14" fill="url(#p7-s1-bg)"/>
+          <text x="460" y="32" text-anchor="middle" fill="#bae6fd" font-size="13.5" font-weight="700">Sequence diagram: the model requests a tool; your app controls execution</text>
+
+          <!-- 3 Lifelines -->
+          <rect x="65" y="48" width="150" height="32" rx="8" fill="#172554" stroke="#56b6ff"/>
+          <text x="140" y="69" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">APP / HOST</text>
+          <line x1="140" y1="80" x2="140" y2="256" stroke="#334155" stroke-width="2" stroke-dasharray="5 4"/>
+
+          <rect x="385" y="48" width="150" height="32" rx="8" fill="#2e1065" stroke="#a78bfa"/>
+          <text x="460" y="69" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">AI MODEL</text>
+          <line x1="460" y1="80" x2="460" y2="256" stroke="#334155" stroke-width="2" stroke-dasharray="5 4"/>
+
+          <rect x="705" y="48" width="150" height="32" rx="8" fill="#0f3d3e" stroke="#4fd6a8"/>
+          <text x="780" y="69" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">TOOL / DB / API</text>
+          <line x1="780" y1="80" x2="780" y2="256" stroke="#334155" stroke-width="2" stroke-dasharray="5 4"/>
+
+          <!-- 1 -->
+          <line x1="140" y1="108" x2="450" y2="108" stroke="#56b6ff" stroke-width="2"/>
+          <polygon points="446,103 456,108 446,113" fill="#56b6ff"/>
+          <text x="300" y="101" text-anchor="middle" fill="#bae6fd" font-size="10.5" font-family="monospace">1. Question + tool schemas</text>
+
+          <!-- 2 -->
+          <line x1="460" y1="142" x2="150" y2="142" stroke="#a78bfa" stroke-width="2" stroke-dasharray="6 3"/>
+          <polygon points="154,137 144,142 154,147" fill="#a78bfa"/>
+          <text x="300" y="135" text-anchor="middle" fill="#ddd6fe" font-size="10.5" font-family="monospace">2. Call get_sales(region="West")</text>
+
+          <!-- 3 -->
+          <line x1="140" y1="176" x2="770" y2="176" stroke="#4fd6a8" stroke-width="2"/>
+          <polygon points="766,171 776,176 766,181" fill="#4fd6a8"/>
+          <text x="460" y="169" text-anchor="middle" fill="#99f6e4" font-size="10.5" font-family="monospace">3. App checks auth &amp; executes read-only query</text>
+
+          <!-- 4 -->
+          <line x1="780" y1="210" x2="470" y2="210" stroke="#4fd6a8" stroke-width="2" stroke-dasharray="6 3"/>
+          <polygon points="474,205 464,210 474,215" fill="#4fd6a8"/>
+          <text x="620" y="203" text-anchor="middle" fill="#ccfbf1" font-size="10.5" font-family="monospace">4. Exact result: $142,800</text>
+
+          <!-- 5 -->
+          <line x1="460" y1="242" x2="150" y2="242" stroke="#56b6ff" stroke-width="2.2"/>
+          <polygon points="154,237 144,242 154,247" fill="#56b6ff"/>
+          <text x="300" y="235" text-anchor="middle" fill="#ffffff" font-size="10.5" font-family="monospace" font-weight="700">5. Grounded answer to user</text>
+        </svg>
+      </div>
+      <p class="diagram-caption">Because your host application executes every tool call, you stay in full control of credentials, read-only boundaries, and logging.</p>
+    </div>
+
+    <div class="concept-section">
+      <h4>2. Standardized Connectors (MCP): USB-C for AI Tools</h4>
+      <p>Without a standard, connecting 5 AI clients to 10 enterprise systems (databases, Git, ticketing, observability, cloud storage) meant writing and maintaining 50 custom integrations. Standardized protocols &mdash; most notably the <strong>Model Context Protocol (MCP)</strong>, now adopted broadly across desktop assistants, IDEs, and enterprise platforms &mdash; turn that N&times;M tangle into a clean plug-in interface: build a connector once, and any compatible AI client can discover and call its tools safely.</p>
+
+      <div class="diagram-wrap">
+        <img src="/publications/images/ai/ai-agent-tools.jpg" alt="Dark-mode editorial illustration of a central glowing AI core connected through uniform modular plug-in connectors to a database cylinder, code terminal, API gear, and document search tool inside an orbital feedback loop" class="editorial-img" />
+      </div>
+      <p class="diagram-caption">Standardized connectors decouple the AI model from your operational systems &mdash; the exact same "learn the pattern, avoid lock-in" principle applied to tool integration.</p>
+    </div>
+
+    <div class="concept-section">
+      <h4>3. Inside an Agent Loop (and Required Safety Rails)</h4>
+      <p>An agent runs the tool-calling pattern inside a loop: it inspects an error log, queries a metric, reads a configuration file, tests a fix, and stops once verification passes. Coding assistants and diagnostic agents are already delivering measurable value here because <strong>code tests and logs give crisp objective feedback</strong> on whether each step worked.</p>
+      <p>Without explicit boundaries, however, an unconstrained loop can burn tokens rapidly or trigger unintended side effects. Every production agent needs four hard rails: <strong>(1) step and token caps</strong> to stop runaway loops; <strong>(2) least-privilege read-only defaults</strong>; <strong>(3) explicit human approval before any destructive or external write action</strong> (sending emails, modifying databases, issuing refunds); and <strong>(4) full trace logging</strong> of every tool call.</p>
+    </div>
+
+    <div class="concept-section">
+      <h4>4. When to Use an Agent vs. Plain Automation</h4>
+      <p>Because agents make multiple LLM calls per task, they are slower, pricier, and less predictable than a fixed workflow. Use the simplest pattern that solves the problem reliably:</p>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 920 220" role="img" aria-label="Decision flowchart comparing Deterministic Script, Single LLM Step, Fixed Multi-Step Workflow, and Autonomous Agent">
+          <defs>
+            <linearGradient id="p7-s4-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#111a2c"/></linearGradient>
+          </defs>
+          <rect x="0" y="0" width="920" height="220" rx="14" fill="url(#p7-s4-bg)"/>
+          <text x="460" y="34" text-anchor="middle" fill="#bae6fd" font-size="13.5" font-weight="700">Architectural Escalation Ladder: start at the left, move right only when needed</text>
+
+          <rect x="26" y="58" width="204" height="134" rx="10" fill="#0f3d3e" stroke="#4fd6a8" stroke-opacity="0.6"/>
+          <text x="42" y="84" fill="#4fd6a8" font-size="10" font-family="monospace" font-weight="700">1 &middot; PLAIN CODE</text>
+          <text x="42" y="108" fill="#ffffff" font-size="12.5" font-weight="700">Script / SQL / Cron</text>
+          <text x="42" y="130" fill="#ccfbf1" font-size="10.5">Fixed rules &amp; exact math.</text>
+          <text x="42" y="148" fill="#ccfbf1" font-size="10.5">Fastest, cheapest,</text>
+          <text x="42" y="166" fill="#ccfbf1" font-size="10.5">100% predictable.</text>
+
+          <rect x="248" y="58" width="204" height="134" rx="10" fill="#172554" stroke="#56b6ff" stroke-opacity="0.55"/>
+          <text x="264" y="84" fill="#56b6ff" font-size="10" font-family="monospace" font-weight="700">2 &middot; SINGLE CALL</text>
+          <text x="264" y="108" fill="#ffffff" font-size="12.5" font-weight="700">Prompt + Schema</text>
+          <text x="264" y="130" fill="#dbeafe" font-size="10.5">Classify, extract JSON,</text>
+          <text x="264" y="148" fill="#dbeafe" font-size="10.5">summarize a document</text>
+          <text x="264" y="166" fill="#dbeafe" font-size="10.5">in one predictable step.</text>
+
+          <rect x="470" y="58" width="204" height="134" rx="10" fill="#2e1065" stroke="#a78bfa" stroke-opacity="0.55"/>
+          <text x="486" y="84" fill="#a78bfa" font-size="10" font-family="monospace" font-weight="700">3 &middot; WORKFLOW</text>
+          <text x="486" y="108" fill="#ffffff" font-size="12.5" font-weight="700">Fixed AI Pipeline</text>
+          <text x="486" y="130" fill="#ede9fe" font-size="10.5">Known step order:</text>
+          <text x="486" y="148" fill="#ede9fe" font-size="10.5">Retrieve &rarr; Draft &rarr;</text>
+          <text x="486" y="166" fill="#ede9fe" font-size="10.5">Validate &rarr; Route.</text>
+
+          <rect x="692" y="58" width="204" height="134" rx="10" fill="#3b1d2e" stroke="#f59e0b" stroke-opacity="0.6"/>
+          <text x="708" y="84" fill="#fcd34d" font-size="10" font-family="monospace" font-weight="700">4 &middot; AGENT LOOP</text>
+          <text x="708" y="108" fill="#ffffff" font-size="12.5" font-weight="700">Dynamic Tool Loop</text>
+          <text x="708" y="130" fill="#fef3c7" font-size="10.5">Unknown path: debugging,</text>
+          <text x="708" y="148" fill="#fef3c7" font-size="10.5">incident investigation,</text>
+          <text x="708" y="166" fill="#fef3c7" font-size="10.5">open-ended research.</text>
+        </svg>
+      </div>
+      <p class="diagram-caption">Moving one step further right than necessary adds latency, cost, and failure modes without adding value.</p>
+    </div>
+
+    <h3>Workflows vs. Agents at a Glance</h3>
+    <div class="platform-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>Deterministic Workflow + AI Step</th>
+            <th>Autonomous Tool-Using Agent</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Control Flow</td>
+            <td>Explicitly coded by engineers (A &rarr; B &rarr; C).</td>
+            <td>Chosen dynamically by the model at runtime.</td>
+          </tr>
+          <tr>
+            <td>Cost Predictability</td>
+            <td>High &mdash; fixed number of calls per item.</td>
+            <td>Variable &mdash; grows quickly if retries or long loops occur.</td>
+          </tr>
+          <tr>
+            <td>Best Real-World Fit</td>
+            <td>Invoice extraction, ticket routing, nightly reporting.</td>
+            <td>Software engineering, multi-system incident diagnostics, deep research.</td>
+          </tr>
+          <tr>
+            <td>Minimum Safeguard</td>
+            <td>Schema validation + dead-letter queue.</td>
+            <td>Step limits, read-only defaults, human approval on writes, full audit logs.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Stage 2 wraps up individual and technical workflows; Stage 3 shifts to corporate privacy, architecture, and governance.</p>
+
+    <div class="highlight-box">
+      <p>
+        <strong>Transferable takeaway:</strong> give AI tools so it stops guessing, standardize those connections with open protocols like MCP, and reserve autonomous agent loops for problems whose steps genuinely cannot be scripted in advance.
+      </p>
+    </div>
+
+    <div class="series-nav">
+      <a href="ai-workflows-and-rag.html">
+        <span class="nav-dir">&larr; Previous &middot; Part 6</span>
+        Projects, Custom Workflows &amp; RAG Explained Simply
+      </a>
+      <a href="ai-corporate-privacy-security.html" class="next">
+        <span class="nav-dir">Next &middot; Part 8 &rarr;</span>
+        Corporate Readiness: Privacy, Security &amp; Shadow AI
+      </a>
+    </div>
+
+    <a href="/publications/publications.html" class="home-link">← Back to Publications</a>
+  </section>
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="/scripts/include-layout.js"></script>
+</body>
+</html>

@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Part 1 — How Modern AI Actually Works | Mario Zamudio</title>
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    .pub-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      color: var(--text);
+      padding: 40px 32px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin: 24px 0 36px;
+      text-align: center;
+    }
+    .pub-hero .series-label {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid var(--accent-mid);
+      border-radius: 20px;
+      padding: 4px 16px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .pub-hero h2 { color: #ffffff; font-size: 1.85rem; margin-bottom: 10px; }
+    .pub-hero h2::after { display: none !important; }
+    .pub-hero .subtitle { color: var(--text-muted); font-size: 1rem; max-width: 640px; margin: 0 auto; line-height: 1.65; }
+    .sixty-sec {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin: 0 0 32px;
+    }
+    .sixty-sec .sixty-label {
+      display: inline-block;
+      background: var(--purple-light);
+      color: var(--purple);
+      border: 1px solid rgba(167,139,250,0.35);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .sixty-sec p.intro { color: var(--text-muted); font-size: 0.92rem; margin: 0 0 14px; font-style: italic; }
+    .sixty-sec ol { margin: 0; padding-left: 22px; }
+    .sixty-sec li { font-size: 0.95rem; line-height: 1.85; color: var(--text); }
+    .sixty-sec li strong { color: #ffffff; }
+    .concept-section {
+      border-left: 3px solid var(--accent);
+      padding-left: 20px;
+      margin: 32px 0;
+    }
+    .concept-section h4 { color: var(--accent); font-size: 1.04rem; margin: 0 0 8px; }
+    .concept-section p { font-size: 0.94rem; color: var(--text); margin: 0 0 10px; line-height: 1.72; }
+    .diagram-wrap img.editorial-img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+    .platform-table {
+      margin: 24px 0;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    .platform-table table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 620px; }
+    .platform-table th, .platform-table td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); line-height: 1.55; }
+    .platform-table thead th { background: var(--surface-2); color: #ffffff; font-size: 0.8rem; font-weight: 700; }
+    .platform-table tbody td { color: var(--text); }
+    .platform-table tbody td:first-child { font-weight: 600; color: var(--purple); background: var(--purple-light); white-space: nowrap; }
+    .platform-table tbody tr:last-child td { border-bottom: none; }
+    .table-note { font-size: 0.8rem; color: var(--text-muted); font-style: italic; margin: 8px 2px 0; }
+    .highlight-box {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 24px 0;
+    }
+    .highlight-box p { margin: 0; font-size: 0.94rem; color: var(--text); line-height: 1.7; }
+    .series-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 40px 0 24px;
+    }
+    .series-nav a {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s, transform 0.2s;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    .series-nav a:hover { border-color: var(--accent); transform: translateY(-2px); color: #ffffff; }
+    .series-nav a .nav-dir { font-family: var(--mono); font-size: 0.74rem; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 4px; }
+    .series-nav a.next { text-align: right; }
+    @media (max-width: 600px) { .series-nav { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div id="header-placeholder"></div>
+
+<main class="project-detail">
+  <section>
+    <a href="practical-ai.html" class="home-link">← Back to Series Overview</a>
+
+    <div class="pub-hero">
+      <div class="series-label">Practical AI &middot; Stage 1 &middot; Part 1 of 12</div>
+      <h2>How Modern AI Actually Works (Without the Math)</h2>
+      <p class="subtitle">You do not need a machine learning degree to use AI effectively &mdash; you just need four clear mental models. Once you know what happens behind the chat box, prompting, reliability, and pricing all make sense.</p>
+    </div>
+
+    <div class="sixty-sec">
+      <span class="sixty-label">In 60 seconds</span>
+      <p class="intro">Every major generative AI assistant &mdash; ChatGPT, Claude, Gemini, Copilot, or a local open-weight model &mdash; runs on the same four mechanics:</p>
+      <ol>
+        <li><strong>Tokens:</strong> AI does not read full words or letters; it splits text into chunks (~3/4 of an English word on average).</li>
+        <li><strong>Next-token prediction:</strong> It generates the most probable continuation given your prompt &mdash; not a lookup in a verified database.</li>
+        <li><strong>Context window:</strong> Its working desk. Everything you paste plus the conversation history must fit on that desk; once something scrolls off, the model cannot see it.</li>
+        <li><strong>Hallucinations are a feature of probability:</strong> A confident, fluent guess looks identical to a verified fact unless the system is grounded with search or source files.</li>
+      </ol>
+    </div>
+
+    <h3>The Mental Model Behind Every AI Tool</h3>
+    <p>
+      Most confusion around modern AI comes from treating a Large Language Model (LLM) as if it were a search engine or a human brain. It is neither. A search engine retrieves stored web pages verbatim; a database returns exact stored rows. An LLM compresses statistical patterns from massive collections of text, code, and media into billions of numeric weights during training, and then uses those patterns to <em>compose</em> a brand-new response one token at a time.
+    </p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 1000 290" role="img" aria-label="Flow diagram: How an LLM turns a prompt into a response through tokenization, attention, next-token choice, and streaming">
+        <defs>
+          <linearGradient id="s0-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#17153b"/></linearGradient>
+          <filter id="s0-glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <linearGradient id="s0-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient>
+          <linearGradient id="s0-purple" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#4c1d95"/></linearGradient>
+          <linearGradient id="s0-teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0284c7"/><stop offset="1" stop-color="#0c4a6e"/></linearGradient>
+          <linearGradient id="s0-mint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d9488"/><stop offset="1" stop-color="#134e4a"/></linearGradient>
+          <path id="s0-p1" d="M210,145 L265,145"/>
+          <path id="s0-p2" d="M465,145 L520,145"/>
+          <path id="s0-p3" d="M720,145 L775,145"/>
+          <path id="s0-loop" d="M620,193 C620,248 365,248 365,193"/>
+        </defs>
+        <rect x="0" y="0" width="1000" height="290" rx="14" fill="url(#s0-bg)"/>
+        <text x="500" y="42" text-anchor="middle" fill="#bae6fd" font-size="15" font-weight="700">Inside a single AI reply: tokenize &rarr; score probabilities &rarr; append one token at a time</text>
+
+        <g stroke="#475569" stroke-width="2.5" fill="none">
+          <line x1="210" y1="145" x2="265" y2="145"/>
+          <line x1="465" y1="145" x2="520" y2="145"/>
+          <line x1="720" y1="145" x2="775" y2="145"/>
+          <path d="M620,193 C620,248 365,248 365,193" stroke="#64748b" stroke-dasharray="5 5"/>
+        </g>
+
+        <g>
+          <rect x="25" y="97" width="185" height="96" rx="12" fill="url(#s0-blue)" stroke="#93c5fd" stroke-opacity="0.5"/>
+          <text x="117.5" y="130" text-anchor="middle" fill="#bae6fd" font-size="10.5" font-weight="700">STEP 1</text>
+          <text x="117.5" y="152" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">Prompt &amp; Tokens</text>
+          <text x="117.5" y="172" text-anchor="middle" fill="#dbeafe" font-size="9.5">Text split into chunks</text>
+        </g>
+        <g>
+          <rect x="265" y="97" width="200" height="96" rx="12" fill="url(#s0-purple)" stroke="#c4b5fd" stroke-opacity="0.5"/>
+          <text x="365" y="130" text-anchor="middle" fill="#ddd6fe" font-size="10.5" font-weight="700">STEP 2</text>
+          <text x="365" y="152" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">Context + Attention</text>
+          <text x="365" y="172" text-anchor="middle" fill="#ede9fe" font-size="9.5">Weighs every token together</text>
+        </g>
+        <g>
+          <rect x="520" y="97" width="200" height="96" rx="12" fill="url(#s0-teal)" stroke="#7dd3fc" stroke-opacity="0.5"/>
+          <text x="620" y="130" text-anchor="middle" fill="#bae6fd" font-size="10.5" font-weight="700">STEP 3</text>
+          <text x="620" y="152" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">Next-Token Choice</text>
+          <text x="620" y="172" text-anchor="middle" fill="#e0f2fe" font-size="9.5">Picks likely next piece</text>
+        </g>
+        <g>
+          <rect x="775" y="97" width="200" height="96" rx="12" fill="url(#s0-mint)" stroke="#5eead4" stroke-opacity="0.5"/>
+          <text x="875" y="130" text-anchor="middle" fill="#99f6e4" font-size="10.5" font-weight="700">STEP 4</text>
+          <text x="875" y="152" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">Streamed Answer</text>
+          <text x="875" y="172" text-anchor="middle" fill="#ccfbf1" font-size="9.5">Repeats until stop token</text>
+        </g>
+
+        <g fill="#bae6fd" filter="url(#s0-glow)">
+          <circle r="4"><animateMotion dur="1.5s" begin="0.0s" repeatCount="indefinite"><mpath href="#s0-p1"/></animateMotion></circle>
+          <circle r="4"><animateMotion dur="1.5s" begin="0.5s" repeatCount="indefinite"><mpath href="#s0-p2"/></animateMotion></circle>
+          <circle r="4"><animateMotion dur="1.5s" begin="1.0s" repeatCount="indefinite"><mpath href="#s0-p3"/></animateMotion></circle>
+          <circle r="3.5" fill="#c4b5fd"><animateMotion dur="2.2s" begin="0.3s" repeatCount="indefinite"><mpath href="#s0-loop"/></animateMotion></circle>
+        </g>
+        <text x="492" y="264" text-anchor="middle" fill="#94a3bd" font-size="11">Loop: each generated token is fed back into the context window to predict the one after it</text>
+      </svg>
+    </div>
+    <p class="diagram-caption">Because the model generates sequentially, every earlier word in the conversation steers the probability of every later word.</p>
+
+    <div class="concept-section">
+      <h4>1. Tokens: The Unit of Reading, Memory, and Billing</h4>
+      <p>Before a model processes your message, a <strong>tokenizer</strong> breaks the text into small pieces called <strong>tokens</strong>. Common short words ("data", "budget") are usually one token; longer or less common words ("tokenization", "micro-partitions") split into two or three; punctuation and spaces count too. As a handy rule of thumb in English, <strong>1,000 tokens is roughly 750 words</strong> (about one and a half single-spaced pages). Other languages, dense code, and JSON can use more tokens per idea.</p>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 920 270" role="img" aria-label="Animated tokenization breakdown showing a 4-word sentence splitting into 7 color-coded tokens with sequential scan highlight">
+          <defs>
+            <linearGradient id="s1-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#111a2c"/></linearGradient>
+            <linearGradient id="s1-bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#56b6ff"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+          </defs>
+          <rect x="0" y="0" width="920" height="270" rx="14" fill="url(#s1-bg)"/>
+          <text x="460" y="34" text-anchor="middle" fill="#bae6fd" font-size="14" font-weight="700">How a sentence becomes tokens (4 English words &rarr; 7 tokens)</text>
+
+          <!-- Original human sentence -->
+          <rect x="190" y="52" width="540" height="40" rx="8" fill="#0e1422" stroke="#334155"/>
+          <text x="215" y="77" fill="#94a3bd" font-size="11" font-family="monospace">INPUT:</text>
+          <text x="490" y="77" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="600">"Budgeting AI costs smartly."</text>
+
+          <!-- Animated connector arrow -->
+          <line x1="460" y1="92" x2="460" y2="122" stroke="#56b6ff" stroke-width="2" stroke-dasharray="4 3"/>
+          <polygon points="454,118 466,118 460,126" fill="#56b6ff"/>
+          <text x="530" y="112" fill="#56b6ff" font-size="10.5" font-family="monospace">TOKENIZER</text>
+
+          <!-- 7 Token pills with sequential animated highlight -->
+          <g font-family="monospace">
+            <g>
+              <rect x="44" y="134" width="114" height="52" rx="9" fill="#172554" stroke="#56b6ff" stroke-width="1.6">
+                <animate attributeName="stroke-opacity" values="0.35;1;0.35" dur="3.5s" begin="0.0s" repeatCount="indefinite"/>
+              </rect>
+              <text x="101" y="156" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="700">Budget</text>
+              <text x="101" y="175" text-anchor="middle" fill="#93c5fd" font-size="10">token #1</text>
+            </g>
+            <g>
+              <rect x="172" y="134" width="84" height="52" rx="9" fill="#2e1065" stroke="#a78bfa" stroke-width="1.6">
+                <animate attributeName="stroke-opacity" values="0.35;1;0.35" dur="3.5s" begin="0.5s" repeatCount="indefinite"/>
+              </rect>
+              <text x="214" y="156" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="700">ing</text>
+              <text x="214" y="175" text-anchor="middle" fill="#ddd6fe" font-size="10">token #2</text>
+            </g>
+            <g>
+              <rect x="270" y="134" width="94" height="52" rx="9" fill="#134e4a" stroke="#4fd6a8" stroke-width="1.6">
+                <animate attributeName="stroke-opacity" values="0.35;1;0.35" dur="3.5s" begin="1.0s" repeatCount="indefinite"/>
+              </rect>
+              <text x="317" y="156" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="700">&middot;AI</text>
+              <text x="317" y="175" text-anchor="middle" fill="#99f6e4" font-size="10">token #3</text>
+            </g>
+            <g>
+              <rect x="378" y="134" width="114" height="52" rx="9" fill="#172554" stroke="#56b6ff" stroke-width="1.6">
+                <animate attributeName="stroke-opacity" values="0.35;1;0.35" dur="3.5s" begin="1.5s" repeatCount="indefinite"/>
+              </rect>
+              <text x="435" y="156" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="700">&middot;costs</text>
+              <text x="435" y="175" text-anchor="middle" fill="#93c5fd" font-size="10">token #4</text>
+            </g>
+            <g>
+              <rect x="506" y="134" width="118" height="52" rx="9" fill="#2e1065" stroke="#a78bfa" stroke-width="1.6">
+                <animate attributeName="stroke-opacity" values="0.35;1;0.35" dur="3.5s" begin="2.0s" repeatCount="indefinite"/>
+              </rect>
+              <text x="565" y="156" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="700">&middot;smart</text>
+              <text x="565" y="175" text-anchor="middle" fill="#ddd6fe" font-size="10">token #5</text>
+            </g>
+            <g>
+              <rect x="638" y="134" width="84" height="52" rx="9" fill="#134e4a" stroke="#4fd6a8" stroke-width="1.6">
+                <animate attributeName="stroke-opacity" values="0.35;1;0.35" dur="3.5s" begin="2.5s" repeatCount="indefinite"/>
+              </rect>
+              <text x="680" y="156" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="700">ly</text>
+              <text x="680" y="175" text-anchor="middle" fill="#99f6e4" font-size="10">token #6</text>
+            </g>
+            <g>
+              <rect x="736" y="134" width="140" height="52" rx="9" fill="#1e293b" stroke="#94a3bd" stroke-width="1.4">
+                <animate attributeName="stroke-opacity" values="0.35;1;0.35" dur="3.5s" begin="3.0s" repeatCount="indefinite"/>
+              </rect>
+              <text x="806" y="156" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="700">.</text>
+              <text x="806" y="175" text-anchor="middle" fill="#cbd5e1" font-size="10">token #7 (punct.)</text>
+            </g>
+          </g>
+
+          <!-- Rule of thumb bar -->
+          <rect x="110" y="212" width="700" height="36" rx="8" fill="#0e1422" stroke="#1e293b"/>
+          <rect x="114" y="216" width="10" height="28" rx="4" fill="url(#s1-bar)"/>
+          <text x="466" y="235" text-anchor="middle" fill="#e7ecf6" font-size="11.5">Rule of thumb: 1,000 tokens &asymp; 750 English words (&asymp; 1.5 pages) &middot; Leading spaces (&middot;) and suffixes often count as separate pieces</text>
+        </svg>
+      </div>
+      <p class="diagram-caption">Illustrative tokenization example (exact splits vary slightly by vendor tokenizer, but the sub-word principle is identical across models).</p>
+
+      <p>Why should a non-technical user care about tokens? Three practical reasons: they explain why models occasionally stumble on character-level puzzles (counting the exact number of "r"s in a word), they determine how much text fits inside a conversation, and in Stage 4 (Parts 11&ndash;12) you will see that <strong>tokens are the exact currency of AI pricing</strong>.</p>
+    </div>
+
+    <div class="concept-section">
+      <h4>2. Training vs. Inference: Why Knowledge Has a Cutoff</h4>
+      <p>Building an AI model happens in two distinct phases. During <strong>training</strong> (pre-training plus alignment/fine-tuning), the provider feeds enormous datasets through thousands of GPUs so the model learns grammar, reasoning patterns, facts, and how to follow instructions politely and safely. Once training finishes, those weights are frozen. Everything you do in a chat app is <strong>inference</strong> &mdash; running your prompt through those frozen weights.</p>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 960 320" role="img" aria-label="Architecture and sequence diagram showing Training ending at a Knowledge Cutoff wall versus Inference using Web Search or File Grounding to bring fresh facts across the wall">
+          <defs>
+            <linearGradient id="s2-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#151335"/></linearGradient>
+            <filter id="s2-glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <path id="s2-train" d="M180,126 L265,126"/>
+            <path id="s2-plain" d="M630,126 L725,126"/>
+            <path id="s2-ground" d="M630,234 L725,234"/>
+          </defs>
+          <rect x="0" y="0" width="960" height="320" rx="14" fill="url(#s2-bg)"/>
+          <text x="480" y="34" text-anchor="middle" fill="#bae6fd" font-size="14.5" font-weight="700">Architecture: Training freezes knowledge; Grounding bridges fresh facts at Inference</text>
+
+          <!-- Left Phase: Training -->
+          <rect x="24" y="54" width="388" height="236" rx="12" fill="#0e1422" stroke="#334155"/>
+          <text x="44" y="78" fill="#a78bfa" font-size="11" font-family="monospace" font-weight="700">PHASE 1 &middot; TRAINING (OFFLINE, MONTHS)</text>
+
+          <rect x="44" y="96" width="136" height="62" rx="9" fill="#1e1b4b" stroke="#a78bfa" stroke-opacity="0.55"/>
+          <text x="112" y="123" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">Public Text</text>
+          <text x="112" y="141" text-anchor="middle" fill="#ddd6fe" font-size="9.5">&amp; Code Corpora</text>
+
+          <line x1="180" y1="126" x2="265" y2="126" stroke="#64748b" stroke-width="2.2"/>
+
+          <rect x="265" y="96" width="128" height="62" rx="9" fill="#1e3a8a" stroke="#56b6ff" stroke-opacity="0.6"/>
+          <text x="329" y="123" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">Frozen Weights</text>
+          <text x="329" y="141" text-anchor="middle" fill="#bae6fd" font-size="9.5">Billions of numbers</text>
+
+          <rect x="44" y="182" width="349" height="88" rx="9" fill="#111a2c" stroke="#1e293b"/>
+          <text x="60" y="206" fill="#cbd5e1" font-size="11.5" font-weight="700">What is baked into the weights:</text>
+          <text x="60" y="226" fill="#94a3bd" font-size="10.5">&bull; Language fluency, reasoning patterns &amp; coding idioms</text>
+          <text x="60" y="244" fill="#94a3bd" font-size="10.5">&bull; Historical facts only up to the training cutoff date</text>
+          <text x="60" y="262" fill="#f59e0b" font-size="10.5">&bull; ZERO access to private files or yesterday's events</text>
+
+          <!-- Cutoff Wall -->
+          <line x1="436" y1="54" x2="436" y2="290" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="7 5"/>
+          <rect x="394" y="294" width="84" height="20" rx="4" fill="#451a03"/>
+          <text x="436" y="308" text-anchor="middle" fill="#fcd34d" font-size="9.5" font-family="monospace" font-weight="700">CUTOFF WALL</text>
+
+          <!-- Right Phase: Inference -->
+          <rect x="460" y="54" width="476" height="236" rx="12" fill="#0e1422" stroke="#334155"/>
+          <text x="480" y="78" fill="#56b6ff" font-size="11" font-family="monospace" font-weight="700">PHASE 2 &middot; INFERENCE (EVERY CHAT TURN, SECONDS)</text>
+
+          <!-- Path A: Standalone model -->
+          <rect x="480" y="96" width="150" height="60" rx="9" fill="#172554" stroke="#56b6ff" stroke-opacity="0.5"/>
+          <text x="555" y="122" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">Prompt Alone</text>
+          <text x="555" y="140" text-anchor="middle" fill="#bae6fd" font-size="9.5">Uses frozen memory</text>
+
+          <line x1="630" y1="126" x2="725" y2="126" stroke="#64748b" stroke-width="2.2"/>
+
+          <rect x="725" y="96" width="192" height="60" rx="9" fill="#3b1d2e" stroke="#fb7185" stroke-opacity="0.55"/>
+          <text x="821" y="122" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">Outdated / Guessing</text>
+          <text x="821" y="140" text-anchor="middle" fill="#fecdd3" font-size="9.5">Stale on new or private facts</text>
+
+          <!-- Path B: Grounded with Search/Files -->
+          <rect x="480" y="198" width="150" height="72" rx="9" fill="#134e4a" stroke="#4fd6a8" stroke-opacity="0.65"/>
+          <text x="555" y="222" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">Prompt + Context</text>
+          <text x="555" y="240" text-anchor="middle" fill="#99f6e4" font-size="9.5">Live web search or</text>
+          <text x="555" y="254" text-anchor="middle" fill="#99f6e4" font-size="9.5">attached PDF / data</text>
+
+          <line x1="630" y1="234" x2="725" y2="234" stroke="#4fd6a8" stroke-width="2.4"/>
+
+          <rect x="725" y="198" width="192" height="72" rx="9" fill="#0f3d3e" stroke="#4fd6a8" stroke-opacity="0.7"/>
+          <text x="821" y="226" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">Grounded Answer</text>
+          <text x="821" y="245" text-anchor="middle" fill="#ccfbf1" font-size="9.5">Current facts + verifiable</text>
+          <text x="821" y="259" text-anchor="middle" fill="#ccfbf1" font-size="9.5">source citations</text>
+
+          <!-- Animated particles -->
+          <g filter="url(#s2-glow)">
+            <circle r="3.5" fill="#c4b5fd"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#s2-train"/></animateMotion></circle>
+            <circle r="3.5" fill="#fb7185"><animateMotion dur="1.8s" begin="0.2s" repeatCount="indefinite"><mpath href="#s2-plain"/></animateMotion></circle>
+            <circle r="4" fill="#4fd6a8"><animateMotion dur="1.5s" begin="0.4s" repeatCount="indefinite"><mpath href="#s2-ground"/></animateMotion></circle>
+          </g>
+        </svg>
+      </div>
+      <p class="diagram-caption">When an assistant knows today's news or your company policy, it is because the app fetched that context at inference time &mdash; not because the model was retrained overnight.</p>
+
+      <p>Because weights are frozen at a knowledge cutoff date, a standalone model does not automatically know yesterday's stock price, your company's new HR policy, or a product released last week. When modern assistants answer current questions accurately, it is because the application around the model ran a <strong>web search or file lookup first</strong> and pasted the retrieved snippets into the prompt before the model wrote its reply.</p>
+    </div>
+
+    <div class="concept-section">
+      <h4>3. Context Window: Working Memory, Not Long-Term Memory</h4>
+      <p>Every conversation has a maximum <strong>context window</strong> &mdash; measured in tokens &mdash; that holds the system instructions, any files you uploaded, every earlier message in that thread, and the model's replies. Modern flagship models handle hundreds of thousands (or even a million+) tokens at once, enough for a whole book or a large codebase.</p>
+
+      <div class="diagram-wrap">
+        <img src="/publications/images/ai/ai-context-desk.jpg" alt="Isometric dark-mode editorial illustration of an AI context window as a glowing working desk holding system rules, a document folder, and recent chat messages while older messages slide off the edge into darkness" class="editorial-img" />
+      </div>
+      <p class="diagram-caption">The context window behaves like a finite glowing working desk: system rules, attached files, and recent messages stay in view while older turns eventually slide off the edge.</p>
+
+      <p>Still, bigger does not mean unlimited attention. Filling a huge chat thread with five unrelated topics dilutes focus and raises cost &mdash; a phenomenon researchers call <em>context degradation</em> or "lost in the middle." The simplest habit you can adopt immediately: <strong>start a fresh chat when you switch tasks</strong>, and summarize long threads before continuing.</p>
+    </div>
+
+    <div class="concept-section">
+      <h4>4. Temperature, Sampling &amp; Why Hallucinations Happen</h4>
+      <p>At each step, the model computes a probability distribution over tens of thousands of candidate next tokens. A setting called <strong>temperature</strong> controls how adventurous that choice is: low temperature picks the highest-probability tokens (consistent, predictable, great for extraction and code), while higher temperature allows less common choices (varied, creative, useful for brainstorming).</p>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 920 260" role="img" aria-label="Side-by-side probability bar charts comparing Low Temperature 0.1 sharp peak versus High Temperature 0.9 flatter creative distribution">
+          <defs>
+            <linearGradient id="s4-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#111a2c"/></linearGradient>
+          </defs>
+          <rect x="0" y="0" width="920" height="260" rx="14" fill="url(#s4-bg)"/>
+          <text x="460" y="34" text-anchor="middle" fill="#bae6fd" font-size="14" font-weight="700">Same prompt ("The quarterly review should emphasize ___"): how Temperature reshapes token probabilities</text>
+
+          <!-- Left panel: Low Temp -->
+          <rect x="28" y="54" width="418" height="184" rx="10" fill="#0e1422" stroke="#1e3a8a"/>
+          <text x="48" y="78" fill="#56b6ff" font-size="12" font-family="monospace" font-weight="700">LOW TEMPERATURE (0.1) &middot; CONSISTENT</text>
+
+          <text x="48" y="112" fill="#e7ecf6" font-size="11.5" font-family="monospace">revenue</text>
+          <rect x="135" y="99" width="246" height="18" rx="4" fill="#56b6ff"/>
+          <text x="392" y="112" fill="#bae6fd" font-size="11" font-family="monospace">82%</text>
+
+          <text x="48" y="144" fill="#cbd5e1" font-size="11.5" font-family="monospace">margins</text>
+          <rect x="135" y="131" width="33" height="18" rx="4" fill="#3b82f6" fill-opacity="0.75"/>
+          <text x="178" y="144" fill="#94a3bd" font-size="11" font-family="monospace">11%</text>
+
+          <text x="48" y="176" fill="#94a3bd" font-size="11.5" font-family="monospace">risks</text>
+          <rect x="135" y="163" width="15" height="18" rx="4" fill="#64748b" fill-opacity="0.7"/>
+          <text x="160" y="176" fill="#94a3bd" font-size="11" font-family="monospace">5%</text>
+
+          <text x="48" y="208" fill="#94a3bd" font-size="11.5" font-family="monospace">culture</text>
+          <rect x="135" y="195" width="6" height="18" rx="3" fill="#64748b" fill-opacity="0.5"/>
+          <text x="150" y="208" fill="#64748b" font-size="11" font-family="monospace">2%</text>
+
+          <!-- Right panel: High Temp -->
+          <rect x="474" y="54" width="418" height="184" rx="10" fill="#0e1422" stroke="#4c1d95"/>
+          <text x="494" y="78" fill="#a78bfa" font-size="12" font-family="monospace" font-weight="700">HIGH TEMPERATURE (0.9) &middot; CREATIVE</text>
+
+          <text x="494" y="112" fill="#e7ecf6" font-size="11.5" font-family="monospace">revenue</text>
+          <rect x="581" y="99" width="102" height="18" rx="4" fill="#a78bfa"/>
+          <text x="693" y="112" fill="#ddd6fe" font-size="11" font-family="monospace">34%</text>
+
+          <text x="494" y="144" fill="#e7ecf6" font-size="11.5" font-family="monospace">margins</text>
+          <rect x="581" y="131" width="78" height="18" rx="4" fill="#8b5cf6"/>
+          <text x="669" y="144" fill="#ddd6fe" font-size="11" font-family="monospace">26%</text>
+
+          <text x="494" y="176" fill="#e7ecf6" font-size="11.5" font-family="monospace">risks</text>
+          <rect x="581" y="163" width="63" height="18" rx="4" fill="#4fd6a8" fill-opacity="0.85"/>
+          <text x="654" y="176" fill="#99f6e4" font-size="11" font-family="monospace">21%</text>
+
+          <text x="494" y="208" fill="#e7ecf6" font-size="11.5" font-family="monospace">culture</text>
+          <rect x="581" y="195" width="57" height="18" rx="4" fill="#56b6ff" fill-opacity="0.8"/>
+          <text x="648" y="208" fill="#bae6fd" font-size="11" font-family="monospace">19%</text>
+        </svg>
+      </div>
+      <p class="diagram-caption">Illustrative probability distribution: low temperature concentrates probability on the safest next word; high temperature spreads probability across surprising alternatives.</p>
+
+      <p>This same probability engine explains <strong>hallucinations</strong>. The model is optimized to produce plausible, well-structured continuations &mdash; not to say "I don't know" by default. If you ask for a legal citation, an obscure historical date, or a number from a document you never attached, the model may assemble a completely convincing, grammatically flawless answer that never existed. Understanding this removes the mystery: <strong>fluency is not accuracy</strong>. Ground the model with source text or explicit permission to say "not found in the provided information."</p>
+
+      <div class="diagram-wrap">
+        <img src="/publications/images/ai/ai-hallucination-cartoon.jpg" alt="Split-panel dark-mode editorial cartoon contrasting an ungrounded AI robot painting an imaginary castle and chart from probability dice in front of an empty bookshelf on the left, versus the same robot wearing reading glasses and checking an open book with a magnifying glass next to a verified checkmark on the right" class="editorial-img" />
+      </div>
+      <p class="diagram-caption">Left: without a source on the shelf, probability happily paints a fluent mirage. Right: give the model a real document and require verification, and the same engine produces a grounded result.</p>
+
+      <p class="code-label">Practical example &middot; Grounding a question</p>
+      <pre class="code-block"><code>Weak:   "What is our company's travel meal reimbursement limit?"
+        -> Model guesses a typical industry number (hallucination risk).
+
+Strong: "Using ONLY the pasted policy below, state the daily meal limit
+         for domestic travel. If the document does not specify one, reply
+         'Not stated in policy.' [paste policy text]"</code></pre>
+    </div>
+
+    <div class="concept-section">
+      <h4>5. Four Model Families You Will See Everywhere</h4>
+      <p>Whether you look at OpenAI, Anthropic, Google, Microsoft, or open-weight models, providers now organize their lineups around the same four capability roles rather than one monolithic model:</p>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 920 320" role="img" aria-label="2D positioning map plotting Fast Small Chat, Frontier Generalist, Reasoning Thinking, and Open-Weight Local model families by Speed and Cost Efficiency versus Reasoning Depth">
+          <defs>
+            <linearGradient id="s5-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#141830"/></linearGradient>
+          </defs>
+          <rect x="0" y="0" width="920" height="320" rx="14" fill="url(#s5-bg)"/>
+          <text x="460" y="34" text-anchor="middle" fill="#bae6fd" font-size="14" font-weight="700">Choosing the right model family: Speed &amp; Cost Efficiency vs. Reasoning Depth</text>
+
+          <!-- Axes -->
+          <line x1="90" y1="264" x2="865" y2="264" stroke="#475569" stroke-width="2"/>
+          <line x1="90" y1="264" x2="90" y2="58" stroke="#475569" stroke-width="2"/>
+          <line x1="478" y1="62" x2="478" y2="264" stroke="#1e293b" stroke-dasharray="5 5"/>
+          <line x1="90" y1="162" x2="865" y2="162" stroke="#1e293b" stroke-dasharray="5 5"/>
+
+          <text x="478" y="294" text-anchor="middle" fill="#94a3bd" font-size="11.5" font-family="monospace">REASONING DEPTH &amp; TASK COMPLEXITY &rarr;</text>
+          <text x="34" y="162" text-anchor="middle" fill="#94a3bd" font-size="11.5" font-family="monospace" transform="rotate(-90 34 162)">SPEED &amp; COST EFFICIENCY &rarr;</text>
+
+          <!-- Node 1: Fast / Small -->
+          <g>
+            <circle cx="240" cy="106" r="24" fill="#172554" stroke="#56b6ff" stroke-width="2"/>
+            <circle cx="240" cy="106" r="24" fill="none" stroke="#56b6ff" stroke-opacity="0.5">
+              <animate attributeName="r" values="24;34;24" dur="3s" repeatCount="indefinite"/>
+              <animate attributeName="stroke-opacity" values="0.6;0;0.6" dur="3s" repeatCount="indefinite"/>
+            </circle>
+            <text x="240" y="110" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">FAST</text>
+            <text x="278" y="100" fill="#ffffff" font-size="12.5" font-weight="700">Fast / Small Chat</text>
+            <text x="278" y="118" fill="#94a3bd" font-size="10.5">Triage, summaries, high volume</text>
+          </g>
+
+          <!-- Node 2: Frontier Generalist -->
+          <g>
+            <circle cx="595" cy="120" r="26" fill="#2e1065" stroke="#a78bfa" stroke-width="2"/>
+            <text x="595" y="124" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">CORE</text>
+            <text x="636" y="114" fill="#ffffff" font-size="12.5" font-weight="700">Frontier Generalist</text>
+            <text x="636" y="132" fill="#94a3bd" font-size="10.5">Daily drafting, docs, SQL &amp; code</text>
+          </g>
+
+          <!-- Node 3: Reasoning -->
+          <g>
+            <circle cx="685" cy="212" r="26" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2"/>
+            <text x="685" y="216" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">THINK</text>
+            <text x="726" y="206" fill="#ffffff" font-size="12.5" font-weight="700">Reasoning Models</text>
+            <text x="726" y="224" fill="#94a3bd" font-size="10.5">Hard logic, math, architecture</text>
+          </g>
+
+          <!-- Node 4: Local / Open-Weight -->
+          <g>
+            <circle cx="240" cy="212" r="24" fill="#134e4a" stroke="#4fd6a8" stroke-width="2"/>
+            <text x="240" y="216" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">LOCAL</text>
+            <text x="278" y="206" fill="#ffffff" font-size="12.5" font-weight="700">Open-Weight / Local</text>
+            <text x="278" y="224" fill="#94a3bd" font-size="10.5">Offline privacy, zero token fee</text>
+          </g>
+        </svg>
+      </div>
+      <p class="diagram-caption">Most mature workflows mix model families rather than sending every simple prompt to the heaviest reasoning model (a key cost-control lever in Part 12).</p>
+    </div>
+
+    <div class="platform-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Model Category</th>
+            <th>How It Behaves</th>
+            <th>Best Everyday Uses</th>
+            <th>Trade-Off</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Fast / Small Chat Models</td>
+            <td>Low latency, lightweight, replies almost immediately.</td>
+            <td>Quick edits, summaries, classification, simple Q&amp;A, high-volume tasks.</td>
+            <td>Less reliable on multi-step logic or nuanced edge cases.</td>
+          </tr>
+          <tr>
+            <td>Frontier Generalist Models</td>
+            <td>Broad knowledge, strong writing, coding, and multimodal understanding (text + images + PDFs).</td>
+            <td>Drafting reports, analyzing documents, writing SQL/Python, complex brainstorming.</td>
+            <td>Higher cost per call than small models.</td>
+          </tr>
+          <tr>
+            <td>Reasoning ("Thinking") Models</td>
+            <td>Spends extra hidden tokens checking intermediate steps before answering.</td>
+            <td>Architecture trade-offs, math/logic verification, tough debugging, multi-constraint planning.</td>
+            <td>Slower responses; hidden thinking tokens add to API bills (covered in Part 11).</td>
+          </tr>
+          <tr>
+            <td>Open-Weight / Local Models</td>
+            <td>Downloadable weights (e.g., Llama, Qwen, Mistral, Gemma families) you can run on your own hardware or private cloud.</td>
+            <td>Offline use, sensitive drafts, learning locally at zero per-token cost.</td>
+            <td>Bounded by your laptop RAM/GPU; very large frontier tasks still favor cloud models.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Capability-level taxonomy &mdash; vendor model names change frequently, but these four roles remain consistent across ecosystems.</p>
+
+    <div class="highlight-box">
+      <p>
+        <strong>Transferable takeaway:</strong> an LLM is a pattern-completion engine operating inside a finite working desk (the context window). Give it clear context, keep threads focused on one task, and ground factual claims in real documents or tools &mdash; and those exact habits will carry you through every platform you ever touch.
+      </p>
+    </div>
+
+    <div class="series-nav">
+      <a href="practical-ai.html">
+        <span class="nav-dir">&larr; Overview</span>
+        Practical AI: Series Overview
+      </a>
+      <a href="ai-capabilities-and-limits.html" class="next">
+        <span class="nav-dir">Next &middot; Part 2 &rarr;</span>
+        What AI Can Do Today (and Where It Still Fails)
+      </a>
+    </div>
+
+    <a href="/publications/publications.html" class="home-link">← Back to Publications</a>
+  </section>
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="/scripts/include-layout.js"></script>
+</body>
+</html>

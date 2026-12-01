@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Practical AI: From Foundations to Enterprise | Mario Zamudio</title>
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    .pub-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      color: var(--text);
+      padding: 44px 32px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin: 24px 0 36px;
+      text-align: center;
+    }
+    .pub-hero .series-label {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid var(--accent-mid);
+      border-radius: 20px;
+      padding: 4px 16px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .pub-hero h2 {
+      color: #ffffff;
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+    .pub-hero h2::after { display: none !important; }
+    .pub-hero .subtitle {
+      color: var(--text-muted);
+      font-size: 1.04rem;
+      max-width: 660px;
+      margin: 0 auto;
+      line-height: 1.65;
+    }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin: 24px 0 32px;
+    }
+    .pillar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .pillar-card.purple { border-top-color: var(--purple); }
+    .pillar-card.mint { border-top-color: var(--mint); }
+    .pillar-card h3 {
+      font-size: 1.02rem;
+      margin: 0 0 8px;
+      color: #ffffff;
+      text-align: left;
+    }
+    .pillar-card h3::after { display: none; }
+    .pillar-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.65;
+    }
+    .stage-heading {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 30px 0 6px;
+    }
+    .stage-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0 0 14px;
+      line-height: 1.6;
+    }
+    .series-parts.stage-grid {
+      margin: 12px 0 24px;
+    }
+    .part-link.pending {
+      opacity: 0.62;
+      border-style: dashed;
+      cursor: default;
+    }
+    .part-link.pending:hover {
+      transform: none;
+      border-color: var(--border);
+      box-shadow: none;
+    }
+    .part-link.pending .part-number {
+      color: var(--text-faint);
+    }
+    .highlight-box {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 24px 0;
+    }
+    .highlight-box p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .series-note {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin: 12px 2px 28px;
+      line-height: 1.65;
+    }
+  </style>
+</head>
+<body>
+<div id="header-placeholder"></div>
+
+<main class="project-detail">
+  <section>
+    <a href="/publications/publications.html" class="home-link">← Back to Publications</a>
+
+    <div class="pub-hero">
+      <div class="series-label">Vendor-Agnostic Guide &mdash; 12-Part Series</div>
+      <h2>Practical AI: From Foundations to Enterprise</h2>
+      <p class="subtitle">Understand how modern AI actually works, start using public tools effectively today, connect AI to real data and workflows, and plan corporate governance and budgets &mdash; without locking into a single vendor.</p>
+    </div>
+
+    <h3>Why Learn the Pattern Behind AI</h3>
+    <p>
+      AI products change every few weeks: new model names, new subscriptions, new buttons. Underneath the branding, however, the same core ideas drive every major platform &mdash; whether you open ChatGPT, Claude, Gemini, Microsoft Copilot, a cloud platform like Bedrock or Vertex AI, or an open-weight model running locally on your own laptop.
+    </p>
+    <p>
+      This series is structured to grow with you. <strong>Stage 1</strong> requires zero coding or data background &mdash; it gives anyone a plain-English mental model of how AI works, what it is genuinely good at, which free and easy-to-install tools to start with, and how to write prompts that transfer everywhere. <strong>Stages 2 through 4</strong> progressively raise the technical and organizational depth: everyday data analysis, RAG and agents, corporate privacy and deployment choices, production quality controls, and finally AI pricing, cost control, and budgeting.
+    </p>
+
+    <div class="highlight-box">
+      <p>
+        <strong>Vendor-agnostic by design:</strong> every chapter teaches the underlying mechanism first and compares ecosystems at the <em>capability level</em>. Pricing tiers and model lineups shift rapidly, so where numbers appear, we teach the billing formula and link official vendor references rather than asking you to memorize prices that will expire next quarter.
+      </p>
+    </div>
+
+    <h3>Four Stages, Incremental Complexity</h3>
+    <p>Start at Stage 1 if you are new to AI, or jump straight to Stages 2&ndash;4 if you are designing data pipelines, corporate adoption policies, or AI budgets:</p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 1000 300" role="img" aria-label="Four stages of Practical AI: Foundations, Applied and Data, Corporate Readiness, and Economics and Cost Control">
+        <defs>
+          <linearGradient id="gBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#17153b"/></linearGradient>
+          <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient>
+          <linearGradient id="gPurple" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#4c1d95"/></linearGradient>
+          <linearGradient id="gTeal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0284c7"/><stop offset="1" stop-color="#0c4a6e"/></linearGradient>
+          <linearGradient id="gMint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d9488"/><stop offset="1" stop-color="#134e4a"/></linearGradient>
+          <path id="c1" d="M220,150 L280,150"/>
+          <path id="c2" d="M470,150 L530,150"/>
+          <path id="c3" d="M720,150 L780,150"/>
+        </defs>
+        <rect x="0" y="0" width="1000" height="300" rx="14" fill="url(#gBg)"/>
+        <text x="500" y="46" text-anchor="middle" fill="#bae6fd" font-size="15" font-weight="700">Twelve parts, four stages &mdash; from first prompt to corporate budget</text>
+        <g stroke="#475569" stroke-width="2.5">
+          <line x1="220" y1="150" x2="280" y2="150"/>
+          <line x1="470" y1="150" x2="530" y2="150"/>
+          <line x1="720" y1="150" x2="780" y2="150"/>
+        </g>
+        <g>
+          <rect x="30" y="102" width="190" height="96" rx="12" fill="url(#gBlue)" stroke="#93c5fd" stroke-opacity="0.5"/>
+          <text x="125" y="132" text-anchor="middle" fill="#bae6fd" font-size="11" font-weight="700" letter-spacing="1.2">STAGE 01</text>
+          <text x="125" y="156" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="700">Foundations</text>
+          <text x="125" y="176" text-anchor="middle" fill="#dbeafe" font-size="10">Parts 1&ndash;4 &middot; General Public</text>
+        </g>
+        <g>
+          <rect x="280" y="102" width="190" height="96" rx="12" fill="url(#gPurple)" stroke="#c4b5fd" stroke-opacity="0.5"/>
+          <text x="375" y="132" text-anchor="middle" fill="#ddd6fe" font-size="11" font-weight="700" letter-spacing="1.2">STAGE 02</text>
+          <text x="375" y="156" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="700">Applied &amp; Data</text>
+          <text x="375" y="176" text-anchor="middle" fill="#ede9fe" font-size="10">Parts 5&ndash;7 &middot; Workflows &amp; RAG</text>
+        </g>
+        <g>
+          <rect x="530" y="102" width="190" height="96" rx="12" fill="url(#gTeal)" stroke="#7dd3fc" stroke-opacity="0.5"/>
+          <text x="625" y="132" text-anchor="middle" fill="#bae6fd" font-size="11" font-weight="700" letter-spacing="1.2">STAGE 03</text>
+          <text x="625" y="156" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="700">Corporate Scale</text>
+          <text x="625" y="176" text-anchor="middle" fill="#e0f2fe" font-size="10">Parts 8&ndash;10 &middot; Governance</text>
+        </g>
+        <g>
+          <rect x="780" y="102" width="190" height="96" rx="12" fill="url(#gMint)" stroke="#5eead4" stroke-opacity="0.5"/>
+          <text x="875" y="132" text-anchor="middle" fill="#99f6e4" font-size="11" font-weight="700" letter-spacing="1.2">STAGE 04</text>
+          <text x="875" y="156" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="700">Economics &amp; FinOps</text>
+          <text x="875" y="176" text-anchor="middle" fill="#ccfbf1" font-size="10">Parts 11&ndash;12 &middot; Cost Control</text>
+        </g>
+        <g fill="#bae6fd" filter="url(#glow)">
+          <circle r="4"><animateMotion dur="1.6s" begin="0.00s" repeatCount="indefinite"><mpath href="#c1"/></animateMotion></circle>
+          <circle r="4"><animateMotion dur="1.6s" begin="0.53s" repeatCount="indefinite"><mpath href="#c1"/></animateMotion></circle>
+          <circle r="4"><animateMotion dur="1.6s" begin="0.20s" repeatCount="indefinite"><mpath href="#c2"/></animateMotion></circle>
+          <circle r="4"><animateMotion dur="1.6s" begin="0.73s" repeatCount="indefinite"><mpath href="#c2"/></animateMotion></circle>
+          <circle r="4"><animateMotion dur="1.6s" begin="0.40s" repeatCount="indefinite"><mpath href="#c3"/></animateMotion></circle>
+          <circle r="4"><animateMotion dur="1.6s" begin="0.93s" repeatCount="indefinite"><mpath href="#c3"/></animateMotion></circle>
+        </g>
+        <text x="500" y="252" text-anchor="middle" fill="#94a3bd" font-size="11.5">Accessible theory and public tools first &rarr; data analysis &amp; agents &rarr; enterprise security &rarr; predictable budgets</text>
+      </svg>
+    </div>
+    <p class="diagram-caption">Each stage builds on the previous mental models without assuming prior vendor loyalty.</p>
+
+    <h3>What Makes This Series Different</h3>
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <h3>Starts accessible, ends corporate</h3>
+        <p>Stage 1 welcomes non-technical professionals with zero setup friction; Stages 2&ndash;4 scale into data pipelines, RAG, agents, security, and enterprise governance.</p>
+      </div>
+      <div class="pillar-card purple">
+        <h3>Generic patterns, not vendor hype</h3>
+        <p>Every concept applies across OpenAI, Anthropic, Google, Microsoft, cloud AI platforms, and local open-weight models so your habits outlast product releases.</p>
+      </div>
+      <div class="pillar-card mint">
+        <h3>Real economics and cost control</h3>
+        <p>Dedicated chapters break down seat plans vs. token billing, practical cost-reduction levers, budgeting templates, and an interactive cost estimator in Part 12.</p>
+      </div>
+    </div>
+
+    <h3>The 12 Parts</h3>
+
+    <p class="stage-heading">Stage 1 &middot; Foundations &amp; Everyday Use (Everyone)</p>
+    <p class="stage-desc">Plain-English theory, honest boundaries, easy-to-start public tools, and transferable prompting habits &mdash; no coding required.</p>
+    <div class="series-parts stage-grid">
+      <a href="ai-how-it-works.html" class="part-link">
+        <div class="part-number">Part 1 &rarr;</div>
+        <h4>How Modern AI Actually Works</h4>
+        <p>Tokens, next-token prediction, context windows, and why hallucinations happen &mdash; without the math.</p>
+      </a>
+      <a href="ai-capabilities-and-limits.html" class="part-link">
+        <div class="part-number">Part 2 &rarr;</div>
+        <h4>What AI Can Do Today (and Where It Still Fails)</h4>
+        <p>A realistic capability map of high-value everyday tasks versus pitfalls that require human verification.</p>
+      </a>
+      <a href="ai-getting-started-tools.html" class="part-link">
+        <div class="part-number">Part 3 &rarr;</div>
+        <h4>Getting Started: Public &amp; Easy-to-Use AI Tools</h4>
+        <p>Web assistants, document workspaces, built-in office tools, and one-click local apps you can install today.</p>
+      </a>
+      <a href="ai-prompting-patterns.html" class="part-link">
+        <div class="part-number">Part 4 &rarr;</div>
+        <h4>Prompting Patterns That Transfer Everywhere</h4>
+        <p>Five structured communication habits with before-and-after examples that work across every model.</p>
+      </a>
+    </div>
+
+    <p class="stage-heading">Stage 2 &middot; Applied &amp; Data Productivity (Analysts &amp; Builders)</p>
+    <p class="stage-desc">Connecting AI to spreadsheets, tables, private documents, and external tools &mdash; bridging general users into data work.</p>
+    <div class="series-parts stage-grid">
+      <a href="ai-everyday-data-analysis.html" class="part-link">
+        <div class="part-number">Part 5 &rarr;</div>
+        <h4>AI for Everyday Data Analysis</h4>
+        <p>Using AI safely with spreadsheets, CSVs, SQL, and Python while keeping calculations deterministic.</p>
+      </a>
+      <a href="ai-workflows-and-rag.html" class="part-link">
+        <div class="part-number">Part 6 &rarr;</div>
+        <h4>Projects, Custom Workflows &amp; RAG Explained Simply</h4>
+        <p>Reusable workspaces and how Retrieval-Augmented Generation grounds answers in your own documents.</p>
+      </a>
+      <a href="ai-tools-and-agents.html" class="part-link">
+        <div class="part-number">Part 7 &rarr;</div>
+        <h4>AI That Acts: Tools, Connectors &amp; Agents</h4>
+        <p>Tool calling, standardized connectors (MCP), and when an agent helps vs. when plain automation wins.</p>
+      </a>
+    </div>
+
+    <p class="stage-heading">Stage 3 &middot; Corporate Readiness &amp; Architecture (Teams &amp; Enterprises)</p>
+    <p class="stage-desc">Moving from individual productivity to governed, secure, measurable AI capabilities inside an organization.</p>
+    <div class="series-parts stage-grid">
+      <a href="ai-corporate-privacy-security.html" class="part-link">
+        <div class="part-number">Part 8 &rarr;</div>
+        <h4>Privacy, Security &amp; Shadow AI</h4>
+        <p>Consumer vs. corporate data terms, data classification lanes, zero-data-retention plans, and auditability.</p>
+      </a>
+      <a href="ai-deployment-patterns.html" class="part-link">
+        <div class="part-number">Part 9 &rarr;</div>
+        <h4>Deployment Patterns: SaaS, API, Cloud or Local</h4>
+        <p>Choosing between enterprise SaaS, direct APIs, Bedrock/Vertex/Azure, and self-hosted open-weight models.</p>
+      </a>
+      <a href="ai-quality-and-governance.html" class="part-link">
+        <div class="part-number">Part 10 &rarr;</div>
+        <h4>Quality &amp; Governance in Production</h4>
+        <p>Golden evaluation sets, deterministic checks, guardrails, observability, and human-in-the-loop design.</p>
+      </a>
+    </div>
+
+    <p class="stage-heading">Stage 4 &middot; Economics, Subscriptions &amp; Cost Control (FinOps)</p>
+    <p class="stage-desc">Understanding AI billing mechanics, choosing subscriptions wisely, controlling token spend, and planning realistic budgets.</p>
+    <div class="series-parts stage-grid">
+      <a href="ai-pricing-and-subscriptions.html" class="part-link">
+        <div class="part-number">Part 11 &rarr;</div>
+        <h4>AI Pricing &amp; Subscriptions Decoded</h4>
+        <p>Seat plans vs. input/output/cached/reasoning token billing vs. self-hosted GPU costs.</p>
+      </a>
+      <a href="ai-cost-control-budgeting.html" class="part-link">
+        <div class="part-number">Part 12 &rarr;</div>
+        <h4>Cost Control, Budgeting &amp; Interactive Calculator</h4>
+        <p>Model routing, prompt caching, budgeting templates, official calculator links, and an interactive estimator.</p>
+      </a>
+    </div>
+
+    <p class="series-note">
+      Related series on this site: <a href="learn-the-pattern.html">Learn the Pattern, Not the Product</a> (data platform fundamentals) and <a href="sql-for-every-data-platform.html">SQL for Every Data Platform</a> (hands-on SQL reference).
+    </p>
+
+    <a href="/publications/publications.html" class="home-link">← Back to Publications</a>
+  </section>
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="/scripts/include-layout.js"></script>
+</body>
+</html>

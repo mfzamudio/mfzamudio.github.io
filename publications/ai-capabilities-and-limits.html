@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Part 2 — What AI Can Do Today (and Where It Still Fails) | Mario Zamudio</title>
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    .pub-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      color: var(--text);
+      padding: 40px 32px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin: 24px 0 36px;
+      text-align: center;
+    }
+    .pub-hero .series-label {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid var(--accent-mid);
+      border-radius: 20px;
+      padding: 4px 16px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .pub-hero h2 { color: #ffffff; font-size: 1.85rem; margin-bottom: 10px; }
+    .pub-hero h2::after { display: none !important; }
+    .pub-hero .subtitle { color: var(--text-muted); font-size: 1rem; max-width: 640px; margin: 0 auto; line-height: 1.65; }
+    .sixty-sec {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin: 0 0 32px;
+    }
+    .sixty-sec .sixty-label {
+      display: inline-block;
+      background: var(--purple-light);
+      color: var(--purple);
+      border: 1px solid rgba(167,139,250,0.35);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .sixty-sec p.intro { color: var(--text-muted); font-size: 0.92rem; margin: 0 0 14px; font-style: italic; }
+    .sixty-sec ol { margin: 0; padding-left: 22px; }
+    .sixty-sec li { font-size: 0.95rem; line-height: 1.85; color: var(--text); }
+    .sixty-sec li strong { color: #ffffff; }
+    .concept-section {
+      border-left: 3px solid var(--accent);
+      padding-left: 20px;
+      margin: 32px 0;
+    }
+    .concept-section h4 { color: var(--accent); font-size: 1.04rem; margin: 0 0 8px; }
+    .concept-section p { font-size: 0.94rem; color: var(--text); margin: 0 0 10px; line-height: 1.72; }
+    .diagram-wrap img.editorial-img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+    .platform-table {
+      margin: 24px 0;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    .platform-table table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 620px; }
+    .platform-table th, .platform-table td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); line-height: 1.55; }
+    .platform-table thead th { background: var(--surface-2); color: #ffffff; font-size: 0.8rem; font-weight: 700; }
+    .platform-table tbody td { color: var(--text); }
+    .platform-table tbody td:first-child { font-weight: 600; color: var(--purple); background: var(--purple-light); white-space: nowrap; }
+    .platform-table tbody tr:last-child td { border-bottom: none; }
+    .table-note { font-size: 0.8rem; color: var(--text-muted); font-style: italic; margin: 8px 2px 0; }
+    .highlight-box {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 24px 0;
+    }
+    .highlight-box p { margin: 0; font-size: 0.94rem; color: var(--text); line-height: 1.7; }
+    .series-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 40px 0 24px;
+    }
+    .series-nav a {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s, transform 0.2s;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    .series-nav a:hover { border-color: var(--accent); transform: translateY(-2px); color: #ffffff; }
+    .series-nav a .nav-dir { font-family: var(--mono); font-size: 0.74rem; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 4px; }
+    .series-nav a.next { text-align: right; }
+    @media (max-width: 600px) { .series-nav { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div id="header-placeholder"></div>
+
+<main class="project-detail">
+  <section>
+    <a href="practical-ai.html" class="home-link">← Back to Series Overview</a>
+
+    <div class="pub-hero">
+      <div class="series-label">Practical AI &middot; Stage 1 &middot; Part 2 of 12</div>
+      <h2>What AI Can Do Today (and Where It Still Fails)</h2>
+      <p class="subtitle">Half of the disappointment with AI comes from assigning it the wrong job. Here is a realistic, hype-free map of what modern AI handles reliably, what needs supervision, and where humans must stay firmly in charge.</p>
+    </div>
+
+    <div class="sixty-sec">
+      <span class="sixty-label">In 60 seconds</span>
+      <p class="intro">Use a simple three-zone traffic light before handing any task to AI:</p>
+      <ol>
+        <li><strong>Green zone (high leverage now):</strong> Drafting, rewriting, summarizing, translating, brainstorming, tutoring, and reformatting messy notes into clean structure.</li>
+        <li><strong>Amber zone (strong with tools &amp; review):</strong> Web research with live links, spreadsheet/SQL/Python generation, meeting synthesis, and code refactoring.</li>
+        <li><strong>Red zone (unreliable without hard controls):</strong> Unverified facts from memory, mental arithmetic over large tables, legal/medical/financial sign-off, and pasting confidential data into public consumer apps.</li>
+        <li><strong>The best operating rule:</strong> AI excels at tasks that are <em>slow to create</em> and <em>fast for a human to verify</em>.</li>
+      </ol>
+    </div>
+
+    <h3>The Jagged Frontier of Modern AI</h3>
+    <p>
+      People trying AI for the first time often experience whiplash. The same assistant can summarize a 40-page technical report into an executive brief in ten seconds, and five minutes later miscount the items in a fifteen-row expense list. Researchers describe this as a <strong>jagged capability frontier</strong>: AI does not improve evenly across every skill the way a human learner does. It is extraordinarily strong at language patterns, synthesis, and translation between formats, while remaining surprisingly brittle whenever exact state tracking, ungrounded facts, or real-world accountability are required.
+    </p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 1000 300" role="img" aria-label="Task routing into three zones: Green Zone Draft and Transform, Amber Zone Verify with Tools, Red Zone Human Decision Required">
+        <defs>
+          <linearGradient id="p2-s0-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#17153b"/></linearGradient>
+          <filter id="p2-s0-glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <linearGradient id="p2-s0-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient>
+          <linearGradient id="p2-s0-mint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d9488"/><stop offset="1" stop-color="#134e4a"/></linearGradient>
+          <linearGradient id="p2-s0-amber" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d97706"/><stop offset="1" stop-color="#78350f"/></linearGradient>
+          <linearGradient id="p2-s0-rose" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#be123c"/><stop offset="1" stop-color="#4c0519"/></linearGradient>
+          <path id="p2-r1" d="M235,150 C295,150 305,78 365,78"/>
+          <path id="p2-r2" d="M235,150 L365,150"/>
+          <path id="p2-r3" d="M235,150 C295,150 305,222 365,222"/>
+          <path id="p2-o1" d="M675,78 L755,135"/>
+          <path id="p2-o2" d="M675,150 L755,150"/>
+          <path id="p2-o3" d="M675,222 L755,165"/>
+        </defs>
+        <rect x="0" y="0" width="1000" height="300" rx="14" fill="url(#p2-s0-bg)"/>
+        <text x="500" y="34" text-anchor="middle" fill="#bae6fd" font-size="14.5" font-weight="700">Match the task to the right level of human verification</text>
+
+        <g stroke="#475569" stroke-width="2.2" fill="none">
+          <path d="M235,150 C295,150 305,78 365,78"/>
+          <line x1="235" y1="150" x2="365" y2="150"/>
+          <path d="M235,150 C295,150 305,222 365,222"/>
+          <line x1="675" y1="78" x2="755" y2="135"/>
+          <line x1="675" y1="150" x2="755" y2="150"/>
+          <line x1="675" y1="222" x2="755" y2="165"/>
+        </g>
+
+        <g>
+          <rect x="35" y="106" width="200" height="88" rx="12" fill="url(#p2-s0-blue)" stroke="#93c5fd" stroke-opacity="0.5"/>
+          <text x="135" y="143" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="700">Incoming Task</text>
+          <text x="135" y="164" text-anchor="middle" fill="#dbeafe" font-size="10">How costly is an error?</text>
+        </g>
+        <g>
+          <rect x="365" y="48" width="310" height="60" rx="10" fill="url(#p2-s0-mint)" stroke="#5eead4" stroke-opacity="0.5"/>
+          <text x="520" y="73" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">Green: Draft, Summarize, Translate</text>
+          <text x="520" y="92" text-anchor="middle" fill="#ccfbf1" font-size="9.5">Fast human read-through is enough</text>
+        </g>
+        <g>
+          <rect x="365" y="120" width="310" height="60" rx="10" fill="url(#p2-s0-amber)" stroke="#fcd34d" stroke-opacity="0.5"/>
+          <text x="520" y="145" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">Amber: Data, Code, Research</text>
+          <text x="520" y="164" text-anchor="middle" fill="#fef3c7" font-size="9.5">Run formulas/code &amp; check sources</text>
+        </g>
+        <g>
+          <rect x="365" y="192" width="310" height="60" rx="10" fill="url(#p2-s0-rose)" stroke="#fda4af" stroke-opacity="0.5"/>
+          <text x="520" y="217" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">Red: Regulated, Private, Final Sign-Off</text>
+          <text x="520" y="236" text-anchor="middle" fill="#ffe4e6" font-size="9.5">Keep human accountable &amp; data safe</text>
+        </g>
+        <g>
+          <rect x="755" y="106" width="210" height="88" rx="12" fill="#1e293b" stroke="#93c5fd" stroke-opacity="0.45"/>
+          <text x="860" y="143" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="700">Trusted Output</text>
+          <text x="860" y="164" text-anchor="middle" fill="#cbd5e1" font-size="10">AI drafts &middot; Human owns result</text>
+        </g>
+
+        <g filter="url(#p2-s0-glow)">
+          <circle r="4" fill="#5eead4"><animateMotion dur="1.7s" begin="0.0s" repeatCount="indefinite"><mpath href="#p2-r1"/></animateMotion></circle>
+          <circle r="4" fill="#fcd34d"><animateMotion dur="1.7s" begin="0.4s" repeatCount="indefinite"><mpath href="#p2-r2"/></animateMotion></circle>
+          <circle r="4" fill="#fda4af"><animateMotion dur="1.7s" begin="0.8s" repeatCount="indefinite"><mpath href="#p2-r3"/></animateMotion></circle>
+          <circle r="3.5" fill="#bae6fd"><animateMotion dur="1.4s" begin="0.3s" repeatCount="indefinite"><mpath href="#p2-o1"/></animateMotion></circle>
+          <circle r="3.5" fill="#bae6fd"><animateMotion dur="1.4s" begin="0.7s" repeatCount="indefinite"><mpath href="#p2-o2"/></animateMotion></circle>
+          <circle r="3.5" fill="#bae6fd"><animateMotion dur="1.4s" begin="1.1s" repeatCount="indefinite"><mpath href="#p2-o3"/></animateMotion></circle>
+        </g>
+        <text x="500" y="278" text-anchor="middle" fill="#94a3bd" font-size="11">The higher the stakes, the more deterministic checks (tools, citations, human review) you place in the path</text>
+      </svg>
+    </div>
+    <p class="diagram-caption">Treat AI as a capable, fast collaborator whose output passes through verification proportional to the risk.</p>
+
+    <div class="concept-section">
+      <h4>What Today's AI Already Does Remarkably Well</h4>
+      <p><strong>1. Eliminating the blank page:</strong> Drafting emails, project proposals, meeting agendas, job descriptions, or presentation outlines from rough bullet points cuts setup time dramatically. You spend your energy editing and sharpening judgment rather than staring at a blinking cursor.</p>
+      <p><strong>2. Summarization and synthesis:</strong> Turning long meeting transcripts, dense policy PDFs, or multi-thread discussions into structured action items, open risks, and owner tables is one of the highest-ROI everyday uses across every profession.</p>
+      <p><strong>3. Translation between formats and audiences:</strong> Rewriting an engineering explanation for an executive, turning raw voice notes into a clean checklist, converting a messy table into CSV or Markdown, or translating business communication across languages while preserving tone.</p>
+      <p><strong>4. Personalized tutoring and structured brainstorming:</strong> Asking "explain this concept with an analogy from retail operations, then quiz me with three questions" turns any AI assistant into a patient, on-demand study partner. Asking it to critique your plan from a skeptical CFO's perspective catches blind spots early.</p>
+      <p><strong>5. Multimodal understanding:</strong> Modern assistants can inspect screenshots, whiteboard photos, receipts, slide decks, and audio recordings &mdash; extracting structured text or explaining charts that previously required manual transcription.</p>
+
+      <div class="diagram-wrap">
+        <img src="/publications/images/ai/ai-jagged-frontier.jpg" alt="Dark-mode editorial cartoon of a robot effortlessly leaping over a tall skyscraper of documents and charts while tripping over a small simple counting abacus in the foreground" class="editorial-img" />
+      </div>
+      <p class="diagram-caption">The jagged frontier in one image: an AI can vault effortlessly over a towering report summary, yet stumble on simple exact counting unless given a calculator or code tool.</p>
+    </div>
+
+    <div class="concept-section">
+      <h4>What People Are Actively Building Right Now</h4>
+      <p>Beyond personal chat, organizations are moving rapidly into three practical waves (which we unpack in Stages 2 and 3): <strong>grounded knowledge assistants</strong> that answer internal questions with citations from company wikis and manuals; <strong>AI-assisted analytics and software engineering</strong> where models write, test, and explain SQL, Python, and infrastructure scripts inside developer tools; and <strong>workflow automation</strong> that classifies tickets, extracts invoice fields, drafts customer responses for human approval, and monitors operational alerts.</p>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 960 255" role="img" aria-label="Architecture progression showing three active enterprise AI waves: Personal Productivity, Grounded Knowledge and Data Copilots, and Governed Workflow Automation">
+          <defs>
+            <linearGradient id="p2-s2-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#141734"/></linearGradient>
+            <filter id="p2-s2-glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <path id="p2-w1" d="M300,138 L355,138"/>
+            <path id="p2-w2" d="M605,138 L660,138"/>
+          </defs>
+          <rect x="0" y="0" width="960" height="255" rx="14" fill="url(#p2-s2-bg)"/>
+          <text x="480" y="34" text-anchor="middle" fill="#bae6fd" font-size="14" font-weight="700">Where real-world AI adoption is delivering value today (three practical waves)</text>
+
+          <line x1="300" y1="138" x2="355" y2="138" stroke="#475569" stroke-width="2.5"/>
+          <line x1="605" y1="138" x2="660" y2="138" stroke="#475569" stroke-width="2.5"/>
+
+          <rect x="30" y="64" width="270" height="148" rx="12" fill="#0e1422" stroke="#56b6ff" stroke-opacity="0.55"/>
+          <text x="50" y="90" fill="#56b6ff" font-size="10.5" font-family="monospace" font-weight="700">WAVE 1 &middot; EVERYDAY WORK</text>
+          <text x="50" y="114" fill="#ffffff" font-size="13.5" font-weight="700">Grounded Knowledge</text>
+          <text x="50" y="138" fill="#cbd5e1" font-size="11">&bull; Policy &amp; wiki Q&amp;A with citations</text>
+          <text x="50" y="158" fill="#cbd5e1" font-size="11">&bull; Meeting &amp; ticket synthesis</text>
+          <text x="50" y="178" fill="#cbd5e1" font-size="11">&bull; Fast document comparison</text>
+          <text x="50" y="198" fill="#94a3bd" font-size="10" font-family="monospace">Covered in Stage 1 &amp; Part 6</text>
+
+          <rect x="355" y="64" width="250" height="148" rx="12" fill="#0e1422" stroke="#a78bfa" stroke-opacity="0.55"/>
+          <text x="375" y="90" fill="#a78bfa" font-size="10.5" font-family="monospace" font-weight="700">WAVE 2 &middot; DATA &amp; CODE</text>
+          <text x="375" y="114" fill="#ffffff" font-size="13.5" font-weight="700">Analytics &amp; Dev Copilots</text>
+          <text x="375" y="138" fill="#cbd5e1" font-size="11">&bull; SQL, DAX &amp; Python drafting</text>
+          <text x="375" y="158" fill="#cbd5e1" font-size="11">&bull; Schema &amp; test generation</text>
+          <text x="375" y="178" fill="#cbd5e1" font-size="11">&bull; Log &amp; incident diagnostics</text>
+          <text x="375" y="198" fill="#94a3bd" font-size="10" font-family="monospace">Covered in Parts 5 &amp; 7</text>
+
+          <rect x="660" y="64" width="270" height="148" rx="12" fill="#0e1422" stroke="#4fd6a8" stroke-opacity="0.55"/>
+          <text x="680" y="90" fill="#4fd6a8" font-size="10.5" font-family="monospace" font-weight="700">WAVE 3 &middot; OPERATIONS</text>
+          <text x="680" y="114" fill="#ffffff" font-size="13.5" font-weight="700">Governed Automation</text>
+          <text x="680" y="138" fill="#cbd5e1" font-size="11">&bull; Document &amp; invoice extraction</text>
+          <text x="680" y="158" fill="#cbd5e1" font-size="11">&bull; Ticket triage &amp; draft replies</text>
+          <text x="680" y="178" fill="#cbd5e1" font-size="11">&bull; Human-approved actions</text>
+          <text x="680" y="198" fill="#94a3bd" font-size="10" font-family="monospace">Covered in Stages 3 &amp; 4</text>
+
+          <g filter="url(#p2-s2-glow)">
+            <circle r="4" fill="#56b6ff"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#p2-w1"/></animateMotion></circle>
+            <circle r="4" fill="#4fd6a8"><animateMotion dur="1.4s" begin="0.4s" repeatCount="indefinite"><mpath href="#p2-w2"/></animateMotion></circle>
+          </g>
+        </svg>
+      </div>
+      <p class="diagram-caption">Most successful teams start in Wave 1 (low risk, fast habits) and earn the discipline needed for Wave 3 automation.</p>
+    </div>
+
+    <div class="concept-section">
+      <h4>Where AI Still Fails (and How to Protect Yourself)</h4>
+      <p><strong>1. Silent factual fabrication:</strong> Ask for academic papers, legal precedents, or statistics without attaching a source or enabling web search, and a model may invent plausible author names, journal titles, and numbers. Always verify primary sources before publishing or presenting.</p>
+      <p><strong>2. Mental math and large-table aggregation:</strong> A language model predicting tokens is not a spreadsheet engine. If you paste 500 rows of sales data and ask "what is the total margin by region?" in plain text chat, it may approximate or drop rows. The fix (covered in depth in Part 5): ask the model to generate a <strong>spreadsheet formula, SQL query, or Python script</strong> and let a deterministic engine calculate the exact number.</p>
+      <p><strong>3. Sycophancy (agreeing with your premise):</strong> Chat assistants are tuned to be helpful, which often makes them agree with leading questions. If you ask "explain why Strategy A is clearly better than Strategy B," it will happily build a one-sided case. Counter this by asking neutrally: "List the strongest arguments for Strategy A, the strongest arguments for Strategy B, and what evidence would change your mind."</p>
+      <p><strong>4. Privacy leakage in consumer tools:</strong> Pasting customer PII, unpublished financials, credentials, or proprietary contracts into a free consumer chat account can violate company policy or privacy law. Part 8 covers corporate plans and safe data lanes in detail, and Part 3 shows how to run local offline models when you want zero data leaving your laptop.</p>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 920 275" role="img" aria-label="Four AI failure modes paired with concrete human safeguards">
+          <defs>
+            <linearGradient id="p2-s3-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#111a2c"/></linearGradient>
+          </defs>
+          <rect x="0" y="0" width="920" height="275" rx="14" fill="url(#p2-s3-bg)"/>
+          <text x="460" y="34" text-anchor="middle" fill="#bae6fd" font-size="14" font-weight="700">Four predictable failure modes &rarr; four simple habits that neutralize them</text>
+
+          <g font-size="11.5">
+            <!-- Row 1 -->
+            <rect x="34" y="54" width="380" height="42" rx="8" fill="#3b1d2e" stroke="#fb7185" stroke-opacity="0.5"/>
+            <text x="52" y="79" fill="#fecdd3" font-weight="700">1. Silent Fabrication</text>
+            <text x="208" y="79" fill="#fda4af" font-size="10.5">Invented quotes or stats</text>
+            <line x1="414" y1="75" x2="474" y2="75" stroke="#4fd6a8" stroke-width="2"/>
+            <polygon points="470,70 480,75 470,80" fill="#4fd6a8"/>
+            <rect x="480" y="54" width="406" height="42" rx="8" fill="#0f3d3e" stroke="#4fd6a8" stroke-opacity="0.55"/>
+            <text x="498" y="79" fill="#ccfbf1" font-weight="700">Attach source file + require citations / [TBD]</text>
+
+            <!-- Row 2 -->
+            <rect x="34" y="108" width="380" height="42" rx="8" fill="#3b1d2e" stroke="#fb7185" stroke-opacity="0.5"/>
+            <text x="52" y="133" fill="#fecdd3" font-weight="700">2. Mental Table Math</text>
+            <text x="208" y="133" fill="#fda4af" font-size="10.5">Approximated sums/counts</text>
+            <line x1="414" y1="129" x2="474" y2="129" stroke="#4fd6a8" stroke-width="2"/>
+            <polygon points="470,124 480,129 470,134" fill="#4fd6a8"/>
+            <rect x="480" y="108" width="406" height="42" rx="8" fill="#0f3d3e" stroke="#4fd6a8" stroke-opacity="0.55"/>
+            <text x="498" y="133" fill="#ccfbf1" font-weight="700">Generate Excel formula, SQL, or Python &amp; run it</text>
+
+            <!-- Row 3 -->
+            <rect x="34" y="162" width="380" height="42" rx="8" fill="#3b1d2e" stroke="#fb7185" stroke-opacity="0.5"/>
+            <text x="52" y="187" fill="#fecdd3" font-weight="700">3. Sycophancy Bias</text>
+            <text x="208" y="187" fill="#fda4af" font-size="10.5">Agrees with leading prompts</text>
+            <line x1="414" y1="183" x2="474" y2="183" stroke="#4fd6a8" stroke-width="2"/>
+            <polygon points="470,178 480,183 470,188" fill="#4fd6a8"/>
+            <rect x="480" y="162" width="406" height="42" rx="8" fill="#0f3d3e" stroke="#4fd6a8" stroke-opacity="0.55"/>
+            <text x="498" y="187" fill="#ccfbf1" font-weight="700">Ask neutrally for pros, cons &amp; red-team critique</text>
+
+            <!-- Row 4 -->
+            <rect x="34" y="216" width="380" height="42" rx="8" fill="#3b1d2e" stroke="#fb7185" stroke-opacity="0.5"/>
+            <text x="52" y="241" fill="#fecdd3" font-weight="700">4. Privacy Leakage</text>
+            <text x="208" y="241" fill="#fda4af" font-size="10.5">PII pasted in free chat</text>
+            <line x1="414" y1="237" x2="474" y2="237" stroke="#4fd6a8" stroke-width="2"/>
+            <polygon points="470,232 480,237 470,242" fill="#4fd6a8"/>
+            <rect x="480" y="216" width="406" height="42" rx="8" fill="#0f3d3e" stroke="#4fd6a8" stroke-opacity="0.55"/>
+            <text x="498" y="241" fill="#ccfbf1" font-weight="700">Sanitize data, use corporate lane, or run local AI</text>
+          </g>
+        </svg>
+      </div>
+      <p class="diagram-caption">Every common AI failure has a straightforward, vendor-independent safeguard you can apply immediately.</p>
+    </div>
+
+    <h3>Capability Map at a Glance</h3>
+    <div class="platform-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Task Type</th>
+            <th>AI Strength Today</th>
+            <th>Common Failure Mode</th>
+            <th>Practical Safeguard</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Writing &amp; Editing</td>
+            <td>Very high &mdash; adapts tone, audience, and structure rapidly.</td>
+            <td>Generic, padded prose ("corporate fluff").</td>
+            <td>Supply your own bullet points, voice sample, and strict length limit.</td>
+          </tr>
+          <tr>
+            <td>Summarizing Docs</td>
+            <td>Very high when the source file is attached directly.</td>
+            <td>Omitting subtle exceptions in very long documents.</td>
+            <td>Ask for quotes or section numbers alongside every key claim.</td>
+          </tr>
+          <tr>
+            <td>Web &amp; Market Research</td>
+            <td>High when paired with live web search tools.</td>
+            <td>Outdated figures or misread secondary blogs.</td>
+            <td>Click through cited primary links before citing numbers.</td>
+          </tr>
+          <tr>
+            <td>Data, SQL &amp; Math</td>
+            <td>High for writing formulas, SQL, and Python scripts.</td>
+            <td>Hallucinated totals when calculating in plain text.</td>
+            <td>Always execute the generated formula/code on real data; never eyeball.</td>
+          </tr>
+          <tr>
+            <td>Strategy &amp; Decisions</td>
+            <td>Useful as a structured sounding board and red-team partner.</td>
+            <td>Sycophancy; lacks internal political and operational context.</td>
+            <td>Ask for counterarguments, risks, and assumptions &mdash; keep decision ownership.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Applies consistently across general-purpose assistants (ChatGPT, Claude, Gemini, Copilot, and open-weight models).</p>
+
+    <div class="highlight-box">
+      <p>
+        <strong>Transferable takeaway:</strong> stop asking "is AI smart enough for my job?" and start asking "which parts of my job are slow to draft and fast to verify?" That filter immediately separates high-value everyday wins from risky shortcuts.
+      </p>
+    </div>
+
+    <div class="series-nav">
+      <a href="ai-how-it-works.html">
+        <span class="nav-dir">&larr; Previous &middot; Part 1</span>
+        How Modern AI Actually Works
+      </a>
+      <a href="ai-getting-started-tools.html" class="next">
+        <span class="nav-dir">Next &middot; Part 3 &rarr;</span>
+        Getting Started: Public &amp; Easy-to-Use AI Tools
+      </a>
+    </div>
+
+    <a href="/publications/publications.html" class="home-link">← Back to Publications</a>
+  </section>
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="/scripts/include-layout.js"></script>
+</body>
+</html>

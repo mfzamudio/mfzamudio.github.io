@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Part 8 — Corporate Readiness: Privacy, Security &amp; Shadow AI | Mario Zamudio</title>
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    .pub-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      color: var(--text);
+      padding: 40px 32px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin: 24px 0 36px;
+      text-align: center;
+    }
+    .pub-hero .series-label {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid var(--accent-mid);
+      border-radius: 20px;
+      padding: 4px 16px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .pub-hero h2 { color: #ffffff; font-size: 1.85rem; margin-bottom: 10px; }
+    .pub-hero h2::after { display: none !important; }
+    .pub-hero .subtitle { color: var(--text-muted); font-size: 1rem; max-width: 650px; margin: 0 auto; line-height: 1.65; }
+    .sixty-sec {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin: 0 0 32px;
+    }
+    .sixty-sec .sixty-label {
+      display: inline-block;
+      background: var(--purple-light);
+      color: var(--purple);
+      border: 1px solid rgba(167,139,250,0.35);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .sixty-sec p.intro { color: var(--text-muted); font-size: 0.92rem; margin: 0 0 14px; font-style: italic; }
+    .sixty-sec ol { margin: 0; padding-left: 22px; }
+    .sixty-sec li { font-size: 0.95rem; line-height: 1.85; color: var(--text); }
+    .sixty-sec li strong { color: #ffffff; }
+    .concept-section {
+      border-left: 3px solid var(--accent);
+      padding-left: 20px;
+      margin: 32px 0;
+    }
+    .concept-section h4 { color: var(--accent); font-size: 1.04rem; margin: 0 0 8px; }
+    .concept-section p { font-size: 0.94rem; color: var(--text); margin: 0 0 10px; line-height: 1.72; }
+    .diagram-wrap img.editorial-img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+    .platform-table {
+      margin: 24px 0;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    .platform-table table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 640px; }
+    .platform-table th, .platform-table td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); line-height: 1.55; }
+    .platform-table thead th { background: var(--surface-2); color: #ffffff; font-size: 0.8rem; font-weight: 700; }
+    .platform-table tbody td { color: var(--text); }
+    .platform-table tbody td:first-child { font-weight: 600; color: var(--purple); background: var(--purple-light); white-space: nowrap; }
+    .platform-table tbody tr:last-child td { border-bottom: none; }
+    .table-note { font-size: 0.8rem; color: var(--text-muted); font-style: italic; margin: 8px 2px 0; }
+    .highlight-box {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 24px 0;
+    }
+    .highlight-box p { margin: 0; font-size: 0.94rem; color: var(--text); line-height: 1.7; }
+    .series-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 40px 0 24px;
+    }
+    .series-nav a {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s, transform 0.2s;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    .series-nav a:hover { border-color: var(--accent); transform: translateY(-2px); color: #ffffff; }
+    .series-nav a .nav-dir { font-family: var(--mono); font-size: 0.74rem; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 4px; }
+    .series-nav a.next { text-align: right; }
+    @media (max-width: 600px) { .series-nav { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div id="header-placeholder"></div>
+
+<main class="project-detail">
+  <section>
+    <a href="practical-ai.html" class="home-link">← Back to Series Overview</a>
+
+    <div class="pub-hero">
+      <div class="series-label">Practical AI &middot; Stage 3 &middot; Part 8 of 12</div>
+      <h2>Corporate Readiness: Privacy, Security &amp; Shadow AI</h2>
+      <p class="subtitle">Stage 3 shifts from personal fluency to organizational scale. Blocking AI at the firewall rarely stops usage &mdash; it pushes sensitive company data onto personal accounts. Here is how companies build an approved, governed safe lane instead.</p>
+    </div>
+
+    <div class="sixty-sec">
+      <span class="sixty-label">In 60 seconds</span>
+      <p class="intro">Corporate AI readiness rests on four practical pillars rather than blanket prohibitions:</p>
+      <ol>
+        <li><strong>Give people a safe approved lane:</strong> Employees adopt the path of least resistance; an enterprise-grade workspace eliminates most Shadow AI overnight.</li>
+        <li><strong>Separate consumer terms from corporate contracts:</strong> Enterprise and commercial API tiers add contractual no-training clauses, SSO, audit logs, and optional zero-data-retention (ZDR).</li>
+        <li><strong>Publish a 1-page traffic-light data policy:</strong> Clear Green (public), Yellow (internal non-PII), and Red (PII, credentials, regulated records) rules beat a 40-page legal memo nobody reads.</li>
+        <li><strong>Treat AI permissions like any enterprise app:</strong> Apply least privilege, DLP/PII redaction, and periodic access reviews to every connected document store or tool.</li>
+      </ol>
+    </div>
+
+    <h3>Why Blanket Bans Create Shadow AI</h3>
+    <p>
+      When an organization bans AI sites on corporate laptops without providing an approved alternative, employees who face tight deadlines do not stop using AI &mdash; they take photos of spreadsheets on personal phones or paste internal emails into free consumer accounts at home. Security teams lose both visibility and contractual protection. The pragmatic corporate posture is the opposite: <strong>provide one well-governed, contractually protected workspace, make it effortless to sign in via SSO, and clearly define what data belongs where</strong>.
+    </p>
+
+    <div class="concept-section">
+      <h4>1. From Shadow AI to an Approved Corporate Lane</h4>
+      <div class="diagram-wrap">
+        <img src="/publications/images/ai/ai-shadow-ai-cartoon.jpg" alt="Split-panel dark-mode editorial cartoon showing office workers sneaking around a padlocked brick firewall using glowing personal phones on the left versus walking smoothly through an illuminated security-shield bridge into a governed corporate AI hub on the right" class="editorial-img" />
+      </div>
+      <p class="diagram-caption">Left: rigid bans drive usage onto unmanaged personal devices (Shadow AI). Right: an approved corporate lane gives teams speed while giving security SSO, contractual privacy, and audit trails.</p>
+    </div>
+
+    <div class="concept-section">
+      <h4>2. Consumer vs. Corporate Data Terms (What Actually Changes)</h4>
+      <p>The interface of a free consumer chat app and an enterprise workspace can look nearly identical &mdash; yet the legal and security posture underneath is completely different. Before any team uses a tool for work, IT and Legal verify five concrete contract items:</p>
+      <p><strong>No-training guarantee:</strong> your prompts and uploaded files are never used to train foundation models. <strong>Data retention &amp; ZDR:</strong> how long logs remain for abuse monitoring (often 0&ndash;30 days, with zero-data-retention agreements available on enterprise/API tiers). <strong>Identity &amp; access (SSO / SCIM):</strong> instant deprovisioning when someone leaves the company. <strong>Data residency:</strong> whether inference stays in Canada, the US, or the EU for regulatory compliance. <strong>Auditability:</strong> administrative visibility into usage, connectors, and seat utilization.</p>
+    </div>
+
+    <div class="platform-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Control</th>
+            <th>Free / Personal Consumer Plan</th>
+            <th>Team / Business Plan</th>
+            <th>Enterprise / Commercial API</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Training on Your Data</td>
+            <td>Often enabled unless manually opted out</td>
+            <td>Excluded by default (verify vendor terms)</td>
+            <td>Contractually excluded (DPA / BAA options)</td>
+          </tr>
+          <tr>
+            <td>Identity &amp; Offboarding</td>
+            <td>Personal email account</td>
+            <td>Workspace admin console</td>
+            <td>Enterprise SSO (SAML/OIDC) + SCIM</td>
+          </tr>
+          <tr>
+            <td>Data Retention</td>
+            <td>Consumer retention policies</td>
+            <td>Standard commercial retention</td>
+            <td>Custom retention or Zero Data Retention (ZDR)</td>
+          </tr>
+          <tr>
+            <td>Audit &amp; Compliance</td>
+            <td>None</td>
+            <td>Basic seat &amp; usage reporting</td>
+            <td>Audit logs, DLP integrations, regional residency</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Capability-level reference &mdash; exact security terms vary by vendor (OpenAI, Anthropic, Google, Microsoft, AWS) and must be verified against current enterprise DPAs.</p>
+
+    <div class="concept-section">
+      <h4>3. The One-Page Traffic-Light Data Classification Policy</h4>
+      <p>Most accidental data leaks happen because employees genuinely do not know where the line is. A single visual reference card pinned to the company intranet solves 90% of day-to-day ambiguity:</p>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 940 235" role="img" aria-label="Three-lane corporate AI data classification policy: Green Public, Yellow Internal Approved Lane, and Red Restricted PII and Secrets">
+          <defs>
+            <linearGradient id="p8-s3-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#111a2c"/></linearGradient>
+          </defs>
+          <rect x="0" y="0" width="940" height="235" rx="14" fill="url(#p8-s3-bg)"/>
+          <text x="470" y="34" text-anchor="middle" fill="#bae6fd" font-size="14" font-weight="700">Simple corporate AI data lanes (easy for every employee to remember)</text>
+
+          <rect x="28" y="56" width="282" height="154" rx="10" fill="#0f3d3e" stroke="#4fd6a8" stroke-opacity="0.65"/>
+          <text x="48" y="84" fill="#4fd6a8" font-size="11" font-family="monospace" font-weight="700">GREEN &middot; PUBLIC DATA</text>
+          <text x="48" y="108" fill="#ffffff" font-size="13" font-weight="700">Approved AI Tools</text>
+          <text x="48" y="132" fill="#ccfbf1" font-size="11">&bull; Published marketing &amp; docs</text>
+          <text x="48" y="152" fill="#ccfbf1" font-size="11">&bull; Generic coding / SQL questions</text>
+          <text x="48" y="172" fill="#ccfbf1" font-size="11">&bull; Synthetic or anonymized samples</text>
+          <text x="48" y="196" fill="#99f6e4" font-size="10" font-family="monospace">Allowed across approved tools</text>
+
+          <rect x="329" y="56" width="282" height="154" rx="10" fill="#422006" stroke="#f59e0b" stroke-opacity="0.65"/>
+          <text x="349" y="84" fill="#fcd34d" font-size="11" font-family="monospace" font-weight="700">YELLOW &middot; INTERNAL</text>
+          <text x="349" y="108" fill="#ffffff" font-size="13" font-weight="700">Enterprise / Cloud Only</text>
+          <text x="349" y="132" fill="#fef3c7" font-size="11">&bull; Internal memos &amp; meeting notes</text>
+          <text x="349" y="152" fill="#fef3c7" font-size="11">&bull; Internal source code &amp; schemas</text>
+          <text x="349" y="172" fill="#fef3c7" font-size="11">&bull; Aggregated non-PII KPIs</text>
+          <text x="349" y="196" fill="#fde68a" font-size="10" font-family="monospace">Never in personal/free accounts</text>
+
+          <rect x="630" y="56" width="282" height="154" rx="10" fill="#3b1d2e" stroke="#fb7185" stroke-opacity="0.65"/>
+          <text x="650" y="84" fill="#fda4af" font-size="11" font-family="monospace" font-weight="700">RED &middot; RESTRICTED</text>
+          <text x="650" y="108" fill="#ffffff" font-size="13" font-weight="700">Strict Controls / Blocked</text>
+          <text x="650" y="132" fill="#ffe4e6" font-size="11">&bull; Passwords, API keys, secrets</text>
+          <text x="650" y="152" fill="#ffe4e6" font-size="11">&bull; Raw customer PII / PCI / PHI</text>
+          <text x="650" y="172" fill="#ffe4e6" font-size="11">&bull; Unannounced M&amp;A / financials</text>
+          <text x="650" y="196" fill="#fecdd3" font-size="10" font-family="monospace">Dedicated VPC/ZDR + Security sign-off</text>
+        </svg>
+      </div>
+      <p class="diagram-caption">Clear lane rules reduce both accidental leaks and employee paralysis.</p>
+    </div>
+
+    <div class="concept-section">
+      <h4>4. Four AI-Specific Security Risks IT Teams Must Plan For</h4>
+      <p><strong>1. Prompt injection:</strong> malicious text hidden inside an untrusted PDF, web page, or email instructing an AI agent to ignore its system rules or exfiltrate data through a tool call. Defense: separate untrusted content from privileged actions and require human confirmation for external writes.</p>
+      <p><strong>2. Over-permissioned RAG &amp; enterprise search:</strong> connecting an AI assistant to SharePoint or Google Drive often surfaces folders that were technically "shared with everyone" by mistake years ago. Run a document-permission audit <em>before</em> turning on company-wide AI search.</p>
+      <p><strong>3. Credential and secret leakage in developer tools:</strong> enforce secret scanning and <code>.gitignore</code>/ignore rules so <code>.env</code> files and private keys are never sent into AI coding sessions.</p>
+      <p><strong>4. Output IP and licensing hygiene:</strong> review AI-generated code and marketing copy with the same legal and security scanning pipelines (SAST, dependency checks, peer review) applied to human work.</p>
+    </div>
+
+    <div class="highlight-box">
+      <p>
+        <strong>Transferable takeaway:</strong> security succeeds when the safest option is also the easiest option. Pair an enterprise-contracted workspace with a 1-page Green/Yellow/Red data policy and an internal permission audit, and adoption becomes both fast and defensible.
+      </p>
+    </div>
+
+    <div class="series-nav">
+      <a href="ai-tools-and-agents.html">
+        <span class="nav-dir">&larr; Previous &middot; Part 7</span>
+        AI That Acts: Tools, Connectors &amp; Agents
+      </a>
+      <a href="ai-deployment-patterns.html" class="next">
+        <span class="nav-dir">Next &middot; Part 9 &rarr;</span>
+        Deployment Patterns: SaaS, API, Cloud or Local
+      </a>
+    </div>
+
+    <a href="/publications/publications.html" class="home-link">← Back to Publications</a>
+  </section>
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="/scripts/include-layout.js"></script>
+</body>
+</html>

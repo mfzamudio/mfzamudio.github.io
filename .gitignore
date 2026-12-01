@@ -1,3 +1,10 @@
 # Internal / working files — not part of the published site content.
-# Kept locally for planning; intentionally excluded from this public repo.
+# Kept locally for planning and AI assistants; excluded from this public repo.
 ROADMAP.md
+linkedin-posts-queue.md
+CLAUDE.md
+GEMINI.md
+AGENTS.md
+Master_Profile*.md
+.agents/
+.claude/

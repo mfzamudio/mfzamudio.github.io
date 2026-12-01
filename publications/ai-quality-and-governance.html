@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Part 10 — Quality &amp; Governance in Production | Mario Zamudio</title>
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    .pub-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      color: var(--text);
+      padding: 40px 32px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin: 24px 0 36px;
+      text-align: center;
+    }
+    .pub-hero .series-label {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid var(--accent-mid);
+      border-radius: 20px;
+      padding: 4px 16px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .pub-hero h2 { color: #ffffff; font-size: 1.85rem; margin-bottom: 10px; }
+    .pub-hero h2::after { display: none !important; }
+    .pub-hero .subtitle { color: var(--text-muted); font-size: 1rem; max-width: 650px; margin: 0 auto; line-height: 1.65; }
+    .sixty-sec {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin: 0 0 32px;
+    }
+    .sixty-sec .sixty-label {
+      display: inline-block;
+      background: var(--purple-light);
+      color: var(--purple);
+      border: 1px solid rgba(167,139,250,0.35);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .sixty-sec p.intro { color: var(--text-muted); font-size: 0.92rem; margin: 0 0 14px; font-style: italic; }
+    .sixty-sec ol { margin: 0; padding-left: 22px; }
+    .sixty-sec li { font-size: 0.95rem; line-height: 1.85; color: var(--text); }
+    .sixty-sec li strong { color: #ffffff; }
+    .concept-section {
+      border-left: 3px solid var(--accent);
+      padding-left: 20px;
+      margin: 32px 0;
+    }
+    .concept-section h4 { color: var(--accent); font-size: 1.04rem; margin: 0 0 8px; }
+    .concept-section p { font-size: 0.94rem; color: var(--text); margin: 0 0 10px; line-height: 1.72; }
+    .diagram-wrap img.editorial-img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+    .platform-table {
+      margin: 24px 0;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    .platform-table table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 620px; }
+    .platform-table th, .platform-table td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); line-height: 1.55; }
+    .platform-table thead th { background: var(--surface-2); color: #ffffff; font-size: 0.8rem; font-weight: 700; }
+    .platform-table tbody td { color: var(--text); }
+    .platform-table tbody td:first-child { font-weight: 600; color: var(--purple); background: var(--purple-light); white-space: nowrap; }
+    .platform-table tbody tr:last-child td { border-bottom: none; }
+    .table-note { font-size: 0.8rem; color: var(--text-muted); font-style: italic; margin: 8px 2px 0; }
+    .highlight-box {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 24px 0;
+    }
+    .highlight-box p { margin: 0; font-size: 0.94rem; color: var(--text); line-height: 1.7; }
+    .series-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 40px 0 24px;
+    }
+    .series-nav a {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s, transform 0.2s;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    .series-nav a:hover { border-color: var(--accent); transform: translateY(-2px); color: #ffffff; }
+    .series-nav a .nav-dir { font-family: var(--mono); font-size: 0.74rem; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 4px; }
+    .series-nav a.next { text-align: right; }
+    @media (max-width: 600px) { .series-nav { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div id="header-placeholder"></div>
+
+<main class="project-detail">
+  <section>
+    <a href="practical-ai.html" class="home-link">← Back to Series Overview</a>
+
+    <div class="pub-hero">
+      <div class="series-label">Practical AI &middot; Stage 3 &middot; Part 10 of 12</div>
+      <h2>Quality &amp; Governance in Production (Evals, Guardrails &amp; HITL)</h2>
+      <p class="subtitle">"It looked great in the demo" is the most expensive sentence in enterprise AI. Just like software needs automated tests and data pipelines need quality checks, production AI needs evaluations, runtime guardrails, and clear human accountability.</p>
+    </div>
+
+    <div class="sixty-sec">
+      <span class="sixty-label">In 60 seconds</span>
+      <p class="intro">Four engineering habits turn an impressive AI prototype into a system stakeholders can trust:</p>
+      <ol>
+        <li><strong>Golden evaluation sets:</strong> Maintain 50&ndash;200 real examples (including tricky edge cases) and score every prompt or model update against them before shipping.</li>
+        <li><strong>Deterministic checks first:</strong> Validate JSON structure, required citations, forbidden terms, and business math with ordinary code before asking an LLM-as-judge.</li>
+        <li><strong>Runtime guardrails:</strong> Filter inputs and outputs for PII, prompt injection, and out-of-scope actions on every live request.</li>
+        <li><strong>Risk-proportional Human-in-the-Loop (HITL):</strong> Match the level of human sign-off to the cost of being wrong.</li>
+      </ol>
+    </div>
+
+    <h3>Closing the Demo-to-Production Gap</h3>
+    <p>
+      Traditional software fails loudly when something breaks; probabilistic AI systems fail <em>silently and politely</em>. A subtle prompt edit or a model version update can fix three tickets while quietly breaking a formatting rule on 15% of invoices. That is why mature teams apply the exact same testing mindset from <a href="pattern-data-quality.html">Data Quality &amp; Testing</a> to AI workflows: measure quality before release, guard it at runtime, and monitor drift continuously.
+    </p>
+
+    <div class="concept-section">
+      <h4>1. Three Gates Between Raw Model Output and Production</h4>
+      <div class="diagram-wrap">
+        <img src="/publications/images/ai/ai-evals-guardrails.jpg" alt="Isometric dark-mode editorial illustration of AI outputs moving along a glowing conveyor belt through three gates: a violet automated checklist scanner, a cyan security shield filter blocking an anomaly spark, and a mint human review console stamping final approval" class="editorial-img" />
+      </div>
+      <p class="diagram-caption">Production AI is an inspection pipeline: offline evaluation tests before release, runtime guardrails on every call, and human review wherever error cost is high.</p>
+    </div>
+
+    <div class="concept-section">
+      <h4>2. The Layered Evaluation Pyramid (Evals That Actually Scale)</h4>
+      <p>Teams often avoid building evaluations ("evals") because they assume it requires complex research tooling. In reality, the strongest evaluation suite starts as a simple version-controlled spreadsheet or JSONL file of 50 real inputs paired with expected behaviors, scored in three layers:</p>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 920 265" role="img" aria-label="Three-layer AI evaluation pyramid: Deterministic Code Assertions at the base, Rubric-Based LLM-as-Judge in the middle, and Targeted Human Domain Audit at the top">
+          <defs>
+            <linearGradient id="p10-s2-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#111a2c"/></linearGradient>
+          </defs>
+          <rect x="0" y="0" width="920" height="265" rx="14" fill="url(#p10-s2-bg)"/>
+          <text x="460" y="32" text-anchor="middle" fill="#bae6fd" font-size="14" font-weight="700">The AI Eval Pyramid: run cheap deterministic checks on 100% of cases first</text>
+
+          <!-- Top tier -->
+          <rect x="275" y="54" width="370" height="54" rx="9" fill="#0f3d3e" stroke="#4fd6a8" stroke-opacity="0.65"/>
+          <text x="460" y="77" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">3. Human Domain Review (Sampled)</text>
+          <text x="460" y="96" text-anchor="middle" fill="#ccfbf1" font-size="10">Calibrates rubrics &amp; audits high-stakes edge cases</text>
+
+          <!-- Middle tier -->
+          <rect x="175" y="120" width="570" height="56" rx="9" fill="#2e1065" stroke="#a78bfa" stroke-opacity="0.6"/>
+          <text x="460" y="144" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">2. Rubric-Based LLM-as-Judge (Automated)</text>
+          <text x="460" y="163" text-anchor="middle" fill="#ede9fe" font-size="10">Scores faithfulness to source chunks, tone, completeness against explicit criteria</text>
+
+          <!-- Base tier -->
+          <rect x="75" y="188" width="770" height="58" rx="9" fill="#172554" stroke="#56b6ff" stroke-opacity="0.65"/>
+          <text x="460" y="212" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">1. Deterministic Code Assertions (Fast, Free, Every Commit)</text>
+          <text x="460" y="232" text-anchor="middle" fill="#bae6fd" font-size="10">Valid JSON schema &middot; Citations exist in retrieved docs &middot; No leaked PII &middot; Latency &amp; token ceiling met</text>
+        </svg>
+      </div>
+      <p class="diagram-caption">When you upgrade a model or tweak a system prompt, re-running this pyramid tells you in minutes whether accuracy improved or regressed.</p>
+    </div>
+
+    <div class="concept-section">
+      <h4>3. Runtime Guardrails &amp; Observability</h4>
+      <p>Even with strong pre-release evals, live users submit unexpected inputs. Production AI endpoints wrap the model call with lightweight <strong>input/output guardrails</strong> and structured telemetry:</p>
+      <p><strong>Input guards</strong> redact accidental PII, enforce maximum prompt length, and flag suspicious instruction-override patterns. <strong>Output guards</strong> check that structured fields parse cleanly, numbers match tool outputs, and no restricted topics slip through. <strong>Observability</strong> records latency, token counts, model version, retrieved document IDs, cost per request, and user thumbs-up/down feedback &mdash; feeding real production failures straight back into your golden eval set.</p>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 960 215" role="img" aria-label="Runtime guardrail sequence: Input Guard to Grounded Model Call to Output Validator to Logged Response and Feedback Loop">
+          <defs>
+            <linearGradient id="p10-s3-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#17153b"/></linearGradient>
+            <filter id="p10-s3-glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <path id="p10-g1" d="M210,115 L265,115"/>
+            <path id="p10-g2" d="M460,115 L515,115"/>
+            <path id="p10-g3" d="M710,115 L765,115"/>
+          </defs>
+          <rect x="0" y="0" width="960" height="215" rx="14" fill="url(#p10-s3-bg)"/>
+          <text x="480" y="34" text-anchor="middle" fill="#bae6fd" font-size="13.5" font-weight="700">Runtime safety wrapper around every production model call</text>
+
+          <line x1="210" y1="115" x2="265" y2="115" stroke="#56b6ff" stroke-width="2.2"/>
+          <line x1="460" y1="115" x2="515" y2="115" stroke="#a78bfa" stroke-width="2.2"/>
+          <line x1="710" y1="115" x2="765" y2="115" stroke="#4fd6a8" stroke-width="2.2"/>
+
+          <rect x="28" y="68" width="182" height="94" rx="10" fill="#172554" stroke="#56b6ff" stroke-opacity="0.55"/>
+          <text x="119" y="100" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">Input Guard</text>
+          <text x="119" y="120" text-anchor="middle" fill="#bae6fd" font-size="10">PII mask &middot; Length cap</text>
+          <text x="119" y="138" text-anchor="middle" fill="#93c5fd" font-size="9.5">Injection check</text>
+
+          <rect x="265" y="68" width="195" height="94" rx="10" fill="#2e1065" stroke="#a78bfa" stroke-opacity="0.55"/>
+          <text x="362.5" y="100" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">Model + Context</text>
+          <text x="362.5" y="120" text-anchor="middle" fill="#ddd6fe" font-size="10">Pinned version &amp;</text>
+          <text x="362.5" y="138" text-anchor="middle" fill="#c4b5fd" font-size="9.5">least-privilege tools</text>
+
+          <rect x="515" y="68" width="195" height="94" rx="10" fill="#0c4a6e" stroke="#38bdf8" stroke-opacity="0.6"/>
+          <text x="612.5" y="100" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">Output Guard</text>
+          <text x="612.5" y="120" text-anchor="middle" fill="#e0f2fe" font-size="10">Schema + citations</text>
+          <text x="612.5" y="138" text-anchor="middle" fill="#bae6fd" font-size="9.5">Policy &amp; fallback</text>
+
+          <rect x="765" y="68" width="168" height="94" rx="10" fill="#0f3d3e" stroke="#4fd6a8" stroke-opacity="0.65"/>
+          <text x="849" y="100" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">Trace &amp; Cost Log</text>
+          <text x="849" y="120" text-anchor="middle" fill="#ccfbf1" font-size="10">Tokens &middot; Latency</text>
+          <text x="849" y="138" text-anchor="middle" fill="#99f6e4" font-size="9.5">User feedback</text>
+
+          <g filter="url(#p10-s3-glow)">
+            <circle r="3.5" fill="#56b6ff"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#p10-g1"/></animateMotion></circle>
+            <circle r="3.5" fill="#c4b5fd"><animateMotion dur="1.4s" begin="0.4s" repeatCount="indefinite"><mpath href="#p10-g2"/></animateMotion></circle>
+            <circle r="4" fill="#4fd6a8"><animateMotion dur="1.4s" begin="0.8s" repeatCount="indefinite"><mpath href="#p10-g3"/></animateMotion></circle>
+          </g>
+          <text x="480" y="194" text-anchor="middle" fill="#94a3bd" font-size="10.5">Pin explicit model versions in production so an upstream model update never silently changes output behavior</text>
+        </svg>
+      </div>
+      <p class="diagram-caption">Logging token usage and latency per trace connects Quality Governance directly to FinOps cost control in Stage 4.</p>
+    </div>
+
+    <div class="concept-section">
+      <h4>4. Designing Human-in-the-Loop (HITL) by Risk Level</h4>
+      <p>Not every workflow needs a human to read every word, and not every workflow should run unattended. Calibrate autonomy explicitly before go-live:</p>
+    </div>
+
+    <div class="platform-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Autonomy Tier</th>
+            <th>How It Operates</th>
+            <th>Appropriate Use Cases</th>
+            <th>Required Governance</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Tier 1 &middot; Draft / Copilot</td>
+            <td>AI proposes; human edits and clicks send/submit.</td>
+            <td>Customer emails, SQL drafts, incident summaries, proposals.</td>
+            <td>User training + clear source citations.</td>
+          </tr>
+          <tr>
+            <td>Tier 2 &middot; Exception-Based Review</td>
+            <td>Auto-processes high-confidence items; routes low-confidence or high-value items to a human queue.</td>
+            <td>Document extraction, ticket categorization, expense review.</td>
+            <td>Golden evals + confidence thresholds + weekly audit sample.</td>
+          </tr>
+          <tr>
+            <td>Tier 3 &middot; Bounded Automation</td>
+            <td>Executes reversible, low-risk internal actions automatically within hard limits.</td>
+            <td>Tagging tickets, routing alerts, enriching internal metadata.</td>
+            <td>Strict guardrails, rate limits, kill switch, full trace logs.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">For external financial, legal, medical, or customer-facing commitments, keep a named human owner accountable in the loop.</p>
+
+    <div class="highlight-box">
+      <p>
+        <strong>Stage 3 complete &mdash; moving to Stage 4 (Economics &amp; FinOps):</strong> you now have corporate privacy lanes (Part 8), deployment architecture (Part 9), and production quality governance (Part 10). Next, in <strong>Parts 11 and 12</strong>, we decode AI subscriptions and token billing, show how to control spend, and give you an interactive budgeting calculator.
+      </p>
+    </div>
+
+    <div class="series-nav">
+      <a href="ai-deployment-patterns.html">
+        <span class="nav-dir">&larr; Previous &middot; Part 9</span>
+        Deployment Patterns: SaaS, API, Cloud or Local
+      </a>
+      <a href="ai-pricing-and-subscriptions.html" class="next">
+        <span class="nav-dir">Next &middot; Part 11 &rarr;</span>
+        AI Pricing &amp; Subscriptions Decoded
+      </a>
+    </div>
+
+    <a href="/publications/publications.html" class="home-link">← Back to Publications</a>
+  </section>
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="/scripts/include-layout.js"></script>
+</body>
+</html>

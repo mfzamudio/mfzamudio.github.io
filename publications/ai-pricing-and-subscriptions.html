@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Part 11 — AI Pricing &amp; Subscriptions Decoded | Mario Zamudio</title>
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    .pub-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      color: var(--text);
+      padding: 40px 32px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin: 24px 0 36px;
+      text-align: center;
+    }
+    .pub-hero .series-label {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid var(--accent-mid);
+      border-radius: 20px;
+      padding: 4px 16px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .pub-hero h2 { color: #ffffff; font-size: 1.85rem; margin-bottom: 10px; }
+    .pub-hero h2::after { display: none !important; }
+    .pub-hero .subtitle { color: var(--text-muted); font-size: 1rem; max-width: 650px; margin: 0 auto; line-height: 1.65; }
+    .sixty-sec {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin: 0 0 32px;
+    }
+    .sixty-sec .sixty-label {
+      display: inline-block;
+      background: var(--purple-light);
+      color: var(--purple);
+      border: 1px solid rgba(167,139,250,0.35);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .sixty-sec p.intro { color: var(--text-muted); font-size: 0.92rem; margin: 0 0 14px; font-style: italic; }
+    .sixty-sec ol { margin: 0; padding-left: 22px; }
+    .sixty-sec li { font-size: 0.95rem; line-height: 1.85; color: var(--text); }
+    .sixty-sec li strong { color: #ffffff; }
+    .concept-section {
+      border-left: 3px solid var(--accent);
+      padding-left: 20px;
+      margin: 32px 0;
+    }
+    .concept-section h4 { color: var(--accent); font-size: 1.04rem; margin: 0 0 8px; }
+    .concept-section p { font-size: 0.94rem; color: var(--text); margin: 0 0 10px; line-height: 1.72; }
+    .platform-table {
+      margin: 24px 0;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    .platform-table table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 640px; }
+    .platform-table th, .platform-table td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); line-height: 1.55; }
+    .platform-table thead th { background: var(--surface-2); color: #ffffff; font-size: 0.8rem; font-weight: 700; }
+    .platform-table tbody td { color: var(--text); }
+    .platform-table tbody td:first-child { font-weight: 600; color: var(--purple); background: var(--purple-light); white-space: nowrap; }
+    .platform-table tbody tr:last-child td { border-bottom: none; }
+    .table-note { font-size: 0.8rem; color: var(--text-muted); font-style: italic; margin: 8px 2px 0; }
+    .highlight-box {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 24px 0;
+    }
+    .highlight-box p { margin: 0; font-size: 0.94rem; color: var(--text); line-height: 1.7; }
+    .series-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 40px 0 24px;
+    }
+    .series-nav a {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s, transform 0.2s;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    .series-nav a:hover { border-color: var(--accent); transform: translateY(-2px); color: #ffffff; }
+    .series-nav a .nav-dir { font-family: var(--mono); font-size: 0.74rem; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 4px; }
+    .series-nav a.next { text-align: right; }
+    @media (max-width: 600px) { .series-nav { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div id="header-placeholder"></div>
+
+<main class="project-detail">
+  <section>
+    <a href="practical-ai.html" class="home-link">← Back to Series Overview</a>
+
+    <div class="pub-hero">
+      <div class="series-label">Practical AI &middot; Stage 4 &middot; Part 11 of 12</div>
+      <h2>AI Pricing &amp; Subscriptions Decoded</h2>
+      <p class="subtitle">Stage 4 tackles AI economics and FinOps. Why can two workflows that look identical on screen differ by 20x on the monthly invoice? Learn how seat subscriptions, token billing, reasoning multipliers, and GPU capacity actually work.</p>
+    </div>
+
+    <div class="sixty-sec">
+      <span class="sixty-label">In 60 seconds</span>
+      <p class="intro">Every AI bill in the market boils down to three distinct pricing mechanics:</p>
+      <ol>
+        <li><strong>Seat-based subscriptions (Free / Individual / Team / Enterprise):</strong> Fixed monthly cost per person with usage caps &mdash; predictable for everyday human productivity.</li>
+        <li><strong>Usage-based API tokens:</strong> Metered per million tokens, priced separately for <em>input</em>, <em>cached input</em> (discounted), <em>output</em> (typically 3&ndash;5x pricier), and hidden <em>reasoning tokens</em>.</li>
+        <li><strong>Capacity / Compute hosting:</strong> Provisioned cloud throughput or self-hosted GPUs &mdash; zero per-token charge, but you pay for reserved hardware even when idle.</li>
+        <li><strong>Pricing evolves fast; mechanics endure:</strong> Learn the billing formula once and check official pricing pages before signing budgets.</li>
+      </ol>
+    </div>
+
+    <h3>Three Economic Models Behind Every AI Invoice</h3>
+    <p>
+      Traditional software taught teams to budget in simple "dollars per user per month." Modern AI mixes seat licensing with metered compute. Understanding which billing model applies &mdash; and where hidden cost multipliers hide &mdash; prevents both under-buying (starving productive teams) and surprise five-figure API invoices.
+    </p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 960 265" role="img" aria-label="Three AI pricing models compared: Flat Seat Subscriptions, Metered API Tokens with Input/Output/Reasoning multipliers, and Fixed Dedicated GPU Capacity">
+        <defs>
+          <linearGradient id="p11-s0-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#17153b"/></linearGradient>
+        </defs>
+        <rect x="0" y="0" width="960" height="265" rx="14" fill="url(#p11-s0-bg)"/>
+        <text x="480" y="34" text-anchor="middle" fill="#bae6fd" font-size="14.5" font-weight="700">The three ways you pay for AI (and how cost behaves as usage grows)</text>
+
+        <!-- Card 1 -->
+        <rect x="28" y="56" width="286" height="184" rx="12" fill="#0e1422" stroke="#56b6ff" stroke-opacity="0.55"/>
+        <text x="48" y="84" fill="#56b6ff" font-size="10.5" font-family="monospace" font-weight="700">MODEL 1 &middot; SEAT LICENSE</text>
+        <text x="48" y="108" fill="#ffffff" font-size="13.5" font-weight="700">Flat Per-User Pass</text>
+        <text x="48" y="132" fill="#cbd5e1" font-size="11">&bull; Fixed $ / user / month</text>
+        <text x="48" y="152" fill="#cbd5e1" font-size="11">&bull; Rate-limited burst caps</text>
+        <text x="48" y="172" fill="#cbd5e1" font-size="11">&bull; Easiest for finance teams</text>
+        <text x="48" y="218" fill="#93c5fd" font-size="10" font-family="monospace">Risk: unused "shelfware" seats</text>
+
+        <!-- Card 2 -->
+        <rect x="337" y="56" width="286" height="184" rx="12" fill="#0e1422" stroke="#a78bfa" stroke-opacity="0.6"/>
+        <text x="357" y="84" fill="#a78bfa" font-size="10.5" font-family="monospace" font-weight="700">MODEL 2 &middot; METERED API</text>
+        <text x="357" y="108" fill="#ffffff" font-size="13.5" font-weight="700">Pay-Per-Million Tokens</text>
+        <text x="357" y="132" fill="#cbd5e1" font-size="11">&bull; $0 when idle</text>
+        <text x="357" y="152" fill="#cbd5e1" font-size="11">&bull; Input vs. Output (3&ndash;5x) split</text>
+        <text x="357" y="172" fill="#cbd5e1" font-size="11">&bull; Scales linearly with volume</text>
+        <text x="357" y="218" fill="#ddd6fe" font-size="10" font-family="monospace">Risk: runaway loops &amp; long threads</text>
+
+        <!-- Card 3 -->
+        <rect x="646" y="56" width="286" height="184" rx="12" fill="#0e1422" stroke="#4fd6a8" stroke-opacity="0.6"/>
+        <text x="666" y="84" fill="#4fd6a8" font-size="10.5" font-family="monospace" font-weight="700">MODEL 3 &middot; CAPACITY / GPU</text>
+        <text x="666" y="108" fill="#ffffff" font-size="13.5" font-weight="700">Provisioned / Self-Hosted</text>
+        <text x="666" y="132" fill="#cbd5e1" font-size="11">&bull; Hourly cloud GPU or CapEx</text>
+        <text x="666" y="152" fill="#cbd5e1" font-size="11">&bull; Guaranteed latency / SLA</text>
+        <text x="666" y="172" fill="#cbd5e1" font-size="11">&bull; Lowest unit cost at high load</text>
+        <text x="666" y="218" fill="#99f6e4" font-size="10" font-family="monospace">Risk: paying 24/7 for idle GPUs</text>
+      </svg>
+    </div>
+    <p class="diagram-caption">Predictable human work favors seats; spiky or programmatic apps favor metered APIs; continuous massive throughput favors reserved capacity.</p>
+
+    <div class="concept-section">
+      <h4>1. Subscription Tiers Decoded (What You Actually Buy at Each Level)</h4>
+      <p>Across OpenAI, Anthropic, Google, and Microsoft, consumer and corporate subscriptions follow a remarkably consistent five-rung ladder. Moving up a rung does not only buy "smarter models" &mdash; it buys <strong>higher rate limits, larger file uploads, contractual data privacy, and administrative controls</strong>:</p>
+    </div>
+
+    <div class="platform-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Subscription Tier</th>
+            <th>Typical Audience</th>
+            <th>What Unlocks Here</th>
+            <th>When It Makes Sense</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Free Tier</td>
+            <td>Beginners &amp; casual users</td>
+            <td>Core chat, limited flagship/file turns, basic web search</td>
+            <td>Building daily habits and testing tools before spending anything</td>
+          </tr>
+          <tr>
+            <td>Individual Pro / Plus</td>
+            <td>Daily power users &amp; solo professionals</td>
+            <td>Much higher message caps, flagship + reasoning models, Projects, code execution, voice/vision</td>
+            <td>As soon as free-tier rate limits interrupt your work 2+ times per week</td>
+          </tr>
+          <tr>
+            <td>Heavy-Usage / Max Tiers</td>
+            <td>Full-time AI-assisted builders &amp; researchers</td>
+            <td>Multi-times higher quotas for intensive coding agents and deep research sessions</td>
+            <td>Only when sustained daily usage consistently hits Pro limits</td>
+          </tr>
+          <tr>
+            <td>Team / Business</td>
+            <td>Small-to-mid teams (2&ndash;150 seats)</td>
+            <td>Shared workspaces, central billing, default training opt-out, higher team caps</td>
+            <td>First step to stop Shadow AI without full enterprise procurement cycles</td>
+          </tr>
+          <tr>
+            <td>Enterprise / Suite Add-On</td>
+            <td>Mid-to-large organizations</td>
+            <td>SSO/SCIM, audit logs, custom retention/ZDR, regional residency, office-suite integration</td>
+            <td>Mandatory whenever internal or regulated data enters daily workflows</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Vendor tier names and exact monthly seat prices evolve regularly; verify current rates on official pricing pages linked in Part 12.</p>
+
+    <div class="concept-section">
+      <h4>2. How API Token Billing Actually Works (and Why Costs Multiply)</h4>
+      <p>When calling an AI API directly (or through Bedrock, Vertex AI, or Azure), you are billed per <strong>1 million tokens</strong> &mdash; not per message. Four subtle mechanics explain almost every unexpected bill:</p>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 920 265" role="img" aria-label="Visual breakdown of API token cost components: Cached Input lowest, Standard Input baseline, Output 3 to 5 times higher, and Hidden Reasoning tokens billed at output rates">
+          <defs>
+            <linearGradient id="p11-s2-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#111a2c"/></linearGradient>
+          </defs>
+          <rect x="0" y="0" width="920" height="265" rx="14" fill="url(#p11-s2-bg)"/>
+          <text x="460" y="34" text-anchor="middle" fill="#bae6fd" font-size="14" font-weight="700">Relative unit cost per 1M tokens inside a single API request (illustrative ratio)</text>
+
+          <!-- Bar 1: Cached Input -->
+          <text x="44" y="84" fill="#4fd6a8" font-size="12" font-family="monospace" font-weight="700">Cached Input</text>
+          <rect x="215" y="68" width="52" height="24" rx="5" fill="#4fd6a8"/>
+          <text x="278" y="85" fill="#99f6e4" font-size="11.5" font-family="monospace">~0.1x&ndash;0.25x  (reused system prompt &amp; static docs)</text>
+
+          <!-- Bar 2: Fresh Input -->
+          <text x="44" y="130" fill="#56b6ff" font-size="12" font-family="monospace" font-weight="700">Fresh Input</text>
+          <rect x="215" y="114" width="160" height="24" rx="5" fill="#56b6ff"/>
+          <text x="386" y="131" fill="#bae6fd" font-size="11.5" font-family="monospace">1.0x baseline (user message + chat history + RAG chunks)</text>
+
+          <!-- Bar 3: Output -->
+          <text x="44" y="176" fill="#a78bfa" font-size="12" font-family="monospace" font-weight="700">Output Tokens</text>
+          <rect x="215" y="160" width="490" height="24" rx="5" fill="#a78bfa"/>
+          <text x="716" y="177" fill="#ddd6fe" font-size="11.5" font-family="monospace">~3x&ndash;5x (generated reply)</text>
+
+          <!-- Bar 4: Reasoning -->
+          <text x="44" y="222" fill="#f59e0b" font-size="12" font-family="monospace" font-weight="700">Hidden Thinking</text>
+          <rect x="215" y="206" width="490" height="24" rx="5" fill="#d97706"/>
+          <text x="716" y="223" fill="#fde68a" font-size="11.5" font-family="monospace">~3x&ndash;5x (invisible steps!)</text>
+        </svg>
+      </div>
+      <p class="diagram-caption">Output and hidden reasoning tokens dominate API bills &mdash; a reasoning model that prints 100 visible words may generate 2,000 billed thinking tokens behind the scenes.</p>
+
+      <p><strong>1. Input vs. Output asymmetry:</strong> generating each output token requires a full sequential pass through the model, so providers typically price output tokens <strong>3x to 5x higher</strong> than input tokens.</p>
+      <p><strong>2. Conversation history compounds quadratically:</strong> stateless APIs do not "remember" earlier turns &mdash; your app resends Turn 1 through Turn N as fresh input on every new message. A 20-turn unpruned chat pays to re-read Turn 1 twenty times unless you cache or summarize history.</p>
+      <p><strong>3. Hidden reasoning tokens:</strong> reasoning models think internally before replying; those internal tokens are generally billed at output rates. Turning maximum reasoning effort on for simple classification tasks can multiply spend by 10x+ with zero quality gain.</p>
+      <p><strong>4. Model tier spread (10x&ndash;30x difference):</strong> small fast models cost a fraction of frontier models per million tokens. Routing routine work to small models is the single biggest FinOps win in Part 12.</p>
+
+      <p class="code-label">Billing Formula &middot; Universal Monthly API Cost Equation</p>
+      <pre class="code-block"><code>Monthly API Cost =
+    (Fresh_Input_Tokens   / 1,000,000) * Input_Rate
+  + (Cached_Input_Tokens  / 1,000,000) * Cached_Input_Rate
+  + ((Output + Reasoning) / 1,000,000) * Output_Rate</code></pre>
+    </div>
+
+    <div class="concept-section">
+      <h4>3. Multimodal &amp; Self-Hosted Break-Even Economics</h4>
+      <p>Remember that <strong>images, PDF pages rendered as images, and audio/video minutes</strong> convert into hundreds or thousands of tokens per item &mdash; check each provider's multimodal token conversion guide before processing large document archives. Meanwhile, if you consider self-hosting open-weight models or buying cloud Provisioned Throughput, plot your real utilization curve first:</p>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 920 260" role="img" aria-label="Break-even cost curve comparing Pay-per-Token API starting at zero versus Fixed GPU or Provisioned Capacity with high upfront baseline">
+          <defs>
+            <linearGradient id="p11-s3-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#141830"/></linearGradient>
+          </defs>
+          <rect x="0" y="0" width="920" height="260" rx="14" fill="url(#p11-s3-bg)"/>
+          <text x="460" y="32" text-anchor="middle" fill="#bae6fd" font-size="14" font-weight="700">Conceptual break-even: Pay-Per-Token API vs. Dedicated GPU / Provisioned Capacity</text>
+
+          <!-- Axes -->
+          <line x1="95" y1="215" x2="860" y2="215" stroke="#475569" stroke-width="2"/>
+          <line x1="95" y1="215" x2="95" y2="54" stroke="#475569" stroke-width="2"/>
+          <text x="478" y="244" text-anchor="middle" fill="#94a3bd" font-size="11" font-family="monospace">MONTHLY TOKEN VOLUME &amp; UTILIZATION &rarr;</text>
+          <text x="38" y="136" text-anchor="middle" fill="#94a3bd" font-size="11" font-family="monospace" transform="rotate(-90 38 136)">MONTHLY COST &rarr;</text>
+
+          <!-- Pay-per-token line -->
+          <line x1="95" y1="215" x2="835" y2="68" stroke="#56b6ff" stroke-width="3"/>
+          <text x="840" y="72" fill="#56b6ff" font-size="11" font-weight="700">Pay-per-Token API</text>
+
+          <!-- Dedicated GPU / Provisioned line -->
+          <line x1="95" y1="138" x2="835" y2="122" stroke="#4fd6a8" stroke-width="3" stroke-dasharray="7 4"/>
+          <text x="840" y="126" fill="#4fd6a8" font-size="11" font-weight="700">Dedicated GPU / PTU</text>
+
+          <!-- Crossover point -->
+          <circle cx="515" cy="131" r="7" fill="#a78bfa" stroke="#ffffff" stroke-width="2"/>
+          <line x1="515" y1="138" x2="515" y2="215" stroke="#a78bfa" stroke-dasharray="4 4"/>
+          <text x="515" y="114" text-anchor="middle" fill="#ddd6fe" font-size="11" font-weight="700">Break-even point</text>
+
+          <text x="270" y="188" text-anchor="middle" fill="#93c5fd" font-size="11">API wins here (low / spiky load)</text>
+          <text x="705" y="188" text-anchor="middle" fill="#99f6e4" font-size="11">Dedicated wins here (high 24/7 load)</text>
+        </svg>
+      </div>
+      <p class="diagram-caption">Most pilots and internal business apps stay comfortably to the left of the break-even point &mdash; making pay-per-token APIs far cheaper than dedicated GPU servers.</p>
+    </div>
+
+    <div class="highlight-box">
+      <p>
+        <strong>Transferable takeaway:</strong> read every AI workload in three numbers &mdash; <em>requests per month</em>, <em>average input tokens</em>, and <em>average output + reasoning tokens</em>. Once you measure those three numbers, you can price any provider in seconds and apply the cost-control levers in Part 12.
+      </p>
+    </div>
+
+    <div class="series-nav">
+      <a href="ai-quality-and-governance.html">
+        <span class="nav-dir">&larr; Previous &middot; Part 10</span>
+        Quality &amp; Governance in Production
+      </a>
+      <a href="ai-cost-control-budgeting.html" class="next">
+        <span class="nav-dir">Next &middot; Part 12 &rarr;</span>
+        Cost Control, Budgeting &amp; Interactive Calculator
+      </a>
+    </div>
+
+    <a href="/publications/publications.html" class="home-link">← Back to Publications</a>
+  </section>
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="/scripts/include-layout.js"></script>
+</body>
+</html>

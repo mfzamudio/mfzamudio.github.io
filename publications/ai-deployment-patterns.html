@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Part 9 — Deployment Patterns: SaaS, API, Cloud or Local | Mario Zamudio</title>
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    .pub-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      color: var(--text);
+      padding: 40px 32px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin: 24px 0 36px;
+      text-align: center;
+    }
+    .pub-hero .series-label {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid var(--accent-mid);
+      border-radius: 20px;
+      padding: 4px 16px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .pub-hero h2 { color: #ffffff; font-size: 1.85rem; margin-bottom: 10px; }
+    .pub-hero h2::after { display: none !important; }
+    .pub-hero .subtitle { color: var(--text-muted); font-size: 1rem; max-width: 650px; margin: 0 auto; line-height: 1.65; }
+    .sixty-sec {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin: 0 0 32px;
+    }
+    .sixty-sec .sixty-label {
+      display: inline-block;
+      background: var(--purple-light);
+      color: var(--purple);
+      border: 1px solid rgba(167,139,250,0.35);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .sixty-sec p.intro { color: var(--text-muted); font-size: 0.92rem; margin: 0 0 14px; font-style: italic; }
+    .sixty-sec ol { margin: 0; padding-left: 22px; }
+    .sixty-sec li { font-size: 0.95rem; line-height: 1.85; color: var(--text); }
+    .sixty-sec li strong { color: #ffffff; }
+    .concept-section {
+      border-left: 3px solid var(--accent);
+      padding-left: 20px;
+      margin: 32px 0;
+    }
+    .concept-section h4 { color: var(--accent); font-size: 1.04rem; margin: 0 0 8px; }
+    .concept-section p { font-size: 0.94rem; color: var(--text); margin: 0 0 10px; line-height: 1.72; }
+    .platform-table {
+      margin: 24px 0;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    .platform-table table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 650px; }
+    .platform-table th, .platform-table td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); line-height: 1.55; }
+    .platform-table thead th { background: var(--surface-2); color: #ffffff; font-size: 0.8rem; font-weight: 700; }
+    .platform-table tbody td { color: var(--text); }
+    .platform-table tbody td:first-child { font-weight: 600; color: var(--purple); background: var(--purple-light); white-space: nowrap; }
+    .platform-table tbody tr:last-child td { border-bottom: none; }
+    .table-note { font-size: 0.8rem; color: var(--text-muted); font-style: italic; margin: 8px 2px 0; }
+    .highlight-box {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 24px 0;
+    }
+    .highlight-box p { margin: 0; font-size: 0.94rem; color: var(--text); line-height: 1.7; }
+    .series-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 40px 0 24px;
+    }
+    .series-nav a {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s, transform 0.2s;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    .series-nav a:hover { border-color: var(--accent); transform: translateY(-2px); color: #ffffff; }
+    .series-nav a .nav-dir { font-family: var(--mono); font-size: 0.74rem; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 4px; }
+    .series-nav a.next { text-align: right; }
+    @media (max-width: 600px) { .series-nav { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div id="header-placeholder"></div>
+
+<main class="project-detail">
+  <section>
+    <a href="practical-ai.html" class="home-link">← Back to Series Overview</a>
+
+    <div class="pub-hero">
+      <div class="series-label">Practical AI &middot; Stage 3 &middot; Part 9 of 12</div>
+      <h2>Deployment Patterns: SaaS, API, Cloud-Managed or Self-Hosted</h2>
+      <p class="subtitle">Once a company decides to adopt AI, the first architectural question is where the models should run. Four clean deployment patterns cover nearly every organization &mdash; and most mature companies intentionally combine two of them.</p>
+    </div>
+
+    <div class="sixty-sec">
+      <span class="sixty-label">In 60 seconds</span>
+      <p class="intro">Every corporate AI architecture selects from the same four hosting models:</p>
+      <ol>
+        <li><strong>Enterprise SaaS:</strong> Turnkey productivity workspaces (Microsoft Copilot, ChatGPT Enterprise, Claude Enterprise, Gemini for Workspace) &mdash; fastest value for employees.</li>
+        <li><strong>Direct Vendor APIs:</strong> Pay-as-you-go endpoints for custom apps, internal tools, and automated data pipelines &mdash; earliest access to flagship capabilities.</li>
+        <li><strong>Cloud-Managed AI Platforms (AWS Bedrock, Azure AI Foundry, GCP Vertex AI):</strong> Multiple models inside your existing cloud billing, IAM, VPC networking, and compliance boundary.</li>
+        <li><strong>Self-Hosted Open-Weight Models:</strong> Full data residency and offline control on your own GPUs &mdash; justified only when strict privacy, air-gapping, or massive steady volume outweigh MLOps overhead.</li>
+      </ol>
+    </div>
+
+    <h3>The Four Architectural Spectrum Options</h3>
+    <p>
+      Moving from left to right across the deployment spectrum trades <strong>speed and zero maintenance</strong> for <strong>deeper customization and infrastructure control</strong>. A common architectural mistake is jumping straight to self-hosting open-weight models on GPU clusters before proving the business workflow &mdash; or conversely, trying to stretch a per-seat chat SaaS into a high-volume automated data pipeline.
+    </p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 1000 310" role="img" aria-label="Architecture spectrum of four enterprise AI deployment models: Enterprise SaaS, Direct Vendor API, Cloud-Managed VPC Platform, and Self-Hosted Open-Weight">
+        <defs>
+          <linearGradient id="p9-s0-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#17153b"/></linearGradient>
+          <filter id="p9-s0-glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <linearGradient id="p9-b1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#172554"/></linearGradient>
+          <linearGradient id="p9-b2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#2e1065"/></linearGradient>
+          <linearGradient id="p9-b3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0284c7"/><stop offset="1" stop-color="#0c4a6e"/></linearGradient>
+          <linearGradient id="p9-b4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d9488"/><stop offset="1" stop-color="#134e4a"/></linearGradient>
+          <path id="p9-sp" d="M70,262 L930,262"/>
+        </defs>
+        <rect x="0" y="0" width="1000" height="310" rx="14" fill="url(#p9-s0-bg)"/>
+        <text x="500" y="36" text-anchor="middle" fill="#bae6fd" font-size="14.5" font-weight="700">Four deployment patterns: fastest setup on the left &rarr; maximum infra control on the right</text>
+
+        <!-- 4 architectural cards -->
+        <rect x="30" y="62" width="215" height="172" rx="12" fill="url(#p9-b1)" stroke="#93c5fd" stroke-opacity="0.5"/>
+        <text x="137.5" y="90" text-anchor="middle" fill="#bae6fd" font-size="10.5" font-family="monospace" font-weight="700">PATTERN 1</text>
+        <text x="137.5" y="114" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">Enterprise SaaS</text>
+        <text x="137.5" y="140" text-anchor="middle" fill="#dbeafe" font-size="10.5">Browser &amp; office suites</text>
+        <text x="137.5" y="158" text-anchor="middle" fill="#dbeafe" font-size="10.5">Seat-based licensing</text>
+        <text x="137.5" y="176" text-anchor="middle" fill="#dbeafe" font-size="10.5">Zero GPU / ops work</text>
+        <text x="137.5" y="212" text-anchor="middle" fill="#93c5fd" font-size="9.5" font-family="monospace">Time to value: Days</text>
+
+        <rect x="271" y="62" width="215" height="172" rx="12" fill="url(#p9-b2)" stroke="#c4b5fd" stroke-opacity="0.5"/>
+        <text x="378.5" y="90" text-anchor="middle" fill="#ddd6fe" font-size="10.5" font-family="monospace" font-weight="700">PATTERN 2</text>
+        <text x="378.5" y="114" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">Direct Vendor API</text>
+        <text x="378.5" y="140" text-anchor="middle" fill="#ede9fe" font-size="10.5">Custom apps &amp; pipelines</text>
+        <text x="378.5" y="158" text-anchor="middle" fill="#ede9fe" font-size="10.5">Pay-per-token billing</text>
+        <text x="378.5" y="176" text-anchor="middle" fill="#ede9fe" font-size="10.5">Newest features day one</text>
+        <text x="378.5" y="212" text-anchor="middle" fill="#ddd6fe" font-size="9.5" font-family="monospace">Time to value: Weeks</text>
+
+        <rect x="513" y="62" width="215" height="172" rx="12" fill="url(#p9-b3)" stroke="#7dd3fc" stroke-opacity="0.55"/>
+        <text x="620.5" y="90" text-anchor="middle" fill="#bae6fd" font-size="10.5" font-family="monospace" font-weight="700">PATTERN 3</text>
+        <text x="620.5" y="114" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">Cloud-Managed VPC</text>
+        <text x="620.5" y="140" text-anchor="middle" fill="#e0f2fe" font-size="10.5">Bedrock / Vertex / Azure</text>
+        <text x="620.5" y="158" text-anchor="middle" fill="#e0f2fe" font-size="10.5">Existing IAM &amp; cloud bill</text>
+        <text x="620.5" y="176" text-anchor="middle" fill="#e0f2fe" font-size="10.5">Multi-model gateway</text>
+        <text x="620.5" y="212" text-anchor="middle" fill="#7dd3fc" font-size="9.5" font-family="monospace">Enterprise default for apps</text>
+
+        <rect x="755" y="62" width="215" height="172" rx="12" fill="url(#p9-b4)" stroke="#5eead4" stroke-opacity="0.55"/>
+        <text x="862.5" y="90" text-anchor="middle" fill="#99f6e4" font-size="10.5" font-family="monospace" font-weight="700">PATTERN 4</text>
+        <text x="862.5" y="114" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">Self-Hosted Open</text>
+        <text x="862.5" y="140" text-anchor="middle" fill="#ccfbf1" font-size="10.5">vLLM / Ollama on GPUs</text>
+        <text x="862.5" y="158" text-anchor="middle" fill="#ccfbf1" font-size="10.5">Air-gapped / sovereign</text>
+        <text x="862.5" y="176" text-anchor="middle" fill="#ccfbf1" font-size="10.5">Fixed GPU CapEx / ops</text>
+        <text x="862.5" y="212" text-anchor="middle" fill="#5eead4" font-size="9.5" font-family="monospace">Highest infra responsibility</text>
+
+        <!-- Bottom spectrum line -->
+        <line x1="70" y1="262" x2="930" y2="262" stroke="#475569" stroke-width="2.5"/>
+        <polygon points="926,257 936,262 926,267" fill="#4fd6a8"/>
+        <text x="70" y="288" fill="#94a3bd" font-size="10.5" font-family="monospace">LOWEST OPS EFFORT</text>
+        <text x="930" y="288" text-anchor="end" fill="#4fd6a8" font-size="10.5" font-family="monospace">HIGHEST CONTROL &amp; RESIDENCY</text>
+        <g filter="url(#p9-s0-glow)">
+          <circle r="4" fill="#56b6ff"><animateMotion dur="3.6s" repeatCount="indefinite"><mpath href="#p9-sp"/></animateMotion></circle>
+        </g>
+      </svg>
+    </div>
+    <p class="diagram-caption">Existing cloud commitments and compliance boundaries usually weigh heavier than small benchmark differences between models.</p>
+
+    <div class="concept-section">
+      <h4>1. Pattern 1: Enterprise SaaS (For Everyday Knowledge Work)</h4>
+      <p>If your goal is helping 500 employees write cleaner briefs, summarize meetings, analyze documents, and search internal folders safely, <strong>buy SaaS rather than building a chat app from scratch</strong>. Enterprise tiers of Microsoft 365 Copilot, Google Workspace Gemini, ChatGPT Enterprise, and Claude Enterprise come with SSO, admin consoles, document connectors, and mobile apps out of the box.</p>
+    </div>
+
+    <div class="concept-section">
+      <h4>2. Pattern 2 &amp; Pattern 3: Direct APIs vs. Cloud-Managed Platforms</h4>
+      <p>When embedding AI inside software products, customer portals, or automated data pipelines, you need an API. Here teams choose between calling a model provider's <strong>direct commercial API</strong> or routing through their existing <strong>cloud hyperscaler's managed AI layer</strong> (AWS Bedrock, Azure AI Foundry / Azure OpenAI, Google Cloud Vertex AI).</p>
+      <p>Direct APIs give immediate access to brand-new model releases and simple SDKs &mdash; ideal for startups and fast prototypes. Cloud-managed platforms win inside established enterprises because they inherit <strong>existing cloud procurement contracts, private VPC endpoints (traffic never crosses the public internet), unified IAM roles, cloud spend commitments, and regional data residency</strong>, while letting you switch between multiple model families behind one billing account.</p>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 940 245" role="img" aria-label="Cloud-Managed VPC Architecture showing Enterprise App calling an internal AI Gateway connected over Private Link to Managed Models, Audit Logs, and Budget Caps">
+          <defs>
+            <linearGradient id="p9-s2-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#141830"/></linearGradient>
+            <filter id="p9-s2-glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <path id="p9-v1" d="M230,136 L305,136"/>
+            <path id="p9-v2" d="M515,136 L595,136"/>
+          </defs>
+          <rect x="0" y="0" width="940" height="245" rx="14" fill="url(#p9-s2-bg)"/>
+          <text x="470" y="32" text-anchor="middle" fill="#bae6fd" font-size="13.5" font-weight="700">Enterprise API Pattern: Private Cloud Perimeter + Internal AI Gateway</text>
+
+          <!-- VPC Boundary -->
+          <rect x="26" y="48" width="888" height="176" rx="12" fill="none" stroke="#56b6ff" stroke-width="1.8" stroke-dasharray="6 4"/>
+          <text x="44" y="70" fill="#56b6ff" font-size="10.5" font-family="monospace" font-weight="700">CORPORATE CLOUD VPC / PRIVATE NETWORK (IAM + AUDIT + SINGLE BILLING)</text>
+
+          <line x1="230" y1="136" x2="305" y2="136" stroke="#64748b" stroke-width="2.2"/>
+          <line x1="515" y1="136" x2="595" y2="136" stroke="#4fd6a8" stroke-width="2.2"/>
+
+          <rect x="48" y="92" width="182" height="88" rx="10" fill="#172554" stroke="#56b6ff" stroke-opacity="0.55"/>
+          <text x="139" y="124" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">Internal Apps</text>
+          <text x="139" y="144" text-anchor="middle" fill="#bae6fd" font-size="10">&amp; Data Pipelines</text>
+          <text x="139" y="162" text-anchor="middle" fill="#93c5fd" font-size="9.5">BI, ETL, Support</text>
+
+          <rect x="305" y="84" width="210" height="104" rx="10" fill="#2e1065" stroke="#a78bfa" stroke-opacity="0.65"/>
+          <text x="410" y="112" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">AI Gateway</text>
+          <text x="410" y="132" text-anchor="middle" fill="#ddd6fe" font-size="10">Auth &middot; PII Filter</text>
+          <text x="410" y="150" text-anchor="middle" fill="#ddd6fe" font-size="10">Model Routing &amp; Cache</text>
+          <text x="410" y="168" text-anchor="middle" fill="#c4b5fd" font-size="10">Per-Team Cost Caps</text>
+
+          <rect x="595" y="84" width="296" height="104" rx="10" fill="#0f3d3e" stroke="#4fd6a8" stroke-opacity="0.65"/>
+          <text x="743" y="112" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">Managed Multi-Model Endpoints</text>
+          <text x="743" y="134" text-anchor="middle" fill="#ccfbf1" font-size="10.5">Bedrock / Vertex AI / Azure AI</text>
+          <text x="743" y="154" text-anchor="middle" fill="#99f6e4" font-size="10">Small + Frontier + Open-Weight</text>
+          <text x="743" y="172" text-anchor="middle" fill="#99f6e4" font-size="9.5">PrivateLink &middot; No public internet hop</text>
+
+          <g filter="url(#p9-s2-glow)">
+            <circle r="3.5" fill="#56b6ff"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#p9-v1"/></animateMotion></circle>
+            <circle r="4" fill="#4fd6a8"><animateMotion dur="1.4s" begin="0.4s" repeatCount="indefinite"><mpath href="#p9-v2"/></animateMotion></circle>
+          </g>
+        </svg>
+      </div>
+      <p class="diagram-caption">Placing a thin internal AI Gateway in front of managed endpoints avoids vendor lock-in and gives FinOps one place to enforce budgets and logging.</p>
+    </div>
+
+    <div class="concept-section">
+      <h4>3. Pattern 4: Self-Hosted Open-Weight Models (When It Actually Pays Off)</h4>
+      <p>Running open-weight models (Llama, Qwen, Mistral, Gemma) on dedicated GPUs using inference servers like <strong>vLLM</strong> or <strong>TGI</strong> gives complete sovereignty and zero per-token vendor fees. However, idle GPUs still bill every hour, and your team owns scaling, patching, quantization, and latency tuning. Self-hosting makes strong economic sense in three specific scenarios: <strong>air-gapped or strictly regulated sovereign environments</strong>, <strong>predictable 24/7 high-throughput batch workloads</strong> (like classifying millions of logs daily), or <strong>edge/offline deployments</strong>.</p>
+    </div>
+
+    <div class="concept-section">
+      <h4>4. The Real-World Enterprise Pattern: Two Tracks Side by Side</h4>
+      <p>Most mid-to-large organizations do not choose a single box. They run a <strong>Dual-Track AI Stack</strong>: Track A gives employees an <strong>Enterprise SaaS</strong> suite for everyday productivity, while Track B gives engineering and data teams a <strong>Cloud-Managed API + Gateway</strong> for custom pipelines, RAG services, and automated workflows.</p>
+    </div>
+
+    <h3>Deployment Decision Matrix</h3>
+    <div class="platform-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Pattern</th>
+            <th>Primary Audience</th>
+            <th>Billing Shape</th>
+            <th>Key Strength</th>
+            <th>Main Trade-Off</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Enterprise SaaS</td>
+            <td>All knowledge workers</td>
+            <td>Per-user monthly seat</td>
+            <td>Fastest rollout, turnkey UI &amp; office integration</td>
+            <td>Limited programmatic customization</td>
+          </tr>
+          <tr>
+            <td>Direct Vendor API</td>
+            <td>Product &amp; data engineers</td>
+            <td>Pay-per-token usage</td>
+            <td>Day-one access to newest models &amp; features</td>
+            <td>Separate vendor billing &amp; security review per provider</td>
+          </tr>
+          <tr>
+            <td>Cloud-Managed (Bedrock / Vertex / Azure)</td>
+            <td>Enterprise IT &amp; engineering</td>
+            <td>Pay-per-token or provisioned throughput</td>
+            <td>Unified IAM, VPC networking, multi-model flexibility</td>
+            <td>Occasional slight lag behind direct-API launches</td>
+          </tr>
+          <tr>
+            <td>Self-Hosted Open-Weight</td>
+            <td>Regulated / high-volume ML teams</td>
+            <td>GPU compute (CapEx or hourly cloud)</td>
+            <td>100% data sovereignty, zero external API calls</td>
+            <td>High MLOps &amp; GPU capacity-planning overhead</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Capability-level architecture guidance &mdash; verify specific regional model availability on AWS, Azure, and GCP before finalizing compliance designs.</p>
+
+    <div class="highlight-box">
+      <p>
+        <strong>Transferable takeaway:</strong> match the deployment model to the job. Buy Enterprise SaaS for human productivity, route application traffic through a cloud-managed gateway to stay model-agnostic, and reserve self-hosted GPUs for workloads where sovereignty or continuous scale truly justifies the operational cost.
+      </p>
+    </div>
+
+    <div class="series-nav">
+      <a href="ai-corporate-privacy-security.html">
+        <span class="nav-dir">&larr; Previous &middot; Part 8</span>
+        Corporate Readiness: Privacy, Security &amp; Shadow AI
+      </a>
+      <a href="ai-quality-and-governance.html" class="next">
+        <span class="nav-dir">Next &middot; Part 10 &rarr;</span>
+        Quality &amp; Governance in Production
+      </a>
+    </div>
+
+    <a href="/publications/publications.html" class="home-link">← Back to Publications</a>
+  </section>
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="/scripts/include-layout.js"></script>
+</body>
+</html>

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Part 4 — Prompting Patterns That Transfer Everywhere | Mario Zamudio</title>
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    .pub-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      color: var(--text);
+      padding: 40px 32px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin: 24px 0 36px;
+      text-align: center;
+    }
+    .pub-hero .series-label {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid var(--accent-mid);
+      border-radius: 20px;
+      padding: 4px 16px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .pub-hero h2 { color: #ffffff; font-size: 1.85rem; margin-bottom: 10px; }
+    .pub-hero h2::after { display: none !important; }
+    .pub-hero .subtitle { color: var(--text-muted); font-size: 1rem; max-width: 640px; margin: 0 auto; line-height: 1.65; }
+    .sixty-sec {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin: 0 0 32px;
+    }
+    .sixty-sec .sixty-label {
+      display: inline-block;
+      background: var(--purple-light);
+      color: var(--purple);
+      border: 1px solid rgba(167,139,250,0.35);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .sixty-sec p.intro { color: var(--text-muted); font-size: 0.92rem; margin: 0 0 14px; font-style: italic; }
+    .sixty-sec ol { margin: 0; padding-left: 22px; }
+    .sixty-sec li { font-size: 0.95rem; line-height: 1.85; color: var(--text); }
+    .sixty-sec li strong { color: #ffffff; }
+    .concept-section {
+      border-left: 3px solid var(--accent);
+      padding-left: 20px;
+      margin: 32px 0;
+    }
+    .concept-section h4 { color: var(--accent); font-size: 1.04rem; margin: 0 0 8px; }
+    .concept-section p { font-size: 0.94rem; color: var(--text); margin: 0 0 10px; line-height: 1.72; }
+    .diagram-wrap img.editorial-img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+    .platform-table {
+      margin: 24px 0;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    .platform-table table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 620px; }
+    .platform-table th, .platform-table td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); line-height: 1.55; }
+    .platform-table thead th { background: var(--surface-2); color: #ffffff; font-size: 0.8rem; font-weight: 700; }
+    .platform-table tbody td { color: var(--text); }
+    .platform-table tbody td:first-child { font-weight: 600; color: var(--purple); background: var(--purple-light); white-space: nowrap; }
+    .platform-table tbody tr:last-child td { border-bottom: none; }
+    .table-note { font-size: 0.8rem; color: var(--text-muted); font-style: italic; margin: 8px 2px 0; }
+    .highlight-box {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 24px 0;
+    }
+    .highlight-box p { margin: 0; font-size: 0.94rem; color: var(--text); line-height: 1.7; }
+    .series-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 40px 0 24px;
+    }
+    .series-nav a {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s, transform 0.2s;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    .series-nav a:hover { border-color: var(--accent); transform: translateY(-2px); color: #ffffff; }
+    .series-nav a .nav-dir { font-family: var(--mono); font-size: 0.74rem; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 4px; }
+    .series-nav a.next { text-align: right; }
+    @media (max-width: 600px) { .series-nav { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div id="header-placeholder"></div>
+
+<main class="project-detail">
+  <section>
+    <a href="practical-ai.html" class="home-link">← Back to Series Overview</a>
+
+    <div class="pub-hero">
+      <div class="series-label">Practical AI &middot; Stage 1 &middot; Part 4 of 12</div>
+      <h2>Prompting Patterns That Transfer Everywhere</h2>
+      <p class="subtitle">Good prompting is not memorizing secret cheat codes &mdash; it is writing a clear mini-brief. Five simple structural habits dramatically improve answers across ChatGPT, Claude, Gemini, Copilot, and local open-weight models alike.</p>
+    </div>
+
+    <div class="sixty-sec">
+      <span class="sixty-label">In 60 seconds</span>
+      <p class="intro">Whenever an AI response feels vague, generic, or off-target, one of these five elements is usually missing:</p>
+      <ol>
+        <li><strong>Context + Goal:</strong> Who is reading the output and what decision or action it supports.</li>
+        <li><strong>Constraints:</strong> Length, tone, what <em>not</em> to invent, and permission to ask clarifying questions.</li>
+        <li><strong>Few-shot examples:</strong> Showing 1&ndash;2 samples of "what good looks like" beats three paragraphs of abstract rules.</li>
+        <li><strong>Explicit output format:</strong> Asking for a table, bullet checklist, comparison matrix, or JSON instead of a wall of prose.</li>
+        <li><strong>Iterate &amp; self-critique:</strong> Treating the first reply as draft one, then asking the model to spot gaps, weak assumptions, or missing edge cases.</li>
+      </ol>
+    </div>
+
+    <h3>Why Clear Briefs Beat "Magic Prompts"</h3>
+    <p>
+      Remember Part 1: an LLM chooses the most probable continuation of whatever sits in its context window. A vague one-line prompt ("write an email about the project delay") leaves dozens of variables unspecified &mdash; audience, severity, tone, root cause, next milestone &mdash; so the model falls back on the bland statistical average of every generic corporate email it saw during training. Supplying a crisp four-line brief narrows the probability space immediately and produces something close to ready on the very first pass.
+    </p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 1000 290" role="img" aria-label="Anatomy of a transferable prompt: Context and Goal, Source and Examples, Constraints and Format, and Review and Iterate">
+        <defs>
+          <linearGradient id="p4-s0-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#17153b"/></linearGradient>
+          <filter id="p4-s0-glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <linearGradient id="p4-s0-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient>
+          <linearGradient id="p4-s0-purple" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#4c1d95"/></linearGradient>
+          <linearGradient id="p4-s0-teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0284c7"/><stop offset="1" stop-color="#0c4a6e"/></linearGradient>
+          <linearGradient id="p4-s0-mint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d9488"/><stop offset="1" stop-color="#134e4a"/></linearGradient>
+          <path id="p4-f1" d="M220,145 L280,145"/>
+          <path id="p4-f2" d="M470,145 L530,145"/>
+          <path id="p4-f3" d="M720,145 L780,145"/>
+          <path id="p4-fLoop" d="M875,194 C875,248 125,248 125,194"/>
+        </defs>
+        <rect x="0" y="0" width="1000" height="290" rx="14" fill="url(#p4-s0-bg)"/>
+        <text x="500" y="42" text-anchor="middle" fill="#bae6fd" font-size="14.5" font-weight="700">The 4-part brief that works on every AI model</text>
+        <g stroke="#475569" stroke-width="2.5" fill="none">
+          <line x1="220" y1="145" x2="280" y2="145"/>
+          <line x1="470" y1="145" x2="530" y2="145"/>
+          <line x1="720" y1="145" x2="780" y2="145"/>
+          <path d="M875,194 C875,248 125,248 125,194" stroke="#64748b" stroke-dasharray="5 5"/>
+        </g>
+        <g>
+          <rect x="30" y="96" width="190" height="98" rx="12" fill="url(#p4-s0-blue)" stroke="#93c5fd" stroke-opacity="0.5"/>
+          <text x="125" y="126" text-anchor="middle" fill="#bae6fd" font-size="10" font-weight="700">1 &middot; FRAME</text>
+          <text x="125" y="149" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">Context &amp; Goal</text>
+          <text x="125" y="170" text-anchor="middle" fill="#dbeafe" font-size="9.5">Audience, stakes, task</text>
+        </g>
+        <g>
+          <rect x="280" y="96" width="190" height="98" rx="12" fill="url(#p4-s0-purple)" stroke="#c4b5fd" stroke-opacity="0.5"/>
+          <text x="375" y="126" text-anchor="middle" fill="#ddd6fe" font-size="10" font-weight="700">2 &middot; GROUND</text>
+          <text x="375" y="149" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">Inputs &amp; Examples</text>
+          <text x="375" y="170" text-anchor="middle" fill="#ede9fe" font-size="9.5">Facts, files, 1&ndash;2 samples</text>
+        </g>
+        <g>
+          <rect x="530" y="96" width="190" height="98" rx="12" fill="url(#p4-s0-teal)" stroke="#7dd3fc" stroke-opacity="0.5"/>
+          <text x="625" y="126" text-anchor="middle" fill="#bae6fd" font-size="10" font-weight="700">3 &middot; SHAPE</text>
+          <text x="625" y="149" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">Rules &amp; Format</text>
+          <text x="625" y="170" text-anchor="middle" fill="#e0f2fe" font-size="9.5">Length, tone, table/list</text>
+        </g>
+        <g>
+          <rect x="780" y="96" width="190" height="98" rx="12" fill="url(#p4-s0-mint)" stroke="#5eead4" stroke-opacity="0.5"/>
+          <text x="875" y="126" text-anchor="middle" fill="#99f6e4" font-size="10" font-weight="700">4 &middot; REFINE</text>
+          <text x="875" y="149" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">Critique &amp; Verify</text>
+          <text x="875" y="170" text-anchor="middle" fill="#ccfbf1" font-size="9.5">Check gaps, tighten draft</text>
+        </g>
+        <g fill="#bae6fd" filter="url(#p4-s0-glow)">
+          <circle r="4"><animateMotion dur="1.5s" begin="0.0s" repeatCount="indefinite"><mpath href="#p4-f1"/></animateMotion></circle>
+          <circle r="4"><animateMotion dur="1.5s" begin="0.5s" repeatCount="indefinite"><mpath href="#p4-f2"/></animateMotion></circle>
+          <circle r="4"><animateMotion dur="1.5s" begin="1.0s" repeatCount="indefinite"><mpath href="#p4-f3"/></animateMotion></circle>
+          <circle r="3.5" fill="#c4b5fd"><animateMotion dur="2.8s" begin="0.4s" repeatCount="indefinite"><mpath href="#p4-fLoop"/></animateMotion></circle>
+        </g>
+        <text x="500" y="266" text-anchor="middle" fill="#94a3bd" font-size="11">Treat prompt #1 as a fast draft &mdash; one targeted follow-up turn usually delivers the biggest jump in quality</text>
+      </svg>
+    </div>
+    <p class="diagram-caption">Structure outperforms length: five crisp bullet points beat a rambling two-page prompt.</p>
+
+    <div class="concept-section">
+      <h4>Pattern 1: Context + Goal + Audience</h4>
+      <p>Tell the model <em>who</em> will read the result and <em>what they need to decide</em>. Writing for a non-technical client, an internal finance team, or a new hire requires completely different vocabulary and level of detail.</p>
+
+      <div class="diagram-wrap">
+        <img src="/publications/images/ai/ai-prompt-brief-cartoon.jpg" alt="Split-panel dark-mode editorial cartoon contrasting a confused robot holding a vague two-line note surrounded by fog on the left against a confident robot beside a structured four-item brief card generating a crisp table and blueprint on the right" class="editorial-img" />
+      </div>
+      <p class="diagram-caption">Left: vague input leaves dozens of decisions unspecified, producing generic fog. Right: a crisp four-part brief produces structured output on the first pass.</p>
+
+      <p class="code-label">Before vs. After &middot; Status Update</p>
+      <pre class="code-block"><code>Before:
+"Write an email saying the website launch is delayed by two weeks."
+
+After:
+"Draft a short update email for our operations director explaining that
+the customer portal launch is moving from May 1 to May 15.
+Facts:
+- Reason: payment gateway security review needed two extra test cycles.
+- Impact: existing portal continues running with zero downtime.
+- Next milestone: sign-off call on May 8.
+Tone: calm, direct, no jargon. Max 140 words. End with one clear ask."</code></pre>
+    </div>
+
+    <div class="concept-section">
+      <h4>Pattern 2: Explicit Constraints &amp; "Escape Hatch"</h4>
+      <p>Because LLMs try hard to be helpful, they will quietly fill in missing information unless you tell them not to. Adding a single <strong>escape-hatch constraint</strong> cuts hallucinations dramatically: tell the model what to leave out, and explicitly allow it to ask clarifying questions or flag missing facts before writing.</p>
+      <p class="code-label">Prompt snippet &middot; Preventing invented details</p>
+      <pre class="code-block"><code>"Use ONLY the notes pasted below. Do not invent dates, owners, or budgets.
+If any action item is missing an owner or deadline, mark it as [TBD] and
+list your clarifying questions at the bottom."</code></pre>
+    </div>
+
+    <div class="concept-section">
+      <h4>Pattern 3: Few-Shot Examples (Show, Don't Just Tell)</h4>
+      <p>Adjectives like "concise," "executive," or "friendly" mean different things to different people. Instead of listing ten style rules, paste <strong>one or two short examples</strong> of the exact style or classification format you want. Providing examples inside the prompt &mdash; known as <strong>few-shot prompting</strong> &mdash; is one of the highest-impact techniques in all of AI, and works identically on small local models and frontier cloud models.</p>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 920 220" role="img" aria-label="Comparison diagram of Zero-Shot instructions versus Few-Shot examples locking in consistent output format">
+          <defs>
+            <linearGradient id="p4-s3-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#111a2c"/></linearGradient>
+          </defs>
+          <rect x="0" y="0" width="920" height="220" rx="14" fill="url(#p4-s3-bg)"/>
+          <text x="460" y="34" text-anchor="middle" fill="#bae6fd" font-size="13.5" font-weight="700">Zero-Shot (rules only) vs. Few-Shot (2 concrete samples)</text>
+
+          <rect x="34" y="54" width="405" height="142" rx="10" fill="#0e1422" stroke="#f59e0b" stroke-opacity="0.5"/>
+          <text x="54" y="80" fill="#fcd34d" font-size="11" font-family="monospace" font-weight="700">ZERO-SHOT &middot; HIGHER VARIANCE</text>
+          <text x="54" y="106" fill="#cbd5e1" font-size="11.5">Prompt: "Classify these support tickets concisely."</text>
+          <text x="54" y="136" fill="#94a3bd" font-size="10.5">&rarr; Run 1: paragraphs with invented labels</text>
+          <text x="54" y="156" fill="#94a3bd" font-size="10.5">&rarr; Run 2: bullet list with different wording</text>
+          <text x="54" y="176" fill="#fbbf24" font-size="10.5">Hard to paste cleanly into a sheet or tracker</text>
+
+          <rect x="481" y="54" width="405" height="142" rx="10" fill="#0e1422" stroke="#4fd6a8" stroke-opacity="0.6"/>
+          <text x="501" y="80" fill="#4fd6a8" font-size="11" font-family="monospace" font-weight="700">FEW-SHOT &middot; LOCKED PATTERN</text>
+          <text x="501" y="106" fill="#ffffff" font-size="11.5">Prompt: Rules + 2 exact Input &rarr; Output examples</text>
+          <text x="501" y="136" fill="#ccfbf1" font-size="10.5" font-family="monospace">Billing | Duplicate April charge</text>
+          <text x="501" y="156" fill="#ccfbf1" font-size="10.5" font-family="monospace">Access  | Password reset link expires</text>
+          <text x="501" y="176" fill="#4fd6a8" font-size="10.5">Consistent across small, local &amp; frontier models</text>
+        </svg>
+      </div>
+      <p class="diagram-caption">Two short examples communicate tone, length, and formatting far more reliably than a paragraph of abstract adjectives.</p>
+
+      <p class="code-label">Prompt snippet &middot; Few-shot ticket classification</p>
+      <pre class="code-block"><code>"Classify each customer message into one category: Billing, Access, or Bug.
+Return: Category | One-sentence summary.
+
+Example 1:
+Input: 'I was charged twice on my April statement.'
+Output: Billing | Customer reports a duplicate charge in April.
+
+Example 2:
+Input: 'The password reset link expires before I can click it.'
+Output: Access | Password reset link expires too quickly.
+
+Now classify these 10 messages:
+[paste messages]"</code></pre>
+    </div>
+
+    <div class="concept-section">
+      <h4>Pattern 4: Ask for Structured Outputs</h4>
+      <p>Walls of prose hide weak reasoning and take longer to review. Ask explicitly for a <strong>Markdown table</strong> (Option | Pros | Cons | Risks), a <strong>numbered checklist</strong>, a <strong>decision matrix</strong>, or <strong>CSV/JSON</strong> when you plan to copy the output into a spreadsheet or app. Structured output also makes it much easier to spot missing fields at a glance.</p>
+    </div>
+
+    <div class="concept-section">
+      <h4>Pattern 5: Two-Turn Refinement &amp; Red-Teaming</h4>
+      <p>Power users rarely stop at one reply. Once the model generates a draft, use a second turn to stress-test it before you share it with anyone else:</p>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 920 265" role="img" aria-label="Sequence diagram of a two-turn AI prompting workflow: Brief, Draft 1, Red-Team Critique, and Final Polished Output">
+          <defs>
+            <linearGradient id="p4-s5-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#17153b"/></linearGradient>
+          </defs>
+          <rect x="0" y="0" width="920" height="265" rx="14" fill="url(#p4-s5-bg)"/>
+          <text x="460" y="32" text-anchor="middle" fill="#bae6fd" font-size="13.5" font-weight="700">Sequence diagram: how a 30-second second turn upgrades draft quality</text>
+
+          <!-- Lifelines -->
+          <rect x="115" y="48" width="150" height="32" rx="8" fill="#172554" stroke="#56b6ff"/>
+          <text x="190" y="69" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">YOU (Human)</text>
+          <line x1="190" y1="80" x2="190" y2="246" stroke="#334155" stroke-width="2" stroke-dasharray="5 4"/>
+
+          <rect x="655" y="48" width="150" height="32" rx="8" fill="#2e1065" stroke="#a78bfa"/>
+          <text x="730" y="69" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">AI MODEL</text>
+          <line x1="730" y1="80" x2="730" y2="246" stroke="#334155" stroke-width="2" stroke-dasharray="5 4"/>
+
+          <!-- Turn 1 request -->
+          <line x1="190" y1="112" x2="720" y2="112" stroke="#56b6ff" stroke-width="2"/>
+          <polygon points="716,107 726,112 716,117" fill="#56b6ff"/>
+          <text x="460" y="105" text-anchor="middle" fill="#bae6fd" font-size="11.5" font-family="monospace">1. Structured 4-part brief (context + facts + format)</text>
+
+          <!-- Turn 1 reply -->
+          <line x1="730" y1="148" x2="200" y2="148" stroke="#a78bfa" stroke-width="2" stroke-dasharray="6 3"/>
+          <polygon points="204,143 194,148 204,153" fill="#a78bfa"/>
+          <text x="460" y="141" text-anchor="middle" fill="#ddd6fe" font-size="11.5" font-family="monospace">2. Solid Draft #1 (usually 75% there)</text>
+
+          <!-- Turn 2 critique -->
+          <line x1="190" y1="188" x2="720" y2="188" stroke="#56b6ff" stroke-width="2"/>
+          <polygon points="716,183 726,188 716,193" fill="#56b6ff"/>
+          <text x="460" y="181" text-anchor="middle" fill="#bae6fd" font-size="11.5" font-family="monospace">3. "Red-team as skeptical CFO: find 3 gaps &amp; cut 30% fluff"</text>
+
+          <!-- Turn 2 final -->
+          <line x1="730" y1="226" x2="200" y2="226" stroke="#4fd6a8" stroke-width="2.4"/>
+          <polygon points="204,221 194,226 204,231" fill="#4fd6a8"/>
+          <text x="460" y="219" text-anchor="middle" fill="#4fd6a8" font-size="11.5" font-family="monospace" font-weight="700">4. Tightened, stress-tested draft ready for human sign-off</text>
+        </svg>
+      </div>
+      <p class="diagram-caption">Most people judge AI on Turn 1; the real leverage shows up on Turn 2 when you ask the model to critique and tighten its own output.</p>
+
+      <p class="code-label">Follow-up prompts &middot; Fast quality upgrade</p>
+      <pre class="code-block"><code>Critique pass:
+"Review the draft above as a skeptical finance manager. List the 3 weakest
+assumptions or unanswered questions, then revise the draft to address them."
+
+Tightening pass:
+"Cut 30% of the words without losing any concrete facts or deadlines.
+Replace vague phrases with specific verbs."</code></pre>
+    </div>
+
+    <h3>Reusable Prompting Cheat Sheet</h3>
+    <div class="platform-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Everyday Need</th>
+            <th>Best Pattern Combination</th>
+            <th>Quick Verification Step</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Summarizing Meetings / PDFs</td>
+            <td>Source text + Escape hatch (<code>[TBD]</code>) + Table (Decision | Owner | Due Date)</td>
+            <td>Spot-check dates, numbers, and names against the original transcript.</td>
+          </tr>
+          <tr>
+            <td>Comparing Options / Vendors</td>
+            <td>Context (budget/constraints) + Matrix table + Ask for counterarguments</td>
+            <td>Verify pricing and feature claims on official vendor sites.</td>
+          </tr>
+          <tr>
+            <td>Learning a New Topic</td>
+            <td>Role + Analogy from your domain + "Quiz me with 3 applied questions"</td>
+            <td>Cross-check critical definitions against a trusted textbook or doc.</td>
+          </tr>
+          <tr>
+            <td>Cleaning / Classifying Text</td>
+            <td>2 few-shot examples + Strict output format (CSV or pipe-delimited)</td>
+            <td>Sample 10% of rows manually for edge cases before using downstream.</td>
+          </tr>
+          <tr>
+            <td>Drafting Communications</td>
+            <td>Audience + Bullet facts + Word limit + Two-turn tightening pass</td>
+            <td>Read aloud once to ensure it still sounds like your own voice.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Every pattern above is platform-independent &mdash; it transfers seamlessly as models improve or when your team switches tools.</p>
+
+    <div class="highlight-box">
+      <p>
+        <strong>Stage 1 complete &mdash; stepping up to Stage 2:</strong> you now have the four mental models (Part 1), an honest capability boundary (Part 2), accessible public and local tools (Part 3), and transferable prompting patterns (Part 4). Next, in <strong>Part 5</strong>, we bridge everyday AI into real data analysis &mdash; spreadsheets, CSVs, SQL, and Python.
+      </p>
+    </div>
+
+    <div class="series-nav">
+      <a href="ai-getting-started-tools.html">
+        <span class="nav-dir">&larr; Previous &middot; Part 3</span>
+        Getting Started: Public &amp; Easy-to-Use AI Tools
+      </a>
+      <a href="ai-everyday-data-analysis.html" class="next">
+        <span class="nav-dir">Next &middot; Part 5 &rarr;</span>
+        AI for Everyday Data Analysis
+      </a>
+    </div>
+
+    <a href="/publications/publications.html" class="home-link">← Back to Publications</a>
+  </section>
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="/scripts/include-layout.js"></script>
+</body>
+</html>
