@@ -31,6 +31,7 @@ Dark, sober "tech" theme — vanilla HTML/CSS/JS, no frameworks, no build step.
 |---------|-------|-------|
 | [Data Analytics Library](projects/project-data-analytics-library.html) | Python, pandas, scikit-learn, matplotlib, pytest, GitHub Actions | [GitHub](https://github.com/mfzamudio/DataAnalyticsLibrary) |
 | [Profit Erosion from E-Commerce Returns](projects/project-profiterosion.html) | Python, scikit-learn, BigQuery, Streamlit, GitHub Actions | [Live App](https://profiterosion.streamlit.app) · [GitHub](https://github.com/mfzamudio/unfc-mda-capstone-project) |
+| [Hard Music Collection – Offline-First PWA](projects/project-hard-music-collection.html) | React 19, TypeScript, Vite PWA, IndexedDB, Gemini Vision, Discogs API, d3-geo, Google Drive API, Vitest | [Live PWA](https://mzamudio.com/hard-music-collection/) · [GitHub](https://github.com/mfzamudio/hard-music-collection) |
 | [Warzone Armory – AI-Native Full-Stack](projects/project-warzone-armory.html) | Python, GitHub Actions, Claude Code, Vanilla JS | [Live App](https://mfzamudio.github.io/warzone-armory/frontend/) |
 | [LR Presets Catalog](projects/project-lr-presets.html) | Python, Pillow, OpenCV, Chart.js, Claude Code | [Live Site](https://mfzamudio.github.io/lr-mz-presets) |
 | [LAPD Crime Data Analysis](projects/project-lapdcrimes.html) | Python, Random Forest, EDA | — |
